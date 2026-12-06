@@ -200,7 +200,7 @@ function refreshSignature(){const grid=$('signatureGrid');if(!grid)return;grid.r
 function selectFormula(i){$('formulaList').value=i;[...document.querySelectorAll('.signatureTile')].forEach(t=>t.classList.remove('sel'));refreshSignature()}
 function closeMenu(){document.querySelectorAll('.menu').forEach(m=>m.remove())}
 function openMenu(anchor,i){closeMenu();const m=document.createElement('div');m.className='menu';
-  for(const [label,fn] of [['Transfer to this image',()=>applyFormula(library[i],true)],['Restore for RESAND (same image)',()=>applyFormula(library[i],false)],['Rename',()=>renameFormula(i)],['Remove',()=>deleteFormula(i)]]){const b=document.createElement('button');b.textContent=label;b.onclick=e=>{e.stopPropagation();closeMenu();fn()};m.append(b)}
+  for(const [label,fn] of [['Live camera',()=>openLive(i)],['Transfer to this image',()=>applyFormula(library[i],true)],['Restore for RESAND (same image)',()=>applyFormula(library[i],false)],['Rename',()=>renameFormula(i)],['Remove',()=>deleteFormula(i)]]){const b=document.createElement('button');b.textContent=label;b.onclick=e=>{e.stopPropagation();closeMenu();fn()};m.append(b)}
   document.body.append(m);const r=anchor.getBoundingClientRect();m.style.top=(scrollY+r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,scrollX+r.right-m.offsetWidth))+'px'}
 document.addEventListener('click',closeMenu);
 function renameFormula(i){if(busy)return;let f=library[i];if(!f)return;let n=prompt('Formula name',f.name);
@@ -310,4 +310,43 @@ $('deviceCheck').onclick=async()=>{const o=$('deviceOut');o.textContent='Checkin
       +(ok('jpeg')&&ok('png')?'Image decoding: exact match. REPRODUCE works across devices with the same file.':(ok('png')?'JPEG decoding differs from desktop Chrome. For JPEG formulas made on another browser, use TRANSFER: same look, the hash will not match.':'Image decoding differs from desktop Chrome. Use TRANSFER for formulas made elsewhere.'))
       +` (${r.ms} ms · ${r.math} ${r.jpeg} ${r.png})`;record('device-check',r)}
   catch(e){o.textContent='Check failed: '+e.message}};
+// ---------- v0.23 live camera ----------
+// Live view: the exact engine at preview size on every frame it can keep up with. Shutter: full frame, exact render.
+const live={on:false,stream:null,rec:null,name:'',facing:'environment',side:320,inflight:0,seq:0,shown:0,times:[],st:null,raf:0,grab:null,img:null};
+async function openLive(i){const f=library[i];if(!f||busy)return;
+  live.rec=canon(f.recipe);live.name=f.name;$('liveName').textContent=f.name;$('live').hidden=false;document.body.classList.add('living');live.on=true;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('liveMsg').textContent=isSecureContext?'This browser has no camera access.':'Live camera needs a secure address (https or localhost). Host ORBITAL to use it.';return}
+  await startStream()}
+async function startStream(){stopStream();$('liveMsg').textContent='Starting camera...';$('liveView').classList.toggle('mirror',live.facing==='user');
+  try{live.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:live.facing,width:{ideal:1920},height:{ideal:1080}},audio:false});
+    const v=$('liveVideo');v.srcObject=live.stream;await v.play();$('liveMsg').textContent='';live.st=null;live.times=[];live.raf=requestAnimationFrame(liveLoop)}
+  catch(e){$('liveMsg').textContent=e&&e.name==='NotAllowedError'?'Camera permission was blocked. Allow it in your browser settings, then try again.':(!isSecureContext?'Live camera needs a secure address (https or localhost).':'Camera unavailable: '+(e&&e.message||e))}}
+function stopStream(){cancelAnimationFrame(live.raf);if(live.stream)live.stream.getTracks().forEach(t=>t.stop());live.stream=null;const v=$('liveVideo');v.srcObject=null}
+function closeLive(){live.on=false;stopStream();$('live').hidden=true;document.body.classList.remove('living')}
+function liveLoop(){if(!live.on||!live.stream)return;live.raf=requestAnimationFrame(liveLoop);const v=$('liveVideo');if(v.readyState<2||!v.videoWidth)return;
+  const cap=pool.fallback?1:Math.max(1,pool.workers.length||pool.size());if(live.inflight>=cap)return;
+  const s=Math.min(1,live.side/Math.max(v.videoWidth,v.videoHeight)),w=Math.max(1,Math.round(v.videoWidth*s)),h=Math.max(1,Math.round(v.videoHeight*s));
+  if(!live.grab||live.grab.width!==w||live.grab.height!==h){live.grab=canvas(w,h);live.st=null}
+  const x=live.grab.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,w,h);const src=x.getImageData(0,0,w,h).data,id=++live.seq;live.inflight++;
+  pool.renderInline(src,w,h,live.rec).then(out=>{live.inflight--;if(!live.on||id<live.shown)return;live.shown=id;paintLive(src,out,w,h)}).catch(()=>{live.inflight--})}
+// settle: where the camera image is still, blend the finish gently so it does not crawl; anything moving takes the new frame
+function settleLive(src,out,w,h){const n=w*h;let S=live.st;
+  if(!S||S.w!==w||S.h!==h){S=live.st={w,h,ref:Float32Array.from(src),acc:Float32Array.from(out),d:new Float32Array(n),row:new Float32Array(n),res:new Uint8ClampedArray(out)};return S.res}
+  const {ref,acc,d,row,res}=S,T1=2,T2=6,KMIN=.15;
+  for(let p=0;p<n;p++){const i=p*4;d[p]=Math.max(Math.abs(src[i]-ref[i]),Math.abs(src[i+1]-ref[i+1]),Math.abs(src[i+2]-ref[i+2]))}
+  for(let y=0;y<h;y++){let s=0;for(let x=-2;x<w;x++){if(x+2<w)s+=d[y*w+x+2];if(x-3>=0)s-=d[y*w+x-3];if(x>=0)row[y*w+x]=s/5}}
+  for(let x=0;x<w;x++){let s=0;for(let y=-2;y<h;y++){if(y+2<h)s+=row[(y+2)*w+x];if(y-3>=0)s-=row[(y-3)*w+x];if(y>=0){const p=y*w+x,i=p*4,m=Math.max(s/5,d[p]*.5),k=m<=T1?KMIN:m>=T2?1:KMIN+(1-KMIN)*(m-T1)/(T2-T1);
+    for(let c=0;c<3;c++){ref[i+c]+=k*(src[i+c]-ref[i+c]);acc[i+c]+=k*(out[i+c]-acc[i+c]);res[i+c]=acc[i+c]}res[i+3]=255}}}
+  return res}
+function paintLive(src,out,w,h){const cv=$('liveView');if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;live.img=null}
+  const px=settleLive(src,out,w,h);if(!live.img)live.img=new ImageData(w,h);live.img.data.set(px);cv.getContext('2d').putImageData(live.img,0,0);
+  const t=performance.now();live.times.push(t);while(live.times.length&&t-live.times[0]>1000)live.times.shift();$('liveFps').textContent=live.times.length+' fps · '+w+'×'+h}
+async function shootLive(){const v=$('liveVideo');if(!live.on||!v.videoWidth)return;const c=canvas(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,0);const rec=copy(live.rec),name=live.name;closeLive();
+  try{setup(c,c.width,c.height);record('live-capture',{formula:name,width:c.width,height:c.height});cardTags=['LIVE'];transferNote=`Captured ${c.width} × ${c.height}. Rendered exactly with "${name}". KEEP it or export it.`;await batch(null,[rec])}
+  catch(e){status(e.message)}}
+$('liveClose').onclick=closeLive;$('liveShutter').onclick=shootLive;
+$('liveFlip').onclick=()=>{live.facing=live.facing==='user'?'environment':'user';if(live.on)startStream()};
+$('liveSize').onclick=()=>{live.side=live.side===320?480:320;$('liveSize').textContent=live.side===320?'FAST':'SHARP';live.st=null};
+addEventListener('keydown',e=>{if(live.on&&e.key==='Escape')closeLive();else if(live.on&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();shootLive()}});
+document.addEventListener('visibilitychange',()=>{if(!live.on)return;if(document.hidden)stopStream();else startStream()});
 refreshLibrary();state();

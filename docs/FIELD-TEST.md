@@ -22,6 +22,8 @@ Then tap Share, Add to Home Screen. Opening from the Home Screen icon makes Safa
 7. Close Safari fully. Reopen from the Home Screen icon. Is your formula still in the Creative Signature panel?
 8. Camera button: take a photo and SPIN it.
 9. Export, then the share button: does the iPhone share sheet open?
+10. Formula tile menu, Live camera. Note the fps in the top bar for FAST and SHARP. Does it feel live? FLIP to the front camera. Shoot: does the LIVE card match what you saw?
+11. Live camera for a minute: does the phone get hot or the frame rate drop?
 
 ## 2. Other people (3 to 5)
 

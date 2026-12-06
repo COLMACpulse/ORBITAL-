@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ORBITAL | Finish Breeder</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ORBITAL | Finish Breeder</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110e'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e38b3c' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e38b3c'/%3E%3C/svg%3E"><style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#120f0c;--panel:#1a1612;--panel2:#211c17;--line:#3a3027;--line2:#4a3d31;--ink:#ece3d6;--mute:#a3968a;--acc:#d7863a;--acc2:#f0a24f;--accbg:#3a2615}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -115,6 +115,18 @@ input[type=range]{accent-color:var(--acc);width:100%}
 .card h3{align-self:end;justify-self:start;height:auto}
 .card h3.tag{white-space:nowrap;letter-spacing:.06em}
 .card .pct{position:absolute;right:5px;top:5px;font-size:10px;font-weight:600;letter-spacing:.04em;background:rgba(10,8,6,.8);color:#ffd3a8;border:1px solid var(--acc);padding:1px 5px;border-radius:9px;pointer-events:none;align-self:start;justify-self:end}
+/* live camera */
+#live{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}#live[hidden]{display:none}
+.livebar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0b0907;border-bottom:1px solid var(--line)}.livebar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.06em}
+.livebar .tag{position:static;flex:none}
+#liveFps{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}#liveClose{font-size:22px;line-height:1;padding:4px 12px}
+.livestage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#liveView{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;image-rendering:auto}#liveView.mirror{transform:scaleX(-1)}
+#liveMsg{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#ffd3a8;margin:0;padding:0 16px}
+#liveVideo{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.livectl{display:flex;align-items:center;justify-content:space-around;padding:14px 12px calc(14px + env(safe-area-inset-bottom));background:#0b0907;border-top:1px solid var(--line)}
+.livectl button{min-width:86px}#liveShutter{width:70px;height:70px;min-width:0;border-radius:50%;border:4px solid #f3ead9;background:var(--acc);padding:0;box-shadow:0 0 0 3px #000 inset}
+#liveShutter:active{transform:scale(.94)}body.living{overflow:hidden}
 /* text guard */
 .guardrow{display:none;flex-wrap:wrap;gap:6px}.guardrow.on{display:flex}.guardrow button{font-size:11px;padding:8px 10px;letter-spacing:.08em}
 #editBoxes[aria-pressed=true]{background:var(--accbg);border-color:var(--acc)}
@@ -156,11 +168,18 @@ input[type=range]{accent-color:var(--acc);width:100%}
  .sigwrap{order:3}#signatureGrid{max-height:none}
  header{order:0}.foot{order:5}.finbar{gap:6px}#metrics{min-width:0;flex-basis:100%}
 }
-</style><body><div class="app" id="app">
+</style><body>
+<div id="live" hidden role="dialog" aria-label="Live camera">
+  <div class="livebar"><span class="tag">LIVE</span><b id="liveName"></b><span id="liveFps"></span><button id="liveClose" aria-label="Close live camera">&times;</button></div>
+  <div class="livestage"><canvas id="liveView"></canvas><p id="liveMsg"></p></div>
+  <video id="liveVideo" playsinline muted autoplay></video>
+  <div class="livectl"><button id="liveFlip">FLIP</button><button id="liveShutter" aria-label="Capture full resolution"></button><button id="liveSize">FAST</button></div>
+ </div>
+<div class="app" id="app">
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.22.2</div>
+ <div class="ver">v0.23</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -257,6 +276,6 @@ input[type=range]{accent-color:var(--acc);width:100%}
  <input type="file" id="vaultFile" accept=".json" hidden>
  <p class="fine">Reproduce needs the same source image and checks the preview hash. Transfer puts the selected formula on the current image.</p>
  <h3>ABOUT</h3>
- <p class="fine">ORBITAL v0.22.2. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
+ <p class="fine">ORBITAL v0.23. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
  <button id="drawerClose" style="margin-top:16px;width:100%">CLOSE</button>
 </aside>

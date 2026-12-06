@@ -1,5 +1,18 @@
 # Changelog
 
+v0.23 (live camera)
++ Formula tile menu, Live camera: full-screen live view with the kept formula running on every frame the device can keep up with. Same engine, preview size.
++ FAST (320 px) and SHARP (480 px) preview. FLIP between rear and front camera (front is mirrored on screen only). Esc closes. Space or Enter shoots.
++ Shutter grabs the full camera frame and renders it exactly with the formula. Lands as a LIVE card: KEEP or export as usual. Logged in lineage.
++ Live view settles still areas so the finish does not crawl (same idea as the motion tools).
++ Built-in tab icon (no favicon request when hosted).
++ Measured with Chrome's fake camera playing ClintTest on a 2-core box: FAST 15 to 25 fps, SHARP 10 to 13 fps. Capture is the exact recipe.
++ Needs a secure address on phones (https). Engine untouched.
+
+CREW ERRORS ON RECORD
+- First build placed the live overlay inside the settings drawer, whose transform trapped it off-screen. Frames rendered, nobody could see them. Caught by the test's first screenshot.
+- The LIVE tag reused the stage tag style and covered the formula name. Caught in screenshots.
+
 motion tools (experimental, no app UI)
 + tools/motion/run.sh: kept formula onto a video clip with the unchanged engine, settle still-area shimmer, keep audio. Reproduces byte for byte.
 + Founder's motion proof v0.1 worked (ClintTest, bmacBLUEbuzz). Follow-up found a fine shimmer in still areas: the finish changed about 5 levels per frame where the source changed about 1.
