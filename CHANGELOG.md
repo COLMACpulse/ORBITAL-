@@ -1,5 +1,12 @@
 # Changelog
 
+v0.23.1 (icon pass)
++ Settings rebuilt as rows: icon, name, and a one-line example of what each option does (Take photo, Try demo, Import/Save recipe, Search quality, Export size, One touch, Reproduce, Transfer, Import formula, Export lineage, Check this device).
++ Icons on SHOW ORIGINAL, FINISH / PNG, the text guard buttons (Find text, Edit boxes, Clear, Apply) and every formula tile menu item.
++ Phone: direction buttons and the bottom bar (Import, Spin, Resand, Keep) now show their icons instead of hiding them.
++ Fixed: on phone the current-direction dot covered the label.
++ Founder request: a lot was hiding in Settings with no hint of what it did.
+
 v0.23 (live camera)
 + Formula tile menu, Live camera: full-screen live view with the kept formula running on every frame the device can keep up with. Same engine, preview size.
 + FAST (320 px) and SHARP (480 px) preview. FLIP between rear and front camera (front is mirrored on screen only). Esc closes. Space or Enter shoots.

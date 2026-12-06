@@ -127,6 +127,18 @@ input[type=range]{accent-color:var(--acc);width:100%}
 .livectl{display:flex;align-items:center;justify-content:space-around;padding:14px 12px calc(14px + env(safe-area-inset-bottom));background:#0b0907;border-top:1px solid var(--line)}
 .livectl button{min-width:86px}#liveShutter{width:70px;height:70px;min-width:0;border-radius:50%;border:4px solid #f3ead9;background:var(--acc);padding:0;box-shadow:0 0 0 3px #000 inset}
 #liveShutter:active{transform:scale(.94)}body.living{overflow:hidden}
+/* settings items */
+.setitem{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;margin:6px 0;padding:11px 12px;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;cursor:pointer;color:var(--ink)}
+.setitem[hidden]{display:none}.setitem svg{color:var(--acc)}.setitem:hover:not(:disabled){border-color:var(--acc)}.setitem:disabled{opacity:.45;cursor:default}
+.setitem b{display:block;font-size:12px;letter-spacing:.14em;font-weight:600}
+.setitem small{display:block;margin-top:3px;color:var(--mute);font-size:11.5px;line-height:1.35;letter-spacing:0;text-transform:none;font-weight:400}
+.setsel{grid-template-columns:22px minmax(0,1fr)}.setsel select{grid-column:2;justify-self:start;margin-top:2px}
+.setabout{display:flex;gap:10px;align-items:flex-start;color:var(--mute)}.setabout svg{flex:none;margin-top:2px}.setabout p{margin:0}
+.setclose{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px}
+#compare,#export{display:inline-flex;align-items:center;gap:8px}
+.guardrow button{display:inline-flex;align-items:center;gap:6px}
+.menu button{display:flex;align-items:center;gap:10px}.menu button svg{flex:none;color:var(--acc)}
+#deviceOut:empty{display:none}
 /* text guard */
 .guardrow{display:none;flex-wrap:wrap;gap:6px}.guardrow.on{display:flex}.guardrow button{font-size:11px;padding:8px 10px;letter-spacing:.08em}
 #editBoxes[aria-pressed=true]{background:var(--accbg);border-color:var(--acc)}
@@ -157,14 +169,14 @@ input[type=range]{accent-color:var(--acc);width:100%}
  .app{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  header{gap:10px;padding:2px 2px 10px}.mark b{font-size:24px;letter-spacing:.38em}.mark svg{width:30px;height:30px}.tagline{display:none}
  .rail{order:2}.nav{display:none}
- .dirs{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}.dirs button{flex:none;width:auto;padding:9px 12px;font-size:12px}.dirs button svg{display:none}
+ .dirs{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}.dirs button{flex:none;width:auto;padding:8px 11px;font-size:12px;gap:7px}.dirs button svg{width:16px;height:16px}.dirs button.current:not([aria-pressed=true]):after{position:static;flex:none;margin-left:-1px}
  .rail .panel{padding:10px}.dirhint{display:none}
  .center{order:1}
  .views{grid-template-columns:1fr}.view.src{display:none}.view{aspect-ratio:auto;min-height:260px;max-height:62vh}.view canvas{max-height:calc(62vh - 2px)}
  #grid{grid-template-columns:repeat(6,minmax(84px,1fr));overflow-x:auto}
  .controls-panel{grid-template-columns:1fr}
  .actions{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#16120e;border-top:1px solid var(--line2);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px}
- .actions button{font-size:12px;padding:12px 4px;gap:6px}.actions button svg{display:none}
+ .actions button{font-size:11px;padding:7px 4px 6px;gap:3px;flex-direction:column}.actions button svg{width:20px;height:20px}
  .sigwrap{order:3}#signatureGrid{max-height:none}
  header{order:0}.foot{order:5}.finbar{gap:6px}#metrics{min-width:0;flex-basis:100%}
 }
@@ -179,7 +191,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.23</div>
+ <div class="ver">v0.23.1</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -203,7 +215,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
   <div class="view fin"><span class="tag" id="stageTitle">FINISH</span><div id="emptyFin"><b>&#9678;</b>Tap to import an image.</div><button class="arrow l" id="prevFin" aria-label="Previous finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><canvas id="hero" hidden></canvas><div id="boxLayer" hidden></div><button class="arrow r" id="nextFin" aria-label="Next finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </div>
  <canvas id="original"></canvas>
- <div class="finbar"><div id="metrics">Original source stays untouched.</div><small id="dimensions">No image loaded</small><small id="count">0 finishes</small><button id="compare">SHOW ORIGINAL</button><button id="export">FINISH / PNG</button><button id="share" hidden>SHARE / SAVE</button></div>
+ <div class="finbar"><div id="metrics">Original source stays untouched.</div><small id="dimensions">No image loaded</small><small id="count">0 finishes</small><button id="compare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">SHOW ORIGINAL</span></button><button id="export"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M4 19h16"/></svg><span class="lbl">FINISH / PNG</span></button><button id="share" hidden>SHARE / SAVE</button></div>
  <div id="traits" aria-live="polite"></div>
  <div id="grid"></div><p id="galleryHint"></p>
 
@@ -230,7 +242,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
   <div class="guardbox">
    <div class="eyebrow">TEXT GUARD</div>
    <div class="guardline"><div class="seg" id="guardSeg"><button data-g="off" aria-pressed="true">OFF</button><button data-g="crisp">CRISP</button><button data-g="original">ORIGINAL</button></div>
-   <div class="guardrow" id="guardRow"><button id="findText">FIND TEXT</button><button id="editBoxes" aria-pressed="false">EDIT BOXES</button><button id="clearBoxes">CLEAR</button><button id="applyGuard" class="primary">APPLY</button></div></div>
+   <div class="guardrow" id="guardRow"><button id="findText"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>FIND TEXT</button><button id="editBoxes" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" stroke-dasharray="3 2"/><path d="M8 12h8"/></svg>EDIT BOXES</button><button id="clearBoxes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l8-8 6 6-5 5H8z"/><path d="M13 19h7"/></svg>CLEAR</button><button id="applyGuard" class="primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>APPLY</button></div></div>
    <p class="fine" id="guardInfo">Off. Text gets the full finish.</p>
   </div>
  </section>
@@ -264,20 +276,28 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <aside id="drawer" aria-label="Settings">
  <h2>SETTINGS</h2>
  <h3>IMAGE</h3>
- <div class="grid2"><button id="cameraButton">TAKE PHOTO</button><button id="demo">TRY DEMO</button><button id="load">IMPORT RECIPE</button><button id="save">SAVE RECIPE</button></div>
+ <button id="cameraButton" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b class="lbl">TAKE PHOTO</b><small>Shoot with your camera and use the photo as the source.</small></span></button>
+ <button id="demo" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg><span><b class="lbl">TRY DEMO</b><small>Loads a built-in test picture so you can SPIN right away.</small></span></button>
+ <button id="load" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 10v7M9 14l3 3 3-3"/></svg><span><b class="lbl">IMPORT RECIPE</b><small>Open one finish someone sent you, like orbital-recipe.json.</small></span></button>
+ <button id="save" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 17v-7M9 13l3-3 3 3"/></svg><span><b class="lbl">SAVE RECIPE</b><small>Save the selected finish as a small file to share or reuse.</small></span></button>
  <input id="camera" type="file" accept="image/*" capture="environment" hidden><input id="file" type="file" accept="image/*" hidden><input id="recipefile" type="file" accept="application/json,.json" hidden>
  <h3>PROCESSING</h3>
- <label class="row">Search quality <select id="quality"><option value="field">FIELD · 18 candidates</option><option value="studio" selected>STUDIO · 36 candidates</option></select></label>
- <label class="row">Export size <select id="exportSize"><option value="2048">2048 px</option><option value="4096">4096 px</option><option value="0">Original dimensions</option></select></label>
- <div class="grid2"><button id="quick">ONE TOUCH: OFF</button><button id="cancel" hidden>CANCEL</button></div>
+ <label class="setitem setsel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.2"/></svg><span><b>SEARCH QUALITY</b><small>FIELD is quicker, good for phones. STUDIO tries twice as many candidates per card.</small></span><select id="quality"><option value="field">FIELD · 18 candidates</option><option value="studio" selected>STUDIO · 36 candidates</option></select></label>
+ <label class="setitem setsel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg><span><b>EXPORT SIZE</b><small>2048 px suits web and social. Original keeps every pixel.</small></span><select id="exportSize"><option value="2048">2048 px</option><option value="4096">4096 px</option><option value="0">Original dimensions</option></select></label>
+ <button id="quick" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5a1.5 1.5 0 0 1 3 0V12a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.3-2.5L5 15.5a1.5 1.5 0 0 1 2.6-1.5L9 16"/></svg><span><b class="lbl">ONE TOUCH: OFF</b><small>Hides the sliders. Just SPIN, pick and KEEP.</small></span></button>
+ <button id="cancel" class="setitem" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b class="lbl">CANCEL</b><small>Stops the current SPIN.</small></span></button>
  <h3>FORMULAS</h3>
- <div class="grid2"><button id="vaultReplay">REPRODUCE</button><button id="vaultTransfer">TRANSFER</button><button id="vaultImport">IMPORT FORMULA</button><button id="vaultTrail">EXPORT LINEAGE</button></div>
-   <h3>THIS DEVICE</h3><button id="deviceCheck" style="width:100%">CHECK THIS DEVICE</button><p class="fine" id="deviceOut">Checks whether formulas reproduce exactly here.</p>
+ <button id="vaultReplay" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b class="lbl">REPRODUCE</b><small>Same image, same formula: re-renders it and proves an exact match.</small></span></button>
+ <button id="vaultTransfer" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="7" height="9" rx="1"/><rect x="14" y="9" width="7" height="9" rx="1"/><path d="M10 10.5h5M13 8.5l2 2-2 2"/></svg><span><b class="lbl">TRANSFER</b><small>Puts the selected formula on the image you have open now.</small></span></button>
+ <button id="vaultImport" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v4h16v-4"/><path d="M12 4v11M8 11l4 4 4-4"/></svg><span><b class="lbl">IMPORT FORMULA</b><small>Adds a formula file to your library, like bmacBLUEbuzz.json.</small></span></button>
+ <button id="vaultTrail" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M6 13c0-3 4-4 10-4"/></svg><span><b class="lbl">EXPORT LINEAGE</b><small>Saves the full history of picks and locks behind your work.</small></span></button>
  <input type="file" id="vaultFile" accept=".json" hidden>
- <p class="fine">Reproduce needs the same source image and checks the preview hash. Transfer puts the selected formula on the current image.</p>
+ <h3>THIS DEVICE</h3>
+ <button id="deviceCheck" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M9.8 12l1.6 1.6 3-3.2"/></svg><span><b class="lbl">CHECK THIS DEVICE</b><small>Tells you if formulas reproduce exactly on this phone or computer.</small></span></button>
+ <p class="fine" id="deviceOut"></p>
  <h3>ABOUT</h3>
- <p class="fine">ORBITAL v0.23. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
- <button id="drawerClose" style="margin-top:16px;width:100%">CLOSE</button>
+ <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.23.1. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
+ <button id="drawerClose" class="setclose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>CLOSE</button>
 </aside>
 <script>
 const clamp=(x,a=0,b=255)=>Math.max(a,Math.min(b,x));
@@ -472,6 +492,7 @@ function paint(cv,px,w,h){cv.width=w;cv.height=h;cv.getContext('2d').putImageDat
 const tick=()=>new Promise(r=>setTimeout(r,0));
 
 // ---------- worker pool: persistent, parallel, sources posted once per batch ----------
+const lbl=id=>{const e=$(id);return e.querySelector('.lbl')||e};
 const pool={workers:[],idle:[],queue:[],pending:new Map(),sources:new Map(),seq:0,fallback:false,
   size(){let hc=navigator.hardwareConcurrency||4;return Math.min(4,Math.max(2,hc-1))},
   start(){if(this.workers.length||this.fallback)return;let url;
@@ -521,7 +542,7 @@ function state(){document.body.classList.toggle('nosrc',!source);syncStage();$('
   for(const id of ['file','camera','cameraButton','uploadButton','demo','load'])$(id).disabled=busy}
 function clearShare(){shareFile=null;$('share').hidden=true}
 function choose(i){if(!recipes[i])return;if(i!==selected)clearShare();selected=i;lastExport=null;
-  if(nodes[i])record('select',{id:nodes[i].id,recipe:recipes[i]});showing=false;$('compare').textContent='SHOW ORIGINAL';
+  if(nodes[i])record('select',{id:nodes[i].id,recipe:recipes[i]});showing=false;lbl('compare').textContent='SHOW ORIGINAL';
   document.querySelectorAll('.card').forEach((el,j)=>el.classList.toggle('active',i===j));state();upgradeHero(i)}
 async function upgradeHero(i){if(heroCache[i]||!base)return;let rec=recipes[i];
   try{let px=await pool.render('hero',rec,3,batchGuard);if(recipes[i]!==rec)return;let cv=canvas(base.width,base.height);paint(cv,px,base.width,base.height);heroCache[i]=cv;if(selected===i&&!showing)syncStage()}catch(e){}}
@@ -543,7 +564,7 @@ function setup(img,w,h){if(w*h>24000000||Math.max(w,h)>8192)throw Error('Source 
   $('original').width=base.width;$('original').height=base.height;$('original').getContext('2d').drawImage(base,0,0);
   pool.setSource('hero',pixelsOf(base),base.width,base.height);
   let card=scaled(base,CARD);pool.setSource('card',pixelsOf(card),card.width,card.height);
-  proxyInfo=null;guard.boxes=[];detected=false;if(guard.mode!=='off')setTimeout(()=>findText(),0);recipes=[];selected=-1;$('grid').replaceChildren();showing=false;$('compare').textContent='SHOW ORIGINAL';
+  proxyInfo=null;guard.boxes=[];detected=false;if(guard.mode!=='off')setTimeout(()=>findText(),0);recipes=[];selected=-1;$('grid').replaceChildren();showing=false;lbl('compare').textContent='SHOW ORIGINAL';
   status(`${w} × ${h} loaded. Ready to spin.`);state()}
 async function intake(input){let f=input.files[0];if(!f||busy)return;busy=true;state();let url;
   try{status('Loading image…');url=URL.createObjectURL(f);let im=new Image();im.src=url;await im.decode();setup(im,im.naturalWidth,im.naturalHeight)}
@@ -566,7 +587,7 @@ for(const [id,out] of [['rpm','rv'],['pressure','pv'],['orbit','ov']])$(id).onin
 async function batch(parent=null,imported=null,replayParent=null){if(busy||!source)return;
   let parentNode=replayParent||(parent?currentNode():null);let t0=performance.now();
   nodes=[];lastExport=null;cancelled=false;clearShare();busy=true;recipes=[];heroCache=[];selected=-1;showing=false;
-  $('compare').textContent='SHOW ORIGINAL';$('grid').replaceChildren();state();
+  lbl('compare').textContent='SHOW ORIGINAL';$('grid').replaceChildren();state();
   let fallback=0,retries=0;batchGuard=guardSnap();
   try{let q=QUALITY[$('quality').value]||QUALITY.studio,gate=!imported&&$('diverse').checked;
     if(!proxyInfo||proxyInfo.size!==q.size){let pc=scaled(base,q.size);proxyInfo={size:q.size,pixels:pixelsOf(pc),w:pc.width,h:pc.height};pool.setSource('proxy',proxyInfo.pixels,pc.width,pc.height)}
@@ -588,8 +609,8 @@ async function batch(parent=null,imported=null,replayParent=null){if(busy||!sour
   finally{cardTags=null;busy=false;state()}}
 $('spin').onclick=()=>batch();$('resand').onclick=()=>batch(recipes[selected]);
 $('cancel').onclick=()=>{cancelled=true;pool.cancel()};
-$('compare').onclick=()=>{showing=!showing;$('compare').textContent=showing?'SHOW FINISHES':'SHOW ORIGINAL';syncStage()};
-$('quick').onclick=()=>{let on=document.querySelector('main').classList.toggle('quick');$('quick').textContent='ONE TOUCH: '+(on?'ON':'OFF')};
+$('compare').onclick=()=>{showing=!showing;lbl('compare').textContent=showing?'SHOW FINISHES':'SHOW ORIGINAL';syncStage()};
+$('quick').onclick=()=>{let on=document.querySelector('main').classList.toggle('quick');lbl('quick').textContent='ONE TOUCH: '+(on?'ON':'OFF')};
 $('share').onclick=async()=>{try{if(shareFile&&navigator.canShare?.({files:[shareFile]}))await navigator.share({files:[shareFile]});else if(shareFile)download(shareFile,shareFile.name)}catch(e){status(e.message)}};
 if(matchMedia('(max-width:900px)').matches){$('quality').value='field';$('quick').click()}else $('exportSize').value='0';
 
@@ -653,8 +674,9 @@ function refreshSignature(){const grid=$('signatureGrid');if(!grid)return;grid.r
   $('signatureCount').textContent=library.length+' kept';signatureDetail()}
 function selectFormula(i){$('formulaList').value=i;[...document.querySelectorAll('.signatureTile')].forEach(t=>t.classList.remove('sel'));refreshSignature()}
 function closeMenu(){document.querySelectorAll('.menu').forEach(m=>m.remove())}
+const MENU_ICONS={"Live camera": "<rect x=\"3\" y=\"7\" width=\"12\" height=\"10\" rx=\"2\"/><path d=\"M15 11l6-3v8l-6-3\"/>", "Transfer to this image": "<rect x=\"3\" y=\"6\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"14\" y=\"9\" width=\"7\" height=\"9\" rx=\"1\"/><path d=\"M10 10.5h5M13 8.5l2 2-2 2\"/>", "Restore for RESAND (same image)": "<path d=\"M20 11a8 8 0 0 0-14.3-4.9M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9M20 20v-4h-4\"/>", "Rename": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/>", "Remove": "<path d=\"M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13\"/>"};
 function openMenu(anchor,i){closeMenu();const m=document.createElement('div');m.className='menu';
-  for(const [label,fn] of [['Live camera',()=>openLive(i)],['Transfer to this image',()=>applyFormula(library[i],true)],['Restore for RESAND (same image)',()=>applyFormula(library[i],false)],['Rename',()=>renameFormula(i)],['Remove',()=>deleteFormula(i)]]){const b=document.createElement('button');b.textContent=label;b.onclick=e=>{e.stopPropagation();closeMenu();fn()};m.append(b)}
+  for(const [label,fn] of [['Live camera',()=>openLive(i)],['Transfer to this image',()=>applyFormula(library[i],true)],['Restore for RESAND (same image)',()=>applyFormula(library[i],false)],['Rename',()=>renameFormula(i)],['Remove',()=>deleteFormula(i)]]){const b=document.createElement('button');b.innerHTML=MENU_ICONS[label]?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MENU_ICONS[label]+'</svg>':'';b.append(label);b.onclick=e=>{e.stopPropagation();closeMenu();fn()};m.append(b)}
   document.body.append(m);const r=anchor.getBoundingClientRect();m.style.top=(scrollY+r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,scrollX+r.right-m.offsetWidth))+'px'}
 document.addEventListener('click',closeMenu);
 function renameFormula(i){if(busy)return;let f=library[i];if(!f)return;let n=prompt('Formula name',f.name);

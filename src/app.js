@@ -18,6 +18,7 @@ function paint(cv,px,w,h){cv.width=w;cv.height=h;cv.getContext('2d').putImageDat
 const tick=()=>new Promise(r=>setTimeout(r,0));
 
 // ---------- worker pool: persistent, parallel, sources posted once per batch ----------
+const lbl=id=>{const e=$(id);return e.querySelector('.lbl')||e};
 const pool={workers:[],idle:[],queue:[],pending:new Map(),sources:new Map(),seq:0,fallback:false,
   size(){let hc=navigator.hardwareConcurrency||4;return Math.min(4,Math.max(2,hc-1))},
   start(){if(this.workers.length||this.fallback)return;let url;
@@ -67,7 +68,7 @@ function state(){document.body.classList.toggle('nosrc',!source);syncStage();$('
   for(const id of ['file','camera','cameraButton','uploadButton','demo','load'])$(id).disabled=busy}
 function clearShare(){shareFile=null;$('share').hidden=true}
 function choose(i){if(!recipes[i])return;if(i!==selected)clearShare();selected=i;lastExport=null;
-  if(nodes[i])record('select',{id:nodes[i].id,recipe:recipes[i]});showing=false;$('compare').textContent='SHOW ORIGINAL';
+  if(nodes[i])record('select',{id:nodes[i].id,recipe:recipes[i]});showing=false;lbl('compare').textContent='SHOW ORIGINAL';
   document.querySelectorAll('.card').forEach((el,j)=>el.classList.toggle('active',i===j));state();upgradeHero(i)}
 async function upgradeHero(i){if(heroCache[i]||!base)return;let rec=recipes[i];
   try{let px=await pool.render('hero',rec,3,batchGuard);if(recipes[i]!==rec)return;let cv=canvas(base.width,base.height);paint(cv,px,base.width,base.height);heroCache[i]=cv;if(selected===i&&!showing)syncStage()}catch(e){}}
@@ -89,7 +90,7 @@ function setup(img,w,h){if(w*h>24000000||Math.max(w,h)>8192)throw Error('Source 
   $('original').width=base.width;$('original').height=base.height;$('original').getContext('2d').drawImage(base,0,0);
   pool.setSource('hero',pixelsOf(base),base.width,base.height);
   let card=scaled(base,CARD);pool.setSource('card',pixelsOf(card),card.width,card.height);
-  proxyInfo=null;guard.boxes=[];detected=false;if(guard.mode!=='off')setTimeout(()=>findText(),0);recipes=[];selected=-1;$('grid').replaceChildren();showing=false;$('compare').textContent='SHOW ORIGINAL';
+  proxyInfo=null;guard.boxes=[];detected=false;if(guard.mode!=='off')setTimeout(()=>findText(),0);recipes=[];selected=-1;$('grid').replaceChildren();showing=false;lbl('compare').textContent='SHOW ORIGINAL';
   status(`${w} × ${h} loaded. Ready to spin.`);state()}
 async function intake(input){let f=input.files[0];if(!f||busy)return;busy=true;state();let url;
   try{status('Loading image…');url=URL.createObjectURL(f);let im=new Image();im.src=url;await im.decode();setup(im,im.naturalWidth,im.naturalHeight)}
@@ -112,7 +113,7 @@ for(const [id,out] of [['rpm','rv'],['pressure','pv'],['orbit','ov']])$(id).onin
 async function batch(parent=null,imported=null,replayParent=null){if(busy||!source)return;
   let parentNode=replayParent||(parent?currentNode():null);let t0=performance.now();
   nodes=[];lastExport=null;cancelled=false;clearShare();busy=true;recipes=[];heroCache=[];selected=-1;showing=false;
-  $('compare').textContent='SHOW ORIGINAL';$('grid').replaceChildren();state();
+  lbl('compare').textContent='SHOW ORIGINAL';$('grid').replaceChildren();state();
   let fallback=0,retries=0;batchGuard=guardSnap();
   try{let q=QUALITY[$('quality').value]||QUALITY.studio,gate=!imported&&$('diverse').checked;
     if(!proxyInfo||proxyInfo.size!==q.size){let pc=scaled(base,q.size);proxyInfo={size:q.size,pixels:pixelsOf(pc),w:pc.width,h:pc.height};pool.setSource('proxy',proxyInfo.pixels,pc.width,pc.height)}
@@ -134,8 +135,8 @@ async function batch(parent=null,imported=null,replayParent=null){if(busy||!sour
   finally{cardTags=null;busy=false;state()}}
 $('spin').onclick=()=>batch();$('resand').onclick=()=>batch(recipes[selected]);
 $('cancel').onclick=()=>{cancelled=true;pool.cancel()};
-$('compare').onclick=()=>{showing=!showing;$('compare').textContent=showing?'SHOW FINISHES':'SHOW ORIGINAL';syncStage()};
-$('quick').onclick=()=>{let on=document.querySelector('main').classList.toggle('quick');$('quick').textContent='ONE TOUCH: '+(on?'ON':'OFF')};
+$('compare').onclick=()=>{showing=!showing;lbl('compare').textContent=showing?'SHOW FINISHES':'SHOW ORIGINAL';syncStage()};
+$('quick').onclick=()=>{let on=document.querySelector('main').classList.toggle('quick');lbl('quick').textContent='ONE TOUCH: '+(on?'ON':'OFF')};
 $('share').onclick=async()=>{try{if(shareFile&&navigator.canShare?.({files:[shareFile]}))await navigator.share({files:[shareFile]});else if(shareFile)download(shareFile,shareFile.name)}catch(e){status(e.message)}};
 if(matchMedia('(max-width:900px)').matches){$('quality').value='field';$('quick').click()}else $('exportSize').value='0';
 
@@ -199,8 +200,9 @@ function refreshSignature(){const grid=$('signatureGrid');if(!grid)return;grid.r
   $('signatureCount').textContent=library.length+' kept';signatureDetail()}
 function selectFormula(i){$('formulaList').value=i;[...document.querySelectorAll('.signatureTile')].forEach(t=>t.classList.remove('sel'));refreshSignature()}
 function closeMenu(){document.querySelectorAll('.menu').forEach(m=>m.remove())}
+const MENU_ICONS={"Live camera": "<rect x=\"3\" y=\"7\" width=\"12\" height=\"10\" rx=\"2\"/><path d=\"M15 11l6-3v8l-6-3\"/>", "Transfer to this image": "<rect x=\"3\" y=\"6\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"14\" y=\"9\" width=\"7\" height=\"9\" rx=\"1\"/><path d=\"M10 10.5h5M13 8.5l2 2-2 2\"/>", "Restore for RESAND (same image)": "<path d=\"M20 11a8 8 0 0 0-14.3-4.9M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9M20 20v-4h-4\"/>", "Rename": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/>", "Remove": "<path d=\"M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13\"/>"};
 function openMenu(anchor,i){closeMenu();const m=document.createElement('div');m.className='menu';
-  for(const [label,fn] of [['Live camera',()=>openLive(i)],['Transfer to this image',()=>applyFormula(library[i],true)],['Restore for RESAND (same image)',()=>applyFormula(library[i],false)],['Rename',()=>renameFormula(i)],['Remove',()=>deleteFormula(i)]]){const b=document.createElement('button');b.textContent=label;b.onclick=e=>{e.stopPropagation();closeMenu();fn()};m.append(b)}
+  for(const [label,fn] of [['Live camera',()=>openLive(i)],['Transfer to this image',()=>applyFormula(library[i],true)],['Restore for RESAND (same image)',()=>applyFormula(library[i],false)],['Rename',()=>renameFormula(i)],['Remove',()=>deleteFormula(i)]]){const b=document.createElement('button');b.innerHTML=MENU_ICONS[label]?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MENU_ICONS[label]+'</svg>':'';b.append(label);b.onclick=e=>{e.stopPropagation();closeMenu();fn()};m.append(b)}
   document.body.append(m);const r=anchor.getBoundingClientRect();m.style.top=(scrollY+r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,scrollX+r.right-m.offsetWidth))+'px'}
 document.addEventListener('click',closeMenu);
 function renameFormula(i){if(busy)return;let f=library[i];if(!f)return;let n=prompt('Formula name',f.name);
