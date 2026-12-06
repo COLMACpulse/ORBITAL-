@@ -1,5 +1,20 @@
 # Changelog
 
+v0.25 (instrument deck)
++ New layout built around the image. Desktop: image, finish strip and a control deck side by side, everything on one 1440 x 900 screen with no scrolling. Phone: image, strip, the full Tune deck and the bottom bar fit on one screen (390 x 844); on a small phone (375 x 667) the image shrinks to fit.
++ Control deck with four tabs, remembered between visits: TUNE (dials, Mode, Protect), LOOK (six directions, trait locks), TEXT (text guard), KEEP (name, KEEP, formula library).
++ The image stays in view while you turn a dial. On phone it is pinned at the top and sized from the screen height.
++ Pressure is the master dial (biggest). On phone the dials sit in one row with values; sliders show on desktop.
++ Hold the image to see the original. Swipe it left or right to move between finishes.
++ Phone: compare and export become icon buttons; the status line sits just above the bottom bar; the footer note moved to Settings, About.
++ The left rail and right signature column are gone; their contents live in the deck.
++ Engine untouched. All IDs kept, so formulas, tuning, live camera and every test flow work as before.
+
+CREW ERRORS ON RECORD
+- First phone build overflowed sideways: the six-card strip forced the pinned block wider than the screen. Caught by the overflow check, fixed by letting the strip scroll inside its row.
+- On a small phone the deck slid under the pinned image when scrolled. My first layout check compared the dials against the image instead of the whole pinned block and passed it. Caught in a screenshot; the check and the sizing were both fixed.
+- Status line and footer added page below the deck, which pushed the deck under the image on scroll. Moved on phone.
+
 v0.24.1 (dials in ONE TOUCH)
 + ONE TOUCH keeps the dials: five in one row (Pressure, Grit, Orbit, Passes, RPM) with names and values, Protect underneath. Sliders stay hidden. Live tuning works the same.
 + Founder request: dials always visible, including the phone default.

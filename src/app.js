@@ -400,4 +400,23 @@ for(const [id,name] of DIALS){const s=$(id),lab=s.closest('label'),k=document.cr
   k.addEventListener('keydown',e=>{const st=+s.step||1,big=Math.max(st,Math.round(((+s.max)-(+s.min))/10));const m={ArrowUp:st,ArrowRight:st,ArrowDown:-st,ArrowLeft:-st,PageUp:big,PageDown:-big}[e.key];
     if(m===undefined&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();if(id!=='rpm'&&!tune)tuneBegin();const v=e.key==='Home'?+s.min:e.key==='End'?+s.max:+s.value+m;if(setSlider(s,v)&&id!=='rpm')tunePreview();clearTimeout(k._t);k._t=setTimeout(()=>{if(id!=='rpm')tuneEnd()},400)})}
 drawKnobs();
+// ---------- v0.25 instrument deck ----------
+$('compare').title='Show original (or hold the image)';$('export').title='Export finish as PNG';$('compare').setAttribute('aria-label','Show original');$('export').setAttribute('aria-label','Export finish as PNG');
+function openTab(t){if(!document.querySelector(`.pane[data-pane="${t}"]`))t='tune';
+  document.querySelectorAll('.decktabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===t));try{localStorage.setItem('orbital.tab',t)}catch(e){}if(t==='text')drawBoxes()}
+document.querySelectorAll('.decktabs button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+document.querySelector('.decktabs').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('.decktabs button')],i=bs.indexOf(document.activeElement);if(i<0)return;
+  const j=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i+bs.length-1)%bs.length:-1;if(j<0)return;e.preventDefault();bs[j].focus();openTab(bs[j].dataset.tab)});
+try{openTab(localStorage.getItem('orbital.tab')||'tune')}catch(e){openTab('tune')}
+// hold the image to see the original; swipe it to move between finishes
+(()=>{const v=$('hero').parentElement;let st=null;
+  const end=()=>{if(!st)return;clearTimeout(st.t);const was=st;st=null;if(was.peek){showing=false;v.classList.remove('peek');syncStage()}};
+  v.addEventListener('pointerdown',e=>{if(!source||selected<0||editMode||e.button>0||e.target.closest('button,#boxLayer'))return;
+    st={x:e.clientX,y:e.clientY,peek:false,swiped:false,t:setTimeout(()=>{if(!st||st.swiped)return;st.peek=true;showing=true;v.classList.add('peek');syncStage();$('stageTitle').textContent='ORIGINAL'},170)}});
+  v.addEventListener('pointermove',e=>{if(!st||st.peek||st.swiped)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){st.swiped=true;clearTimeout(st.t);if(recipes.length)choose((selected+(dx<0?1:recipes.length-1))%recipes.length)}
+    else if(Math.abs(dy)>14){clearTimeout(st.t)}});
+  v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);v.addEventListener('pointerleave',end);
+  v.addEventListener('contextmenu',e=>{if(st)e.preventDefault()})})();
 refreshLibrary();state();

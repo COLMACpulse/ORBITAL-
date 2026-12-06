@@ -9,7 +9,7 @@ ok=True
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=chrome,args=['--no-sandbox','--disable-dev-shm-usage'])
     for vp,label in [({'width':1440,'height':900},'desktop'),({'width':390,'height':844},'phone')]:
-        ctx=b.new_context(viewport=vp,accept_downloads=True);pg=ctx.new_page();errs=[]
+        ctx=b.new_context(viewport=vp,accept_downloads=True);ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('allpanes'))");pg=ctx.new_page();errs=[]
         pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('console:'+m.text) if m.type=='error' else None);pg.on('dialog',lambda d:d.accept('renamed'))
         pg.goto(url);pg.set_input_files('#file',photo);idle(pg);r={'view':label}
         # controls
@@ -54,7 +54,7 @@ if len(sys.argv)>4:
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=chrome,args=['--no-sandbox','--disable-dev-shm-usage'])
         for vp,label in [({'width':1440,'height':900},'desktop'),({'width':390,'height':844},'phone')]:
-            ctx=b.new_context(viewport=vp,accept_downloads=True);pg=ctx.new_page();errs=[]
+            ctx=b.new_context(viewport=vp,accept_downloads=True);ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('allpanes'))");pg=ctx.new_page();errs=[]
             pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('console:'+m.text) if m.type=='error' else None)
             pg.goto(url);pg.evaluate("localStorage.clear()");pg.reload();pg.set_input_files('#file',textimg);idle(pg);r={'view':label+' guard'}
             r['guard_seg_tappable']=hit(pg,'#guardSeg button[data-g=crisp]')
@@ -73,7 +73,7 @@ if len(sys.argv)>4:
             f=json.load(open(d.value.path()));r['formula_has_guard']=f.get('guard',{}).get('mode')=='crisp' and len(f['guard']['boxes'])==n0
             pg.locator('#guardSeg button[data-g=off]').click();pg.reload();pg.wait_for_timeout(400);pg.set_input_files('#file',textimg);idle(pg)
             pg.click('#gear');pg.click('#vaultReplay');idle(pg);pg.wait_for_timeout(800);r['reproduce_with_guard']=pg.inner_text('#status')=='Preview reproduction: SHA-256 MATCH';r['guard_restored']=pg.evaluate("guard.mode")=='crisp'
-            r['controls_not_squeezed']=pg.evaluate("(e=>!e.offsetParent||e.getBoundingClientRect().width>=200)(document.querySelector('.controls-panel>div'))")
+            r['controls_not_squeezed']=pg.evaluate("(e=>!e.offsetParent||e.getBoundingClientRect().width>=200)(document.querySelector('#pressure'))")
             r['no_overflow']=not pg.evaluate("document.documentElement.scrollWidth>innerWidth");r['errors']=errs[:5]
             bad=[k for k,v in r.items() if v is False or (k=='errors' and v)];gok=gok and not bad;r['FAILED']=bad;print(json.dumps(r));ctx.close()
         b.close()

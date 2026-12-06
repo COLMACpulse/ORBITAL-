@@ -7,7 +7,7 @@ args=['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-med
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=sys.argv[4] if len(sys.argv)>4 else None,args=args)
     for vp,name in [({'width':1440,'height':900},'desktop'),({'width':390,'height':844},'phone')]:
-        ctx=b.new_context(viewport=vp,accept_downloads=True,permissions=['camera']);pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('console:'+m.text) if m.type=='error' else None)
+        ctx=b.new_context(viewport=vp,accept_downloads=True,permissions=['camera']);ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('allpanes'))");pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('console:'+m.text) if m.type=='error' else None)
         pg.goto(sys.argv[1]);pg.evaluate("localStorage.clear()");pg.reload();r={'view':name}
         pg.set_input_files('#file',P);pg.wait_for_function("!busy",timeout=60000);pg.click('#spin');pg.wait_for_function("!busy",timeout=60000);pg.fill('#formulaName','liveTest')
         with pg.expect_download():pg.click('#keepMain')

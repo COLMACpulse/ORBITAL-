@@ -14,7 +14,7 @@ Single offline HTML file. No install, no network, nothing leaves the device.
 
 ## Status
 
-Private. v0.24: tuner dials, live camera, look match on transfer, text guard, studio layout, v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
+Private. v0.25: instrument deck layout, tuner dials, live camera, look match on transfer, text guard, studio layout, v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
 
 ## Run it
 
@@ -39,6 +39,7 @@ Private. v0.24: tuner dials, live camera, look match on transfer, text guard, st
 
 ![Look match](docs/screenshot-match-desktop.png)
 
+11. **THE DECK.** Controls live in four tabs beside (desktop) or below (phone) the image: TUNE, LOOK, TEXT, KEEP. Hold the image to see the original; swipe it to change finish.
 10. **TUNE.** Select a finish, then press, hold and drag a dial. The finish changes live; let go to keep the tuned version. Same seed and treatments.
 9. **LIVE CAMERA.** From a formula's tile menu. Live view runs the formula at preview size; the shutter renders the full frame exactly. Needs https on phones.
 
@@ -62,6 +63,7 @@ test/print.cjs        fingerprint and fit on synthetic images
 test/match.py         transfer with look match in the browser
 test/live.py          live camera with a fake camera feed
 test/tune.py          tuner dials and live tuning
+test/layout.py        deck layout: fits the screen, tabs, hold and swipe
 test/smoke.py         headless browser walk-through (Playwright + Chrome)
 boneyard/             unchanged v0.17 to v0.21.1 builds, v8 kernel
 docs/proof/           v0.18 vs v0.19 proof sheets on ten test images

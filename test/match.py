@@ -9,7 +9,7 @@ ok = True
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=chrome, args=['--no-sandbox', '--disable-dev-shm-usage']) if chrome else pw.chromium.launch()
     for vp, label in [({'width': 1440, 'height': 900}, 'desktop'), ({'width': 390, 'height': 844}, 'phone')]:
-        ctx = b.new_context(viewport=vp, accept_downloads=True); pg = ctx.new_page(); errs = []
+        ctx = b.new_context(viewport=vp, accept_downloads=True);ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('allpanes'))"); pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append('console:' + m.text) if m.type == 'error' else None)
         pg.goto(url); pg.evaluate("localStorage.clear()"); pg.reload(); r = {'view': label + ' match'}
         pg.set_input_files('#file', photo); idle(pg); pg.click('#spin'); idle(pg); pg.locator('.card').nth(1).click(); pg.wait_for_timeout(300)

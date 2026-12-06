@@ -181,6 +181,23 @@ input[type=range]{accent-color:var(--acc);width:100%}
 .quick .ctl .rpmrow span small{font-size:9px}
 .quick .tunehint{text-align:center}.quick .controls-panel{grid-template-columns:1fr}
 /* tablet */
+/* v0.25 instrument deck */
+.app{grid-template-columns:minmax(0,1fr);max-width:1600px}
+header{padding:4px 8px 10px}
+.center{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);grid-template-areas:"stage deck" "actions deck" "status deck";grid-template-rows:auto auto 1fr;gap:12px 14px;align-items:start}
+.stagewrap{grid-area:stage;display:flex;flex-direction:column;gap:10px;min-width:0}
+.deck{grid-area:deck;position:sticky;top:10px;display:flex;flex-direction:column;max-height:calc(100vh - 20px);padding:0;overflow:hidden}
+.actions{grid-area:actions}#status{grid-area:status;margin:0}
+.decktabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);flex:none}
+.decktabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 4px 9px;background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;font-size:11px;letter-spacing:.16em;color:var(--mute);cursor:pointer}
+@media (hover:hover){.decktabs button:hover{color:var(--ink)}}.decktabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}.decktabs button[aria-selected=true] svg{color:var(--acc)}
+.pane{display:none;padding:14px 16px 16px;overflow:auto;min-height:0}.pane.on{display:block}
+.pane .eyebrow:first-child{margin-top:0}.pane .modebox{margin-top:14px}.pane .guardbox{grid-column:auto;border-top:0;padding-top:0}
+.pane #signatureGrid{max-height:none}.pane .sig{gap:10px}.pane .sighead h2{font-size:15px}
+.pane .dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pane .dirs button{width:100%}
+.knob[data-for=pressure],.knob[data-for=pressure] svg{width:50px;height:50px}
+.view.fin{touch-action:pan-y}.view.fin.peek .tag{background:var(--acc);color:#1a1209;border-color:var(--acc)}
+.allpanes .pane{display:block}.allpanes .stagewrap,.allpanes .deck{position:static;max-height:none;overflow:visible}
 @media(max-width:1280px){.app{grid-template-columns:200px minmax(0,1fr) 320px}.ctl{grid-template-columns:1fr}.mark b{font-size:32px}.tagline{font-size:14px}}
 /* phone */
 @media(max-width:900px){
@@ -199,6 +216,38 @@ input[type=range]{accent-color:var(--acc);width:100%}
  .sigwrap{order:3}#signatureGrid{max-height:none}
  header{order:0}.foot{order:5}.finbar{gap:6px}#metrics{min-width:0;flex-basis:100%}
 }
+@media(max-width:900px){
+ .center{display:flex;flex-direction:column;gap:8px}
+ .stagewrap{position:sticky;top:0;z-index:25;background:var(--bg);margin:0 -10px;padding:6px 10px;gap:6px;border-bottom:1px solid var(--line)}
+ .view{min-height:0;height:36vh;max-height:36vh}.view canvas{max-height:calc(36vh - 2px)}
+ #metrics,#dimensions{display:none}.finbar{flex-wrap:nowrap;gap:6px}.finbar button{padding:6px 9px;font-size:11px;gap:5px}.finbar button svg{width:15px;height:15px}#count{margin-right:auto;font-size:11px}
+ #grid{grid-template-columns:repeat(6,76px);gap:6px}
+ .deck{position:static;max-height:none;overflow:visible}
+ .decktabs button{padding:9px 2px 8px;font-size:10.5px}
+ .pane{padding:10px 10px 12px}
+ .pane .ctl{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .pane .ctl label{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+ .pane .ctl input[type=range]{display:none}
+ .pane .ctl .knob,.pane .ctl .knob svg{width:44px;height:44px}
+ .pane .ctl .knob[data-for=pressure],.pane .ctl .knob[data-for=pressure] svg{width:60px;height:60px}
+ .pane .ctl output{font-size:13px;letter-spacing:0}
+ .pane .ctl .protectrow{grid-column:1/-1;order:9;flex-direction:row;justify-content:center;gap:10px;text-transform:none;font-size:13px;letter-spacing:0;margin-top:2px}
+ .pane .ctl .protectrow output{display:none}.pane .ctl .rpmrow span small{font-size:9px}
+ .pane .tunehint{font-size:11px;text-align:center;min-height:2.7em;margin:0 0 6px}
+ .pane .modebox{margin-top:10px}.pane .toggles{margin-top:8px}
+ .pane .dirs{grid-template-columns:repeat(3,minmax(0,1fr));flex-direction:unset;overflow:visible}.pane .dirs button{padding:9px 4px;font-size:10.5px;letter-spacing:.05em;gap:5px;justify-content:center}
+ .views{grid-template-columns:minmax(0,1fr)}.stagewrap{min-width:0;width:calc(100% + 20px);max-width:100vw;box-sizing:border-box;overflow:hidden}.center{min-width:0;max-width:100%}
+ #grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:76px;overflow-x:auto;max-width:100%;scrollbar-width:none}#grid::-webkit-scrollbar{display:none}
+ .finbar .lbl{display:none}.finbar button{padding:7px 10px}
+ .card h3{font-size:9px;letter-spacing:.06em;white-space:nowrap;padding:1px 4px}
+ .pane[data-pane=tune]>div>.eyebrow:first-child{display:none}
+ .pane .tunehint{min-height:0;margin:0}.pane .tunehint:not(.live){display:none}.pane .tunehint.live{margin:0 0 6px}
+ .view{--vh:clamp(160px,calc(100vh - 540px),40vh);height:var(--vh);max-height:var(--vh)}.view canvas{max-height:calc(var(--vh) - 2px)}
+ @supports (height:100svh){.view{--vh:clamp(160px,calc(100svh - 540px),40vh)}}
+ #status{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:29;margin:0;padding:4px 12px;font-size:11.5px;line-height:1.3;background:rgba(18,15,12,.94);border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#status:empty{display:none}
+ .foot{display:none}.app{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+ .allpanes .stagewrap{position:static}.allpanes #status{position:static;white-space:normal}
+}
 </style><body>
 <div id="live" hidden role="dialog" aria-label="Live camera">
   <div class="livebar"><span class="tag">LIVE</span><b id="liveName"></b><span id="liveFps"></span><button id="liveClose" aria-label="Close live camera">&times;</button></div>
@@ -210,36 +259,31 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.24.1</div>
+ <div class="ver">v0.25</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
-<aside class="rail">
- <div class="panel nav">
+
+<div class="navkeep" hidden><div class="panel nav">
   <button id="navSpin" class="on"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>SPIN</button>
   <button id="navResand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9M20 20v-4h-4"/></svg>RESAND</button>
   <button id="navKeep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12v18l-6-4-6 4z"/></svg>KEEP</button>
   <button id="navSig"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>SIGNATURE</button>
- </div>
- <div class="panel">
-  <div class="eyebrow">DIRECTION</div>
-  <div class="dirs" id="dirs"></div>
-  <p class="dirhint" id="dirhint">Tap a direction to lock it. SPIN and RESAND stay there until you tap it again.</p>
- </div>
-</aside>
-
+ </div></div>
 <main class="center" id="main">
+ <div class="stagewrap" id="stagewrap">
  <div class="views">
   <div class="view src" id="srcDrop" tabindex="0" role="button" aria-label="Import an image" title="Click or drop an image"><span class="tag">SOURCE</span><canvas id="srcView" hidden></canvas><div id="empty"><b>&#9678;</b>Click to import an image<br>or drop one here.</div></div>
   <div class="view fin"><span class="tag" id="stageTitle">FINISH</span><div id="emptyFin"><b>&#9678;</b>Tap to import an image.</div><button class="arrow l" id="prevFin" aria-label="Previous finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><canvas id="hero" hidden></canvas><div id="boxLayer" hidden></div><button class="arrow r" id="nextFin" aria-label="Next finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </div>
  <canvas id="original"></canvas>
  <div class="finbar"><div id="metrics">Original source stays untouched.</div><small id="dimensions">No image loaded</small><small id="count">0 finishes</small><button id="compare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">SHOW ORIGINAL</span></button><button id="export"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M4 19h16"/></svg><span class="lbl">FINISH / PNG</span></button><button id="share" hidden>SHARE / SAVE</button></div>
- <div id="traits" aria-live="polite"></div>
+ 
  <div id="grid"></div><p id="galleryHint"></p>
-
- <section class="panel controls-panel">
-  <div>
+ </div>
+ <section class="deck panel" id="deck">
+  <nav class="decktabs" role="tablist" aria-label="Controls"><button role="tab" data-tab="tune" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>TUNE</span></button><button role="tab" data-tab="look" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>LOOK</span></button><button role="tab" data-tab="text" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>TEXT</span></button><button role="tab" data-tab="keep" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>KEEP</span></button></nav>
+  <div class="pane" data-pane="tune" role="tabpanel"><div>
    <div class="eyebrow">CONTROLS</div>
    <p class="fine tunehint" id="tuneHint">Press, hold and drag a dial up or down to tune. With a finish selected you see it change live.</p>
    <div class="ctl">
@@ -259,14 +303,32 @@ input[type=range]{accent-color:var(--acc);width:100%}
    <select id="mode" class="hidden-native" aria-hidden="true" tabindex="-1"><option value="refine">REFINE</option><option value="express" selected>EXPRESS</option><option value="chaos">CHAOS</option></select>
    <div class="toggles"><label><input type="checkbox" id="diverse" checked> Quality gate</label><label><input type="checkbox" id="wild"> Random controls</label></div>
   </div>
-  <div class="guardbox">
+  </div>
+  <div class="pane" data-pane="look" role="tabpanel"><div class="eyebrow">DIRECTION</div>
+   <div class="dirs" id="dirs"></div>
+   <p class="dirhint" id="dirhint">Tap a direction to lock it. SPIN and RESAND stay there until you tap it again.</p>
+   <div class="eyebrow" style="margin-top:14px">TRAITS OF THIS FINISH</div>
+   <div id="traits" aria-live="polite"></div></div>
+  <div class="pane" data-pane="text" role="tabpanel"><div class="guardbox">
    <div class="eyebrow">TEXT GUARD</div>
    <div class="guardline"><div class="seg" id="guardSeg"><button data-g="off" aria-pressed="true">OFF</button><button data-g="crisp">CRISP</button><button data-g="original">ORIGINAL</button></div>
    <div class="guardrow" id="guardRow"><button id="findText"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>FIND TEXT</button><button id="editBoxes" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" stroke-dasharray="3 2"/><path d="M8 12h8"/></svg>EDIT BOXES</button><button id="clearBoxes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l8-8 6 6-5 5H8z"/><path d="M13 19h7"/></svg>CLEAR</button><button id="applyGuard" class="primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>APPLY</button></div></div>
    <p class="fine" id="guardInfo">Off. Text gets the full finish.</p>
   </div>
+ </div>
+  <div class="pane" data-pane="keep" role="tabpanel"><section class="sig">
+  <div class="sighead"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><h2>CREATIVE SIGNATURE</h2><small id="signatureCount"></small></div>
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="signatureSearch" placeholder="Search formulas..." aria-label="Search formulas"></div>
+  <div class="keeprow"><input id="formulaName" placeholder="Name this finish" maxlength="100"><button id="signatureKeep">KEEP</button></div>
+  <div id="signatureGrid"></div>
+  <p id="signatureDetail"></p>
+  <button id="vaultBackup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>EXPORT FORMULAS</button>
+  <p id="oldNote"></p>
+  <select id="formulaList" class="hidden-native" aria-hidden="true" tabindex="-1"></select>
+ </section></div>
  </section>
 
+ 
  <div class="actions">
   <button id="uploadButton"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="15" height="13" rx="2"/><path d="M3 14l4-4 4 4 2-2 5 5"/><circle cx="19" cy="18" r="4" fill="#1a1612"/><path d="M19 16v4M17 18h4"/></svg>IMPORT</button>
   <button id="spin" class="primary"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9M20 20v-4h-4"/></svg>SPIN</button>
@@ -276,18 +338,6 @@ input[type=range]{accent-color:var(--acc);width:100%}
  <p id="status" role="status">Import an image or try the demo.</p>
 </main>
 
-<aside class="sigwrap">
- <section class="panel sig">
-  <div class="sighead"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><h2>CREATIVE SIGNATURE</h2><small id="signatureCount"></small></div>
-  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="signatureSearch" placeholder="Search formulas..." aria-label="Search formulas"></div>
-  <div class="keeprow"><input id="formulaName" placeholder="Name this finish" maxlength="100"><button id="signatureKeep">KEEP</button></div>
-  <div id="signatureGrid"></div>
-  <p id="signatureDetail"></p>
-  <button id="vaultBackup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>EXPORT FORMULAS</button>
-  <p id="oldNote"></p>
-  <select id="formulaList" class="hidden-native" aria-hidden="true" tabindex="-1"></select>
- </section>
-</aside>
 
 <p class="foot">Breed a finish for your AI art and own the recipe. This changes the look of an image. It does not hide that an image was made with AI. Runs offline. Nothing leaves this device. Exports are capped at 24 MP / 8192 px.</p>
 </div>
@@ -316,6 +366,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
  <button id="deviceCheck" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M9.8 12l1.6 1.6 3-3.2"/></svg><span><b class="lbl">CHECK THIS DEVICE</b><small>Tells you if formulas reproduce exactly on this phone or computer.</small></span></button>
  <p class="fine" id="deviceOut"></p>
  <h3>ABOUT</h3>
- <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.24.1. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
+ <p class="fine">Breed a finish for your AI art and own the recipe. This changes the look of an image. It does not hide that an image was made with AI. Runs offline. Nothing leaves this device. Exports are capped at 24 MP / 8192 px.</p>
+ <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.25. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
  <button id="drawerClose" class="setclose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>CLOSE</button>
 </aside>

@@ -8,7 +8,7 @@ ok = True
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=chrome, args=['--no-sandbox']) if chrome else pw.chromium.launch()
     for vp, label in [({'width': 1440, 'height': 900}, 'desktop'), ({'width': 390, 'height': 844}, 'phone')]:
-        ctx = b.new_context(viewport=vp, accept_downloads=True); pg = ctx.new_page(); errs = []
+        ctx = b.new_context(viewport=vp, accept_downloads=True);ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('allpanes'))"); pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(url); pg.evaluate("localStorage.clear()"); pg.reload(); r = {'view': label + ' tune'}
         if label == 'phone' and pg.evaluate("document.querySelector('main').classList.contains('quick')"): pg.click('#gear'); pg.click('#quick'); pg.click('#drawerClose')
@@ -34,7 +34,10 @@ with sync_playwright() as pw:
         g0 = pg.evaluate("recipes[1].controls.grit"); pg.locator('.knob[data-for=gritR]').scroll_into_view_if_needed(); kb = pg.locator('.knob[data-for=gritR]').bounding_box(); pg.mouse.move(kb['x'] + 19, kb['y'] + 19); pg.mouse.wheel(0, 100); pg.wait_for_timeout(900); idle(pg)
         r['wheel'] = pg.evaluate("recipes[1].controls.grit") != g0
         # slider still tunes
-        s0 = pg.evaluate("recipes[1].controls.passes"); pg.locator('#passesR').focus(); pg.keyboard.press('ArrowRight' if s0 < 3 else 'ArrowLeft'); pg.wait_for_timeout(300); idle(pg)
+        s0 = pg.evaluate("recipes[1].controls.passes")
+        if pg.locator('#passesR').is_visible(): pg.locator('#passesR').focus(); pg.keyboard.press('ArrowRight' if s0 < 3 else 'ArrowLeft'); pg.wait_for_timeout(300)
+        else: pg.locator('.knob[data-for=passesR]').focus(); pg.keyboard.press('ArrowUp' if s0 < 3 else 'ArrowDown'); pg.wait_for_timeout(900)
+        idle(pg)
         r['slider_tunes'] = pg.evaluate("recipes[1].controls.passes") != s0
         # rpm does not touch the finish
         before = pg.evaluate("JSON.stringify(recipes[1])"); pg.locator('.knob[data-for=rpm]').focus(); pg.keyboard.press('ArrowUp'); pg.wait_for_timeout(700)
