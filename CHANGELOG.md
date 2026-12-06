@@ -1,5 +1,15 @@
 # Changelog
 
+v0.21.1 (headline detection)
++ Text guard now finds headline-size type. Caught on the test set: COWBOY NERD, LABOURER, MERCY IRON, 15 MINUTES AT 50. All small labels found before are still found.
++ Fewer false boxes on drawings and photos (line drawing, mural, cowboy body gone).
++ Still missed: curved, brush, gradient and outlined display lettering (ICE CREAM, DEATH METAL DISCO, GOLDENARK, WHOOSH). Use EDIT BOXES.
++ Engine untouched. Detection only; recipes and formulas unaffected.
+
+CREW ERRORS ON RECORD
+- v0.21 measured letter shape by edge outline with a fixed fill cutoff, which rejected every letter over about 50 px. Shipped with the claim that it catches clean text; true only for caption-size text. Found when Brendan ran his own images.
+- First fix let big drawn shapes through as text (cowboy body, truck window, mower). Second fix tightened height matching and lost MERCY IRON and WIND-UP. Third pass added baseline and letter-gap regularity, checked on all 16 images before shipping.
+
 v0.21 (text guard)
 + TEXT GUARD: leave lettering alone while the image gets the finish. OFF (default, same as v0.20), CRISP (text keeps its source sharpness and takes the finish colour grade), ORIGINAL (text areas keep their source pixels).
 + Turning the guard on looks for text automatically. FIND TEXT reruns it. EDIT BOXES lets you draw, move, resize and delete boxes on the image. APPLY re-renders the six finishes.
