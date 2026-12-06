@@ -1,5 +1,9 @@
 # Changelog
 
+v0.24.1 (dials in ONE TOUCH)
++ ONE TOUCH keeps the dials: five in one row (Pressure, Grit, Orbit, Passes, RPM) with names and values, Protect underneath. Sliders stay hidden. Live tuning works the same.
++ Founder request: dials always visible, including the phone default.
+
 v0.24 (tuner)
 + Every control now has a dial next to its slider. Press, hold and drag up or down to tune (Shift for fine steps). Mouse wheel and arrow keys work too.
 + Dials and sliders tune the SELECTED finish, live: the big image re-renders as you turn. Let go and the tuned version replaces that finish with a TUNED badge. Same seed, same treatments; only Pressure, Grit, Orbit, Passes, Protect and Mode move. Nothing random.

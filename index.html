@@ -169,7 +169,17 @@ input[type=range]{accent-color:var(--acc);width:100%}
 #cancel[hidden],#share[hidden]{display:none}
 .foot{grid-column:1/-1;font-size:11px;color:var(--mute);margin:0 4px 8px}
 /* quick (one touch) hides fine controls */
-.quick .controls-panel>div:first-child,.quick .controls-panel .toggles{display:none}.quick .controls-panel{grid-template-columns:1fr}
+.quick .controls-panel>div:first-child,.quick .controls-panel .toggles{display:none}
+.quick .controls-panel>div:first-child{display:block}
+.quick .ctl{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.quick .ctl label{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.quick .ctl input[type=range]{display:none}
+.quick .ctl .knob,.quick .ctl .knob svg{width:46px;height:46px}
+.quick .ctl output{font-size:13px;letter-spacing:0;color:var(--ink)}
+.quick .ctl .protectrow{grid-column:1/-1;order:9;flex-direction:row;justify-content:center;gap:10px;text-transform:none;font-size:13px;letter-spacing:0;margin-top:4px}
+.quick .ctl .protectrow output{display:none}
+.quick .ctl .rpmrow span small{font-size:9px}
+.quick .tunehint{text-align:center}.quick .controls-panel{grid-template-columns:1fr}
 /* tablet */
 @media(max-width:1280px){.app{grid-template-columns:200px minmax(0,1fr) 320px}.ctl{grid-template-columns:1fr}.mark b{font-size:32px}.tagline{font-size:14px}}
 /* phone */
@@ -200,7 +210,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.24</div>
+ <div class="ver">v0.24.1</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -237,7 +247,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
     <label>Grit <input type="range" id="gritR" min="0" max="5" value="2"><output id="gv">600</output></label>
     <label>Orbit <input type="range" id="orbit" min="0" max="100" value="55"><output id="ov">55</output></label>
     <label>Passes <input type="range" id="passesR" min="1" max="3" value="1"><output id="psv">1</output></label>
-    <label>Protect <span><input type="checkbox" id="protect" checked> detail and geometry</span><output></output></label>
+    <label class="protectrow">Protect <span><input type="checkbox" id="protect" checked> detail and geometry</span><output></output></label>
     <label class="rpmrow"><span>RPM<small>next SPIN</small></span> <input type="range" id="rpm" min="1" max="12" value="5"><output id="rv">5</output></label>
    </div>
    <select id="grit" class="hidden-native" aria-hidden="true" tabindex="-1"><option>2000</option><option>1000</option><option selected>600</option><option>320</option><option>120</option><option>40</option></select>
@@ -306,7 +316,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
  <button id="deviceCheck" class="setitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M9.8 12l1.6 1.6 3-3.2"/></svg><span><b class="lbl">CHECK THIS DEVICE</b><small>Tells you if formulas reproduce exactly on this phone or computer.</small></span></button>
  <p class="fine" id="deviceOut"></p>
  <h3>ABOUT</h3>
- <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.24. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
+ <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.24.1. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
  <button id="drawerClose" class="setclose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>CLOSE</button>
 </aside>
 <script>
