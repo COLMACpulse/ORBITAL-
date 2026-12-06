@@ -160,5 +160,14 @@ async function fitRecipe(rec,target,px,w,h,render,opts){opts=opts||{};const lam=
     if(ks.length){const comb=scales.slice();ks.forEach(k=>comb[k]*=pick[k][0]);const cv=ks.length>1?await cost(pres,comb):pick[ks[0]][1];
       const bestSingle=ks.reduce((a,k)=>pick[k][1]<pick[a][1]?k:a,ks[0]);if(cv<=pick[bestSingle][1]){scales=comb;best=cv}else{scales[bestSingle]*=pick[bestSingle][0];best=pick[bestSingle][1]}}}
   return {recipe:build(pres,scales),pressure:Math.round(Math.max(1,Math.min(100,pres))),scales:scales.map(s=>Math.round(s*100)/100),distance:+best.toFixed(3),start:+start.toFixed(3),evals}}
+// Device check, math half: fixed recipes on a built-in pattern, hashed. Same answer on every
+// engine that reproduces ORBITAL exactly. (Decoding is checked separately in the app.)
+function checkHash(u){let a=0x811c9dc5,b=0x9e3779b9;for(let i=0;i<u.length;i++){a=Math.imul(a^u[i],16777619)>>>0;b=Math.imul(b^u[i],0x01000193)>>>0;b=(b^(b>>>13))>>>0}return ('00000000'+a.toString(16)).slice(-8)+('00000000'+b.toString(16)).slice(-8)}
+function engineCheck(){const w=160,h=120,px=new Uint8ClampedArray(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;px[i]=(x*x+y*13)&255;px[i+1]=((x*5)^(y*9))&255;px[i+2]=((x+y)*3+((x*y)>>4))&255;px[i+3]=255}
+  const parts=[],modes=['refine','express','chaos'],grits=[2000,1000,600,320,120,40];let last=null;
+  for(let i=0;i<12;i++){const rec=recipe(5000+i*104729,{mode:modes[i%3],grit:grits[i%6],rpm:1+i,pressure:30+i*5,orbit:i*8,passes:1+i%3,protect:i%2===0},null,i%6);last=processPixels(px,w,h,rec);parts.push(checkHash(last))}
+  parts.push(checkHash(applyGuard(px,last,w,h,{mode:'crisp',boxes:[[.1,.1,.5,.2]]})));parts.push(JSON.stringify(detectText(px,w,h)));parts.push(JSON.stringify(lookPrint(px,last,w,h)));
+  const all=parts.join('|');let u=new Uint8Array(all.length);for(let i=0;i<all.length;i++)u[i]=all.charCodeAt(i)&255;return checkHash(u)}
 
-module.exports={lookPrint,printScore,printDistance,fitRecipe,validPrint,pProxy,PRINT_VERSION,applyGuard,detectText,detectTextScaled,validGuard,GUARD_VERSION,recipe,processPixels,metrics,selectCandidate,selectRendered,directionPlan,materialField,names,profiles,rng,seed,canon,speckle,contrastKeep};
+module.exports={engineCheck,checkHash,lookPrint,printScore,printDistance,fitRecipe,validPrint,pProxy,PRINT_VERSION,applyGuard,detectText,detectTextScaled,validGuard,GUARD_VERSION,recipe,processPixels,metrics,selectCandidate,selectRendered,directionPlan,materialField,names,profiles,rng,seed,canon,speckle,contrastKeep};

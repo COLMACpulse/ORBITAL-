@@ -12,5 +12,5 @@ let px=processPixels(s.pixels,s.w,s.h,d.rec);if(d.guard&&d.guard.mode!=='off')px
 for a,b in [('__ENGINE_ID__',eid),('__WORKER_SRC__',json.dumps(worker))]:
     assert app.count(a)==1,a;app=app.replace(a,b)
 open(R+'/index.html','w').write(head+'<script>\n'+k+'\n'+gd+'\n'+pr+'\n'+app+'\n</script></html>\n')
-open(R+'/engine.cjs','w').write(k+"\n"+gd+"\n"+pr+"\nmodule.exports={lookPrint,printScore,printDistance,fitRecipe,validPrint,pProxy,PRINT_VERSION,applyGuard,detectText,detectTextScaled,validGuard,GUARD_VERSION,recipe,processPixels,metrics,selectCandidate,selectRendered,directionPlan,materialField,names,profiles,rng,seed,canon,speckle,contrastKeep};\n")
+open(R+'/engine.cjs','w').write(k+"\n"+gd+"\n"+pr+"\nmodule.exports={engineCheck,checkHash,lookPrint,printScore,printDistance,fitRecipe,validPrint,pProxy,PRINT_VERSION,applyGuard,detectText,detectTextScaled,validGuard,GUARD_VERSION,recipe,processPixels,metrics,selectCandidate,selectRendered,directionPlan,materialField,names,profiles,rng,seed,canon,speckle,contrastKeep};\n")
 print('built index.html and engine.cjs; ENGINE_ID',eid)

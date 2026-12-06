@@ -70,6 +70,7 @@ python3 tools/build.py
 node test/equivalence.cjs
 node test/guard.cjs
 node test/print.cjs
+sh test/engines.sh
 python3 test/smoke.py /abs/path/index.html /abs/path/photo.jpg [chrome] [/abs/path/text-image.jpg]
 ```
 
@@ -82,6 +83,10 @@ Edit `src/`, never `index.html` directly. The build embeds the kernel twice (mai
 | v10 | current | Speckle treatments capped, analog weighting, contrast floor |
 | v9 | supported | v0.18 recipes. Pixel-identical to v8 math. Reproduces exactly. |
 | v1 to v8 | boneyard | Open in `boneyard/orbital-v0.17.html` |
+
+## Cross-engine
+
+The engine produces byte-identical output in V8, JavaScriptCore and SpiderMonkey (`sh test/engines.sh`). On any device, Settings, CHECK THIS DEVICE confirms it in about 2 seconds.
 
 ## Not verified
 

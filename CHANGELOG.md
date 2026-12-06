@@ -1,5 +1,14 @@
 # Changelog
 
+v0.22.2 (cross-engine proof + device check)
++ Ran the frozen engine in all three browser JavaScript engines on identical pixels: V8 (Chrome, Edge), JavaScriptCore (Safari and every iPhone browser), SpiderMonkey (Firefox). 160 renders (40 recipes x 4 images), text guard, text detection, look fingerprint and adaptive fit: byte-identical in all three.
++ Settings, CHECK THIS DEVICE: renders 12 fixed recipes on a built-in pattern and decodes a built-in JPEG and PNG, compares to desktop Chrome. Tells you in plain words whether formulas reproduce exactly on this device and whether REPRODUCE or TRANSFER is the right move for formulas made elsewhere. About 2 s.
++ test/engines.sh runs the same check in node, jsc and js115.
++ docs/FIELD-TEST.md: iPhone checklist and the stranger test.
++ Engine untouched.
+
+Not yet proven: the same math on an iPhone's ARM chip, and Apple's JPEG decoder versus Chrome's. CHECK THIS DEVICE answers both on the phone itself.
+
 v0.22.1 (one-click import)
 + Click the SOURCE panel to import an image, or drop an image file on it. Keyboard: Tab to it, press Enter.
 + Phone: tap the empty FINISH panel to import.
