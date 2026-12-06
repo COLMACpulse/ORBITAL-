@@ -59,7 +59,7 @@ function traits(){let box=$('traits');box.replaceChildren();let rec=recipes[sele
     c.onchange=()=>{if(busy){c.checked=o.lock;return}o.lock=c.checked;l.classList.toggle('locked',o.lock);record('lock',{id:nodes[selected]?.id,recipe:rec})};
     l.classList.toggle('locked',o.lock);l.append(c,names[o.id]);box.append(l)}
   let p=document.createElement('p');p.className='hint';p.textContent='Locked traits always carry into RESAND.';box.append(p)}
-function state(){syncStage();$('cancel').hidden=!busy;
+function state(){document.body.classList.toggle('nosrc',!source);syncStage();$('cancel').hidden=!busy;
   for(const id of ['share','quick','quality','exportSize'])$(id).disabled=busy;
   for(const el of document.querySelectorAll('.controls-panel input,.controls-panel select,#modeSeg button,#dirs button'))el.disabled=busy;
   for(const id of ['keepMain','navKeep','signatureKeep','prevFin','nextFin'])$(id).disabled=busy||selected<0;$('navSpin').disabled=busy||!source;$('navResand').disabled=busy||selected<0;
@@ -96,6 +96,14 @@ async function intake(input){let f=input.files[0];if(!f||busy)return;busy=true;s
   catch(e){status('Image could not be loaded: '+e.message)}finally{if(url)URL.revokeObjectURL(url);input.value='';busy=false;state()}}
 $('file').onchange=()=>intake($('file'));$('camera').onchange=()=>intake($('camera'));
 $('cameraButton').onclick=()=>$('camera').click();$('uploadButton').onclick=()=>$('file').click();
+// click or drop on the source panel (and on the finish panel before anything is loaded)
+const pickFile=()=>{if(!busy)$('file').click()};
+$('srcDrop').onclick=pickFile;$('srcDrop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickFile()}};
+$('hero').parentElement.addEventListener('click',e=>{if(!source&&!e.target.closest('button'))pickFile()});
+for(const v of document.querySelectorAll('.view')){v.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();v.classList.add('drop')}});
+  v.addEventListener('dragleave',()=>v.classList.remove('drop'));
+  v.addEventListener('drop',e=>{e.preventDefault();v.classList.remove('drop');const f=e.dataTransfer.files;if(f&&f.length&&f[0].type.startsWith('image/'))intake({files:f,value:''})})}
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>e.preventDefault());
 $('demo').onclick=()=>{let c=canvas(960,640),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,640);g.addColorStop(0,'#6d9cae');g.addColorStop(1,'#f0bc83');x.fillStyle=g;x.fillRect(0,0,960,640);x.fillStyle='#ffdf9c';x.beginPath();x.arc(700,190,75,0,7);x.fill();
   for(let j=0;j<4;j++){x.fillStyle=['#687b82','#4e6265','#344b49','#263d36'][j];x.beginPath();x.moveTo(0,640);for(let i=0;i<=960;i+=80)x.lineTo(i,310+j*70+Math.sin(i*.012+j*2)*70);x.lineTo(960,640);x.fill()}setup(c,960,640)};
 for(const [id,out] of [['rpm','rv'],['pressure','pv'],['orbit','ov']])$(id).oninput=()=>$(out).value=$(id).value;

@@ -1,5 +1,11 @@
 # Changelog
 
+v0.22.1 (one-click import)
++ Click the SOURCE panel to import an image, or drop an image file on it. Keyboard: Tab to it, press Enter.
++ Phone: tap the empty FINISH panel to import.
++ Once an image is loaded, clicking SOURCE loads a different one; the FINISH panel goes back to normal.
++ Founder request: no more scrolling down to IMPORT.
+
 v0.22 (look match)
 + KEEP records the look's fingerprint: for each source brightness band, what brightness and colour come out, how much source colour is kept, how much texture is added.
 + TRANSFER now fills six cards: AS KEPT (exact replay), MATCHED (strength steered toward the fingerprint), SOFTER, SOFT, BOLD, BOLDER. Each shows its match % to the kept look. You pick.

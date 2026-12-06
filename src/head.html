@@ -42,6 +42,11 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:6px 10p
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(15,12,10,.7);display:grid;place-items:center}
 .arrow.l{left:10px}.arrow.r{right:10px}
 #empty{text-align:center;color:var(--mute)}
+#srcDrop{cursor:pointer}#srcDrop:hover,#srcDrop:focus-visible{border-color:var(--acc)}#srcDrop:hover #empty{color:#ffd3a8}
+.view.drop{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+body.nosrc .view.fin{cursor:pointer}
+#emptyFin{display:none;text-align:center;color:var(--mute)}#emptyFin b{display:block;font-size:44px;color:#5c5045}
+@media (max-width:900px){body.nosrc #emptyFin{display:block}}
 #empty[hidden]{display:none}
 #empty b{display:block;font-size:44px;color:#5c5045}
 #original{display:none}
@@ -155,7 +160,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.22</div>
+ <div class="ver">v0.22.1</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -175,8 +180,8 @@ input[type=range]{accent-color:var(--acc);width:100%}
 
 <main class="center" id="main">
  <div class="views">
-  <div class="view src"><span class="tag">SOURCE</span><canvas id="srcView" hidden></canvas><div id="empty"><b>&#9678;</b>Import an image<br>or try the demo.</div></div>
-  <div class="view fin"><span class="tag" id="stageTitle">FINISH</span><button class="arrow l" id="prevFin" aria-label="Previous finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><canvas id="hero" hidden></canvas><div id="boxLayer" hidden></div><button class="arrow r" id="nextFin" aria-label="Next finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="view src" id="srcDrop" tabindex="0" role="button" aria-label="Import an image" title="Click or drop an image"><span class="tag">SOURCE</span><canvas id="srcView" hidden></canvas><div id="empty"><b>&#9678;</b>Click to import an image<br>or drop one here.</div></div>
+  <div class="view fin"><span class="tag" id="stageTitle">FINISH</span><div id="emptyFin"><b>&#9678;</b>Tap to import an image.</div><button class="arrow l" id="prevFin" aria-label="Previous finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><canvas id="hero" hidden></canvas><div id="boxLayer" hidden></div><button class="arrow r" id="nextFin" aria-label="Next finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </div>
  <canvas id="original"></canvas>
  <div class="finbar"><div id="metrics">Original source stays untouched.</div><small id="dimensions">No image loaded</small><small id="count">0 finishes</small><button id="compare">SHOW ORIGINAL</button><button id="export">FINISH / PNG</button><button id="share" hidden>SHARE / SAVE</button></div>
@@ -251,6 +256,6 @@ input[type=range]{accent-color:var(--acc);width:100%}
  <input type="file" id="vaultFile" accept=".json" hidden>
  <p class="fine">Reproduce needs the same source image and checks the preview hash. Transfer puts the selected formula on the current image.</p>
  <h3>ABOUT</h3>
- <p class="fine">ORBITAL v0.22. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
+ <p class="fine">ORBITAL v0.22.1. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
  <button id="drawerClose" style="margin-top:16px;width:100%">CLOSE</button>
 </aside>
