@@ -58,7 +58,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:6px 10p
 #grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .card{background:#0b0907;border:2px solid var(--line);border-radius:6px;cursor:pointer;aspect-ratio:3/2;overflow:hidden;display:grid;place-items:center;position:relative}
 .card.active{border-color:var(--acc2);box-shadow:0 0 0 1px var(--acc2),0 0 18px rgba(224,145,63,.35)}
-.card canvas{width:100%;height:100%;object-fit:cover;display:block}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card h3{position:absolute;left:6px;bottom:4px;margin:0;font-size:10px;letter-spacing:.12em;background:rgba(10,8,6,.75);padding:2px 6px;border-radius:3px}
 .card p,.card details{display:none}
 .card .slot{color:#6b5d50;font-size:11px}
@@ -107,6 +107,9 @@ input[type=range]{accent-color:var(--acc);width:100%}
 .menu button:hover{background:var(--panel2)}
 #signatureDetail,#oldNote,.fine{font-size:12px;color:var(--mute);margin:0}
 #vaultBackup{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15px;letter-spacing:.16em;padding:14px}
+.card h3{align-self:end;justify-self:start;height:auto}
+.card h3.tag{white-space:nowrap;letter-spacing:.06em}
+.card .pct{position:absolute;right:5px;top:5px;font-size:10px;font-weight:600;letter-spacing:.04em;background:rgba(10,8,6,.8);color:#ffd3a8;border:1px solid var(--acc);padding:1px 5px;border-radius:9px;pointer-events:none;align-self:start;justify-self:end}
 /* text guard */
 .guardrow{display:none;flex-wrap:wrap;gap:6px}.guardrow.on{display:flex}.guardrow button{font-size:11px;padding:8px 10px;letter-spacing:.08em}
 #editBoxes[aria-pressed=true]{background:var(--accbg);border-color:var(--acc)}
@@ -152,7 +155,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.21.1</div>
+ <div class="ver">v0.22</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -248,6 +251,6 @@ input[type=range]{accent-color:var(--acc);width:100%}
  <input type="file" id="vaultFile" accept=".json" hidden>
  <p class="fine">Reproduce needs the same source image and checks the preview hash. Transfer puts the selected formula on the current image.</p>
  <h3>ABOUT</h3>
- <p class="fine">ORBITAL v0.21.1. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
+ <p class="fine">ORBITAL v0.22. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
  <button id="drawerClose" style="margin-top:16px;width:100%">CLOSE</button>
 </aside>

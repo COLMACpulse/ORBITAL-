@@ -1,4 +1,4 @@
-// ORBITAL v0.21 app layer (studio layout + direction lock + text guard). Kernel: v9 path pixel-identical to v8; v10 path = phase 2 (capped speckle, weighted analog, contrast floor).
+// ORBITAL v0.22 app layer (studio layout + direction lock + text guard + look match). Kernel: v9 path pixel-identical to v8; v10 path = phase 2 (capped speckle, weighted analog, contrast floor).
 const $=id=>document.getElementById(id);
 const DIRECTIONS=['Pigment','Silver','Warmth','Atmosphere','Engraving','Matte'];
 const QUALITY={field:{size:128,per:3},studio:{size:160,per:6}};
@@ -108,21 +108,22 @@ async function batch(parent=null,imported=null,replayParent=null){if(busy||!sour
   let fallback=0,retries=0;batchGuard=guardSnap();
   try{let q=QUALITY[$('quality').value]||QUALITY.studio,gate=!imported&&$('diverse').checked;
     if(!proxyInfo||proxyInfo.size!==q.size){let pc=scaled(base,q.size);proxyInfo={size:q.size,pixels:pixelsOf(pc),w:pc.width,h:pc.height};pool.setSource('proxy',proxyInfo.pixels,pc.width,pc.height)}
-    let plan=dirLock==null?directionPlan(parent):[0,1,2,3,4,5].map(()=>dirLock),count=imported?1:6;
+    let list=Array.isArray(imported)?imported:imported?[imported]:null,plan=dirLock==null?directionPlan(parent):[0,1,2,3,4,5].map(()=>dirLock),count=list?list.length:6;
     let make=i=>{let s=seed(),c=controls();if($('wild').checked){let r=rng(s^12345);c={...c,grit:[2000,1000,600,320,120,40][Math.floor(r()*6)],rpm:2+Math.floor(r()*11),pressure:35+Math.floor(r()*66),orbit:Math.floor(r()*101),passes:1+Math.floor(r()*3)}}return recipe(s,c,parent,plan[i])};
     let slots=[];for(let i=0;i<count;i++){let cands=gate?Array.from({length:q.per},()=>make(i)):[];let renders=cands.map(r=>pool.render('proxy',r,1));renders.forEach(p=>p.catch(()=>{}));slots.push({cands,renders})}
     let accepted=[],cardJobs=[];let cs=pool.sources.get('card');
-    for(let i=0;i<count;i++){status(`Sanding ${i+1} / ${count}…`);let el=cardShell(i);let assessment=null,rec;
+    for(let i=0;i<count;i++){status(`Sanding ${i+1} / ${count}…`);let el=cardShell(i);if(cardTags&&cardTags[i]){const [lab,pct]=cardTags[i].split('|'),t=el.querySelector('h3');t.textContent=lab;t.classList.add('tag');if(pct){const b=document.createElement('span');b.className='pct';b.textContent=pct+'%';b.title='Match to the kept look';el.append(b)}}let assessment=null,rec;
       if(gate){let px=await Promise.all(slots[i].renders),list=slots[i].cands.map((r,k)=>({rec:r,pixels:px[k]}));assessment=selectRendered(proxyInfo.pixels,proxyInfo.w,proxyInfo.h,list,accepted);
       for(let round=0;!assessment.qualified&&round<2;round++){let more=Array.from({length:q.per},()=>make(i)),mpx=await Promise.all(more.map(r=>pool.render('proxy',r,2)));list=list.concat(more.map((r,k)=>({rec:r,pixels:mpx[k]})));assessment=selectRendered(proxyInfo.pixels,proxyInfo.w,proxyInfo.h,list,accepted);retries++}
         accepted.push(assessment.pixels);if(!assessment.qualified)fallback++;rec=assessment.rec}
-      else rec=imported?canon(imported):make(i);
-      recipes.push(rec);nodes.push(newNode(rec,parentNode,imported?'import':parent?'resand':'spin'));
+      else rec=list?canon(list[i]):make(i);
+      recipes.push(rec);nodes.push(newNode(rec,parentNode,list?(cardTags?'transfer':'import'):parent?'resand':'spin'));
       cardJobs.push(pool.render('card',rec,2,batchGuard).then(px=>{cardFill(el,rec,assessment,px,cs.w,cs.h);if(selected<0)choose(i);else if(selected===i)syncStage()}));cardJobs[cardJobs.length-1].catch(()=>{})}
     await Promise.all(cardJobs);if(selected<0)choose(0);
+    if(cardTags){cardTags=null;status(transferNote);return}
     status(`Done in ${((performance.now()-t0)/1000).toFixed(1)} s. ${dirLock!=null&&!imported?'Locked to '+DIRECTIONS[dirLock]+'. ':''}${fallback?fallback+' finish(es) below the gate; best available shown. ':''}Lock traits, then RESAND.`)}
   catch(e){if(recipes.length&&selected<0)choose(0);status(e.message)}
-  finally{busy=false;state()}}
+  finally{cardTags=null;busy=false;state()}}
 $('spin').onclick=()=>batch();$('resand').onclick=()=>batch(recipes[selected]);
 $('cancel').onclick=()=>{cancelled=true;pool.cancel()};
 $('compare').onclick=()=>{showing=!showing;$('compare').textContent=showing?'SHOW FINISHES':'SHOW ORIGINAL';syncStage()};
@@ -155,7 +156,7 @@ async function digest(bytes){if(!crypto.subtle)throw Error('SHA-256 requires HTT
 async function fingerprint(c){return {width:c.width,height:c.height,sha256:await digest(pixelsOf(c))}}
 function record(type,data){trail.push({type,at:new Date().toISOString(),...copy(data)})}
 function newNode(rec,parent,kind){let n={id:crypto.getRandomValues(new Uint32Array(4)).join('-'),parent:parent?.id||null,kind,recipe:copy(rec)};trail.push({type:'candidate',...copy(n)});return n}
-function validateFormula(f){return f?.schema==='orbital-formula/2'&&(f.engine===ENGINE_ID||(f.engine===V9_ENGINE_ID&&f.recipe?.version===9))&&valid(f.recipe)&&typeof f.name==='string'&&f.source&&/^[a-f0-9]{64}$/.test(f.source.sha256)&&Number.isInteger(f.source.width)&&Number.isInteger(f.source.height)&&Array.isArray(f.trail)&&(f.guard===undefined||validGuard(f.guard))}
+function validateFormula(f){return f?.schema==='orbital-formula/2'&&(f.engine===ENGINE_ID||(f.engine===V9_ENGINE_ID&&f.recipe?.version===9))&&valid(f.recipe)&&typeof f.name==='string'&&f.source&&/^[a-f0-9]{64}$/.test(f.source.sha256)&&Number.isInteger(f.source.width)&&Number.isInteger(f.source.height)&&Array.isArray(f.trail)&&(f.guard===undefined||validGuard(f.guard))&&(f.print===undefined||validPrint(f.print))}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify([...library,...rejected]));return true}catch(e){return false}}
 function loadLibrary(){try{let raw=JSON.parse(localStorage.getItem(KEY)||'[]');library=raw.filter(validateFormula);rejected=raw.filter(f=>!validateFormula(f))}catch(e){library=[];rejected=[]}
   let old=0;try{old=(JSON.parse(localStorage.getItem(OLD_KEY)||'[]')||[]).length}catch(e){}return old}
@@ -163,7 +164,7 @@ function refreshLibrary(){let el=$('formulaList');el.replaceChildren();library.f
 async function captureFormula(){if(busy||selected<0)return;busy=true;state();
   try{let name=$('formulaName').value.trim()||'Finish '+recipes[selected].seed,cardCv=document.querySelectorAll('.card')[selected]?.querySelector('canvas');if(!cardCv)throw Error('Wait for this finish to render.');
     let f={schema:'orbital-formula/2',engine:recipes[selected].version===9?V9_ENGINE_ID:ENGINE_ID,name,source:await fingerprint(source),recipe:copy(recipes[selected]),node:copy(currentNode()),trail:copy(trail),preview:await fingerprint(cardCv),export:copy(lastExport)};
-    if(batchGuard&&batchGuard.mode!=='off')f.guard={v:GUARD_VERSION,...copy(batchGuard)};f.thumbnail=cardCv.toDataURL('image/jpeg',.55);library.push(f);$('formulaName').value='';let saved=persist();refreshLibrary();$('formulaList').value=library.length-1;signatureDetail();
+    if(batchGuard&&batchGuard.mode!=='off')f.guard={v:GUARD_VERSION,...copy(batchGuard)};try{f.print=await printOf(recipes[selected])}catch(e){}f.thumbnail=cardCv.toDataURL('image/jpeg',.55);library.push(f);$('formulaName').value='';let saved=persist();refreshLibrary();$('formulaList').value=library.length-1;signatureDetail();
     download(new Blob([JSON.stringify(f,null,2)],{type:'application/json'}),'orbital-formula-'+f.recipe.seed+'.json');
     status(saved?'Kept. Saved in this browser and downloaded.':'Downloaded. Browser storage is full or unavailable.')}
   catch(e){status(e.message)}finally{busy=false;state()}}
@@ -172,7 +173,9 @@ async function applyFormula(f,transfer){if(busy||!source)return;
     let fp=await fingerprint(source),same=fp.sha256===f.source.sha256&&fp.width===f.source.width&&fp.height===f.source.height;
     if(!same&&!transfer)throw Error('Source mismatch. Use TRANSFER for a different image.');
     if(same){trail=copy(f.trail);setGuard(f.guard?{mode:f.guard.mode,boxes:copy(f.guard.boxes)}:{mode:'off',boxes:[]})}else{record('transfer',{from:f.source,origin:f.node});if(guard.mode!=='off'&&!guard.boxes.length)await findText()}
+    if(!same){await transferChoices(f);return}
     await batch(null,copy(f.recipe),same?f.node:null);
+    if(same&&recipes.length&&!f.print){try{f.print=await printOf(f.recipe);persist();refreshLibrary()}catch(e){}}
     if(same&&recipes.length){let actual=await fingerprint(document.querySelectorAll('.card')[0].querySelector('canvas'));
       status(actual.sha256===f.preview?.sha256&&actual.width===f.preview.width&&actual.height===f.preview.height?'Preview reproduction: SHA-256 MATCH':'Preview differs; exact reproduction not verified.')}}
   catch(e){status(e.message)}}
@@ -270,4 +273,22 @@ function drawBoxes(){const L=$('boxLayer'),hero=$('hero');const show=editMode&&!
   const end=()=>{if(!drag)return;const b=guard.boxes[drag.i];if(drag.kind==='new'&&(b[2]<.01||b[3]<.006)){guard.boxes.splice(drag.i,1);activeBox=-1}drag=null;boxesDirty=recipes.length>0;guardUI();drawBoxes()};
   L.addEventListener('pointerup',end);L.addEventListener('pointercancel',end);addEventListener('resize',drawBoxes)})();
 guardUI();
+// ---------- v0.22 look match ----------
+let cardTags=null,transferNote='';
+async function printOf(rec){const c=scaled(base,PRINT_SIDE),px=pixelsOf(c);return lookPrint(px,await pool.renderInline(px,c.width,c.height,rec),c.width,c.height)}
+async function transferChoices(f){const P=f.recipe.controls.pressure,steps=[[.7,'SOFTER'],[.85,'SOFT'],[1.15,'BOLD'],[1.3,'BOLDER']];
+  const vary=k=>{const r=copy(f.recipe);r.controls.pressure=Math.max(1,Math.min(100,Math.round(P*k)));return r};
+  if(!f.print){cardTags=['AS KEPT',...steps.map(s=>s[1])];transferNote='Transfer ready. Matching unlocks after you REPRODUCE this formula once on its original image.';
+    await batch(null,[copy(f.recipe),...steps.map(s=>vary(s[0]))]);return}
+  busy=true;state();let fit;
+  try{status('Matching the look to this image...');await tick();const c=scaled(base,256),px=pixelsOf(c);
+    fit=await fitRecipe(f.recipe,f.print,px,c.width,c.height,(p,w,h,r)=>pool.renderInline(p,w,h,r))}
+  catch(e){fit=null}finally{busy=false;state()}
+  const list=[copy(f.recipe),...(fit?[fit.recipe]:[]),...steps.map(s=>vary(s[0]))],labels=['AS KEPT',...(fit?['MATCHED']:[]),...steps.map(s=>s[1])];
+  let scores=[];try{const c=scaled(base,PRINT_SIDE),px=pixelsOf(c);scores=await Promise.all(list.map(async r=>printScore(f.print,lookPrint(px,await pool.renderInline(px,c.width,c.height,r),c.width,c.height))))}catch(e){}
+  cardTags=labels.map((l,i)=>scores[i]!=null?l+'|'+scores[i]:l);
+  const bestI=scores.length?scores.indexOf(Math.max(...scores)):0;
+  transferNote=`Transfer ready. Match to "${f.name}": as kept ${scores[0]??'?'}%${fit?', matched '+scores[1]+'%':''}. Pick the one that looks right.`;
+  record('match',{formula:f.name,scores,labels,fit:fit?{pressure:fit.pressure,scales:fit.scales}:null});
+  await batch(null,list)}
 refreshLibrary();state();

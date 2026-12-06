@@ -1,5 +1,23 @@
 # Changelog
 
+v0.22 (look match)
++ KEEP records the look's fingerprint: for each source brightness band, what brightness and colour come out, how much source colour is kept, how much texture is added.
++ TRANSFER now fills six cards: AS KEPT (exact replay), MATCHED (strength steered toward the fingerprint), SOFTER, SOFT, BOLD, BOLDER. Each shows its match % to the kept look. You pick.
++ MATCHED only moves overall pressure and each treatment's strength. It is a plain recipe: keep it, reproduce it, transfer it.
++ Old formulas: transfer works as before with five cards. REPRODUCE on the original image adds the fingerprint once, then MATCHED appears.
++ Fixed: portrait images overflowed their thumbnail cards.
++ Engine untouched (engine ID unchanged). Recipes and SHA-256 reproduction unaffected.
+
+Measured on bmacBLUEbuzz across 16 images (fingerprint taken on one, transfer to the other 15):
+- From the mower photo: as kept 77 average, matched 86. Worst case 53 to 68.
+- From the pirate and the cowboy poster: gains of 4 to 5 points. In 5 of 45 cases MATCHED scored slightly below AS KEPT at full size.
+- Same look across images scores median 83; different looks median 50. Useful as a meter, not proof.
+- By eye, MATCHED often looks lighter than AS KEPT on colourful images. Which one reads as the look is the user's call, which is why both are offered.
+
+CREW ERRORS ON RECORD
+- First fingerprint measured per-image change and scored the same look at 36 out of 100 across images. Second measured brightness-to-colour mapping and still counted a source's leftover colour as a different grade (41). Third split kept colour from added grade (69). Caught by testing the metric before building on it.
+- Card labels went through three broken layouts (wrapping, truncating, stretching) before the real cause was found: absolutely positioned children of a grid card stretch by default.
+
 v0.21.1 (headline detection)
 + Text guard now finds headline-size type. Caught on the test set: COWBOY NERD, LABOURER, MERCY IRON, 15 MINUTES AT 50. All small labels found before are still found.
 + Fewer false boxes on drawings and photos (line drawing, mural, cowboy body gone).
