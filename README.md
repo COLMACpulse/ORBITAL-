@@ -1,2 +1,71 @@
-# ORBITAL-
-Finish breeder for AI images. Spin, pick, breed, keep the recipe, reuse it. Single offline HTML file.
+# ORBITAL
+
+**Have an AI image? Make it look less AI. Make it yours. Replicate the process.**
+
+ORBITAL is a finish breeder for AI-generated images. Load an image, SPIN six finishes, pick the one you like, lock the traits worth keeping and RESAND to breed the next six. When a look is right, KEEP it as a named recipe and put it on any other image later. Same recipe, same source, same pixels, every time.
+
+It changes the look of an image. It does not hide that an image was made with AI.
+
+Single offline HTML file. No install, no network, nothing leaves the device.
+
+## Status
+
+Private. v0.19, phase 2 complete. Not field tested on a real phone yet. Artistic certification is open.
+
+## Run it
+
+- Double-click `index.html`, or
+- Serve the repo with GitHub Pages (root, `index.html`).
+
+## How it works
+
+1. **SPIN** renders six finishes, one per direction: Pigment, Silver, Warmth, Atmosphere, Engraving, Matte.
+2. A **gate** checks each candidate for visible change, clipping, edge damage, speckle and lost contrast. Failing slots draw new candidates.
+3. **Select** a finish. Its direction and treatments show under the image with lock toggles.
+4. **RESAND** breeds six children from it: two in the same direction, four in neighbouring ones. Locked treatments always carry over.
+5. **KEEP** saves the full recipe (seed, direction, controls, ordered treatments, coefficients, phases, seeds, locks) with a thumbnail and lineage.
+6. **REPRODUCE** re-renders a kept recipe on the same source and checks the preview SHA-256. **TRANSFER** puts it on a different image.
+
+Recipes are deterministic: `finished = engine(source, recipe)`.
+
+## Repo layout
+
+```
+index.html            built app (deploy this)
+engine.cjs            built kernel for Node tests
+src/kernel.js         pixel engine (48 treatments, 6 directions, recipe v9 + v10)
+src/app.js            interface, worker pool, gate, library, lineage
+src/head.html         markup and styles
+tools/build.py        rebuilds index.html and engine.cjs from src/
+test/equivalence.cjs  v8 vs v9 pixel identity, v9 and v10 replay, zero pressure
+test/smoke.py         headless browser walk-through (Playwright + Chrome)
+boneyard/             unchanged v0.17 and v0.18 builds, v8 kernel
+docs/proof/           v0.18 vs v0.19 proof sheets on ten test images
+CHANGELOG.md          versions and crew errors on record
+```
+
+## Build and test
+
+```
+python3 tools/build.py
+node test/equivalence.cjs
+python3 test/smoke.py /abs/path/index.html /abs/path/photo.jpg
+```
+
+Edit `src/`, never `index.html` directly. The build embeds the kernel twice (main thread and worker) from one source and stamps the engine ID (SHA-256 of `src/kernel.js`).
+
+## Recipe versions
+
+| Version | Status | Notes |
+|---|---|---|
+| v10 | current | Speckle treatments capped, analog weighting, contrast floor |
+| v9 | supported | v0.18 recipes. Pixel-identical to v8 math. Reproduces exactly. |
+| v1 to v8 | boneyard | Open in `boneyard/orbital-v0.17.html` |
+
+## Not verified
+
+Real iPhone Safari, physical camera, HEIC, native share sheet, memory at 24 MP on a phone.
+
+## Copyright
+
+Copyright Range Art and Design LLC. All rights reserved. Private repository.
