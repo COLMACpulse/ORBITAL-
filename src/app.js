@@ -1,4 +1,4 @@
-// ORBITAL v0.20 app layer (studio layout + direction lock). Kernel: v9 path pixel-identical to v8; v10 path = phase 2 (capped speckle, weighted analog, contrast floor).
+// ORBITAL v0.21 app layer (studio layout + direction lock + text guard). Kernel: v9 path pixel-identical to v8; v10 path = phase 2 (capped speckle, weighted analog, contrast floor).
 const $=id=>document.getElementById(id);
 const DIRECTIONS=['Pigment','Silver','Warmth','Atmosphere','Engraving','Matte'];
 const QUALITY={field:{size:128,per:3},studio:{size:160,per:6}};
@@ -27,8 +27,8 @@ const pool={workers:[],idle:[],queue:[],pending:new Map(),sources:new Map(),seq:
     for(const [key,s] of this.sources)this.broadcast(key,s)},
   broadcast(key,s){for(const w of this.workers)w.postMessage({kind:'src',key,pixels:s.pixels,w:s.w,h:s.h})},
   setSource(key,pixels,w,h){let s={pixels:new Uint8ClampedArray(pixels),w,h};this.sources.set(key,s);if(!this.workers.length&&!this.fallback)this.start();else if(!this.fallback)this.broadcast(key,s)},
-  render(key,rec,prio=1){return this.run({kind:'render',key,rec},prio)},
-  renderInline(pixels,w,h,rec){return this.run({kind:'inline',pixels,w,h,rec},2)},
+  render(key,rec,prio=1,g=null){return this.run({kind:'render',key,rec,guard:g},prio)},
+  renderInline(pixels,w,h,rec,g=null){return this.run({kind:'inline',pixels,w,h,rec,guard:g},2)},
   run(msg,prio){if(cancelled)return Promise.reject(Error('Cancelled'));this.start();
     if(this.fallback)return this.mainThread(msg);
     return new Promise((resolve,reject)=>{let id=++this.seq;this.pending.set(id,{resolve,reject});this.queue.push({id,prio,msg});this.queue.sort((a,b)=>b.prio-a.prio||a.id-b.id);this.pump()})},
@@ -38,7 +38,7 @@ const pool={workers:[],idle:[],queue:[],pending:new Map(),sources:new Map(),seq:
   async mainThread(msg){await tick();if(cancelled)throw Error('Cancelled');
     let s=msg.kind==='inline'?msg:this.sources.get(msg.key);
     if(s.w*s.h>640*640)throw Error('Workers unavailable in this browser; large render refused.');
-    return processPixels(s.pixels,s.w,s.h,msg.rec)},
+    let px=processPixels(s.pixels,s.w,s.h,msg.rec);return msg.guard&&msg.guard.mode!=='off'?applyGuard(s.pixels,px,s.w,s.h,msg.guard):px},
   cancel(){for(const w of this.workers)w.terminate();this.workers=[];this.idle=[];this.queue=[];
     for(const [,p] of this.pending)p.reject(Error('Cancelled'));this.pending.clear()}};
 
@@ -46,13 +46,13 @@ const pool={workers:[],idle:[],queue:[],pending:new Map(),sources:new Map(),seq:
 function currentNode(){return nodes[selected]||null}
 function syncStage(){let hero=$('hero'),sv=$('srcView'),cards=[...document.querySelectorAll('.card')];
   if(base){sv.width=base.width;sv.height=base.height;sv.getContext('2d').drawImage(base,0,0)}sv.hidden=!base;$('empty').hidden=!!base;
-  let cv=selected>=0?(showing?base:(heroCache[selected]||cards[selected]?.querySelector('canvas')||null)):null;
+  let cv=selected>=0?(showing?base:(heroCache[selected]||cards[selected]?.querySelector('canvas')||null)):(editMode&&base?base:null);
   $('count').textContent=recipes.length+' finishes';hero.hidden=!cv;
   $('dimensions').textContent=source?source.width+' × '+source.height:'No image loaded';
   $('stageTitle').textContent=selected>=0?(showing?'ORIGINAL':'FINISH '+(selected+1)+' of '+recipes.length):'FINISH';
   let ps=selected>=0&&!showing&&cards[selected]?[...cards[selected].querySelectorAll('p')].map(x=>x.textContent):null;$('metrics').textContent=ps&&ps.length?ps[0]+(ps[1]&&ps.length>2?' · '+ps[1].split(' · ')[0]:''):'Original source stays untouched.';$('metrics').title=ps?ps.join('\n'):'';
   if(cv){hero.width=cv.width;hero.height=cv.height;hero.getContext('2d').drawImage(cv,0,0)}
-  traits();dirButtons()}
+  traits();dirButtons();drawBoxes()}
 function traits(){let box=$('traits');box.replaceChildren();let rec=recipes[selected];if(!rec||showing)return;
   let d=document.createElement('span');d.className='dir';d.textContent='Direction: '+DIRECTIONS[rec.direction];box.append(d);
   for(const o of rec.ops){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=o.lock;c.disabled=busy;
@@ -70,7 +70,7 @@ function choose(i){if(!recipes[i])return;if(i!==selected)clearShare();selected=i
   if(nodes[i])record('select',{id:nodes[i].id,recipe:recipes[i]});showing=false;$('compare').textContent='SHOW ORIGINAL';
   document.querySelectorAll('.card').forEach((el,j)=>el.classList.toggle('active',i===j));state();upgradeHero(i)}
 async function upgradeHero(i){if(heroCache[i]||!base)return;let rec=recipes[i];
-  try{let px=await pool.render('hero',rec,3);if(recipes[i]!==rec)return;let cv=canvas(base.width,base.height);paint(cv,px,base.width,base.height);heroCache[i]=cv;if(selected===i&&!showing)syncStage()}catch(e){}}
+  try{let px=await pool.render('hero',rec,3,batchGuard);if(recipes[i]!==rec)return;let cv=canvas(base.width,base.height);paint(cv,px,base.width,base.height);heroCache[i]=cv;if(selected===i&&!showing)syncStage()}catch(e){}}
 function cardShell(i){let el=document.createElement('article');el.className='card';el.tabIndex=0;
   let slot=document.createElement('div');slot.className='slot';slot.textContent='Sanding…';el.append(slot);
   let t=document.createElement('h3');t.textContent='FINISH '+String(i+1).padStart(2,'0');el.append(t);
@@ -89,7 +89,7 @@ function setup(img,w,h){if(w*h>24000000||Math.max(w,h)>8192)throw Error('Source 
   $('original').width=base.width;$('original').height=base.height;$('original').getContext('2d').drawImage(base,0,0);
   pool.setSource('hero',pixelsOf(base),base.width,base.height);
   let card=scaled(base,CARD);pool.setSource('card',pixelsOf(card),card.width,card.height);
-  proxyInfo=null;recipes=[];selected=-1;$('grid').replaceChildren();showing=false;$('compare').textContent='SHOW ORIGINAL';
+  proxyInfo=null;guard.boxes=[];detected=false;if(guard.mode!=='off')setTimeout(()=>findText(),0);recipes=[];selected=-1;$('grid').replaceChildren();showing=false;$('compare').textContent='SHOW ORIGINAL';
   status(`${w} × ${h} loaded. Ready to spin.`);state()}
 async function intake(input){let f=input.files[0];if(!f||busy)return;busy=true;state();let url;
   try{status('Loading image…');url=URL.createObjectURL(f);let im=new Image();im.src=url;await im.decode();setup(im,im.naturalWidth,im.naturalHeight)}
@@ -105,7 +105,7 @@ async function batch(parent=null,imported=null,replayParent=null){if(busy||!sour
   let parentNode=replayParent||(parent?currentNode():null);let t0=performance.now();
   nodes=[];lastExport=null;cancelled=false;clearShare();busy=true;recipes=[];heroCache=[];selected=-1;showing=false;
   $('compare').textContent='SHOW ORIGINAL';$('grid').replaceChildren();state();
-  let fallback=0,retries=0;
+  let fallback=0,retries=0;batchGuard=guardSnap();
   try{let q=QUALITY[$('quality').value]||QUALITY.studio,gate=!imported&&$('diverse').checked;
     if(!proxyInfo||proxyInfo.size!==q.size){let pc=scaled(base,q.size);proxyInfo={size:q.size,pixels:pixelsOf(pc),w:pc.width,h:pc.height};pool.setSource('proxy',proxyInfo.pixels,pc.width,pc.height)}
     let plan=dirLock==null?directionPlan(parent):[0,1,2,3,4,5].map(()=>dirLock),count=imported?1:6;
@@ -118,7 +118,7 @@ async function batch(parent=null,imported=null,replayParent=null){if(busy||!sour
         accepted.push(assessment.pixels);if(!assessment.qualified)fallback++;rec=assessment.rec}
       else rec=imported?canon(imported):make(i);
       recipes.push(rec);nodes.push(newNode(rec,parentNode,imported?'import':parent?'resand':'spin'));
-      cardJobs.push(pool.render('card',rec,2).then(px=>{cardFill(el,rec,assessment,px,cs.w,cs.h);if(selected<0)choose(i);else if(selected===i)syncStage()}));cardJobs[cardJobs.length-1].catch(()=>{})}
+      cardJobs.push(pool.render('card',rec,2,batchGuard).then(px=>{cardFill(el,rec,assessment,px,cs.w,cs.h);if(selected<0)choose(i);else if(selected===i)syncStage()}));cardJobs[cardJobs.length-1].catch(()=>{})}
     await Promise.all(cardJobs);if(selected<0)choose(0);
     status(`Done in ${((performance.now()-t0)/1000).toFixed(1)} s. ${dirLock!=null&&!imported?'Locked to '+DIRECTIONS[dirLock]+'. ':''}${fallback?fallback+' finish(es) below the gate; best available shown. ':''}Lock traits, then RESAND.`)}
   catch(e){if(recipes.length&&selected<0)choose(0);status(e.message)}
@@ -143,7 +143,7 @@ $('recipefile').onchange=async()=>{try{if(!source)throw Error('Load a source ima
   if(r?.version>=1&&r.version<=8)throw Error(OLD_MSG);if(!valid(r))throw Error('Invalid recipe');await batch(null,r)}catch(e){status(e.message)}finally{$('recipefile').value=''}};
 $('export').onclick=async()=>{if(selected<0)return;cancelled=false;clearShare();busy=true;state();
   try{status('Rendering PNG…');await tick();let limit=+$('exportSize').value,out=limit?scaled(source,limit):scaled(source,Math.max(source.width,source.height));
-    let px=await pool.renderInline(pixelsOf(out),out.width,out.height,recipes[selected]);paint(out,px,out.width,out.height);
+    let px=await pool.renderInline(pixelsOf(out),out.width,out.height,recipes[selected],batchGuard);paint(out,px,out.width,out.height);
     try{lastExport={width:out.width,height:out.height,sha256:await digest(px)};record('export',{id:currentNode()?.id,...lastExport})}catch(e){lastExport=null}
     let blob=await new Promise(r=>out.toBlob(r,'image/png'));if(cancelled)throw Error('Cancelled');if(!blob)throw Error('PNG encoding failed');
     let name=`orbital-finish-${recipes[selected].seed}.png`;shareFile=new File([blob],name,{type:'image/png'});$('share').hidden=false;
@@ -155,7 +155,7 @@ async function digest(bytes){if(!crypto.subtle)throw Error('SHA-256 requires HTT
 async function fingerprint(c){return {width:c.width,height:c.height,sha256:await digest(pixelsOf(c))}}
 function record(type,data){trail.push({type,at:new Date().toISOString(),...copy(data)})}
 function newNode(rec,parent,kind){let n={id:crypto.getRandomValues(new Uint32Array(4)).join('-'),parent:parent?.id||null,kind,recipe:copy(rec)};trail.push({type:'candidate',...copy(n)});return n}
-function validateFormula(f){return f?.schema==='orbital-formula/2'&&(f.engine===ENGINE_ID||(f.engine===V9_ENGINE_ID&&f.recipe?.version===9))&&valid(f.recipe)&&typeof f.name==='string'&&f.source&&/^[a-f0-9]{64}$/.test(f.source.sha256)&&Number.isInteger(f.source.width)&&Number.isInteger(f.source.height)&&Array.isArray(f.trail)}
+function validateFormula(f){return f?.schema==='orbital-formula/2'&&(f.engine===ENGINE_ID||(f.engine===V9_ENGINE_ID&&f.recipe?.version===9))&&valid(f.recipe)&&typeof f.name==='string'&&f.source&&/^[a-f0-9]{64}$/.test(f.source.sha256)&&Number.isInteger(f.source.width)&&Number.isInteger(f.source.height)&&Array.isArray(f.trail)&&(f.guard===undefined||validGuard(f.guard))}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify([...library,...rejected]));return true}catch(e){return false}}
 function loadLibrary(){try{let raw=JSON.parse(localStorage.getItem(KEY)||'[]');library=raw.filter(validateFormula);rejected=raw.filter(f=>!validateFormula(f))}catch(e){library=[];rejected=[]}
   let old=0;try{old=(JSON.parse(localStorage.getItem(OLD_KEY)||'[]')||[]).length}catch(e){}return old}
@@ -163,7 +163,7 @@ function refreshLibrary(){let el=$('formulaList');el.replaceChildren();library.f
 async function captureFormula(){if(busy||selected<0)return;busy=true;state();
   try{let name=$('formulaName').value.trim()||'Finish '+recipes[selected].seed,cardCv=document.querySelectorAll('.card')[selected]?.querySelector('canvas');if(!cardCv)throw Error('Wait for this finish to render.');
     let f={schema:'orbital-formula/2',engine:recipes[selected].version===9?V9_ENGINE_ID:ENGINE_ID,name,source:await fingerprint(source),recipe:copy(recipes[selected]),node:copy(currentNode()),trail:copy(trail),preview:await fingerprint(cardCv),export:copy(lastExport)};
-    f.thumbnail=cardCv.toDataURL('image/jpeg',.55);library.push(f);$('formulaName').value='';let saved=persist();refreshLibrary();$('formulaList').value=library.length-1;signatureDetail();
+    if(batchGuard&&batchGuard.mode!=='off')f.guard={v:GUARD_VERSION,...copy(batchGuard)};f.thumbnail=cardCv.toDataURL('image/jpeg',.55);library.push(f);$('formulaName').value='';let saved=persist();refreshLibrary();$('formulaList').value=library.length-1;signatureDetail();
     download(new Blob([JSON.stringify(f,null,2)],{type:'application/json'}),'orbital-formula-'+f.recipe.seed+'.json');
     status(saved?'Kept. Saved in this browser and downloaded.':'Downloaded. Browser storage is full or unavailable.')}
   catch(e){status(e.message)}finally{busy=false;state()}}
@@ -171,7 +171,7 @@ async function applyFormula(f,transfer){if(busy||!source)return;
   try{if(!validateFormula(f))throw Error(f?.schema==='orbital-formula/1'?OLD_MSG:'Select a saved formula first.');
     let fp=await fingerprint(source),same=fp.sha256===f.source.sha256&&fp.width===f.source.width&&fp.height===f.source.height;
     if(!same&&!transfer)throw Error('Source mismatch. Use TRANSFER for a different image.');
-    if(same)trail=copy(f.trail);else record('transfer',{from:f.source,origin:f.node});
+    if(same){trail=copy(f.trail);setGuard(f.guard?{mode:f.guard.mode,boxes:copy(f.guard.boxes)}:{mode:'off',boxes:[]})}else{record('transfer',{from:f.source,origin:f.node});if(guard.mode!=='off'&&!guard.boxes.length)await findText()}
     await batch(null,copy(f.recipe),same?f.node:null);
     if(same&&recipes.length){let actual=await fingerprint(document.querySelectorAll('.card')[0].querySelector('canvas'));
       status(actual.sha256===f.preview?.sha256&&actual.width===f.preview.width&&actual.height===f.preview.height?'Preview reproduction: SHA-256 MATCH':'Preview differs; exact reproduction not verified.')}}
@@ -232,4 +232,42 @@ function drawer(open){$('drawer').classList.toggle('open',open);$('scrim').class
 $('gear').onclick=()=>drawer(true);$('drawerClose').onclick=()=>drawer(false);$('scrim').onclick=()=>drawer(false);
 for(const id of ['cameraButton','demo','load','save','vaultReplay','vaultTransfer','vaultImport','vaultTrail'])$(id).addEventListener('click',()=>drawer(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);closeMenu()}if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('nextFin').click();if(e.key==='ArrowLeft')$('prevFin').click()});
+// ---------- v0.21 text guard ----------
+let guard={mode:'off',boxes:[]},batchGuard=null,editMode=false,detected=false,boxesDirty=false,activeBox=-1;
+try{const m=localStorage.getItem('orbital.guardMode');if(['off','crisp','original'].includes(m))guard.mode=m}catch(e){}
+function guardSnap(){return guard.mode==='off'?null:{mode:guard.mode,boxes:copy(guard.boxes)}}
+function guardUI(){document.querySelectorAll('#guardSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===guard.mode)));
+  $('guardRow').classList.toggle('on',guard.mode!=='off');$('editBoxes').setAttribute('aria-pressed',String(editMode));
+  $('guardInfo').textContent=guard.mode==='off'?'Off. Text gets the full finish.':(guard.mode==='crisp'?'Crisp: text keeps its sharpness and takes the colour grade. ':'Original: text areas keep their source pixels. ')+guard.boxes.length+' box(es)'+(boxesDirty?'. Press APPLY to update the finishes.':'.')+(editMode?' Drag on the image to add a box. Tap a box to select it, drag to move, corner to resize, × to delete.':'')}
+function setGuard(g){guard.mode=g.mode;guard.boxes=g.boxes||[];activeBox=-1;try{localStorage.setItem('orbital.guardMode',guard.mode)}catch(e){}if(guard.mode==='off')editMode=false;guardUI();syncStage()}
+async function findText(){if(!source)return;$('guardInfo').textContent='Looking for text...';await tick();
+  const c=scaled(source,1024);guard.boxes=detectText(pixelsOf(c),c.width,c.height);activeBox=-1;detected=true;boxesDirty=recipes.length>0;guardUI();drawBoxes();
+  status(guard.boxes.length?`Found ${guard.boxes.length} text area(s). Check them with EDIT BOXES.`:'No text found. Draw boxes with EDIT BOXES if the image has text.')}
+document.querySelectorAll('#guardSeg button').forEach(b=>b.onclick=async()=>{if(busy)return;const was=guard.mode;setGuard({mode:b.dataset.g,boxes:guard.boxes});
+  if(guard.mode!=='off'&&!detected&&source)await findText();if(was!==guard.mode&&recipes.length){boxesDirty=true;guardUI()}});
+$('findText').onclick=()=>{if(!busy)findText()};
+$('editBoxes').onclick=()=>{editMode=!editMode;guardUI();syncStage();if(editMode){const v=$('hero').parentElement,r=v.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)v.scrollIntoView({block:'center'});drawBoxes()}};
+$('clearBoxes').onclick=()=>{guard.boxes=[];activeBox=-1;boxesDirty=recipes.length>0;guardUI();drawBoxes()};
+$('applyGuard').onclick=()=>reapplyGuard();
+async function reapplyGuard(){if(busy||!recipes.length){boxesDirty=false;guardUI();return}busy=true;state();batchGuard=guardSnap();heroCache=[];
+  try{status('Applying text guard...');const cs=pool.sources.get('card'),cards=[...document.querySelectorAll('.card')];
+    await Promise.all(recipes.map((rec,i)=>pool.render('card',rec,2,batchGuard).then(px=>{const cv=cards[i].querySelector('canvas');if(cv)paint(cv,px,cs.w,cs.h)})));
+    record('guard',{guard:batchGuard});boxesDirty=false;status(batchGuard?'Text guard applied to all six finishes.':'Text guard off. Finishes updated.')}
+  catch(e){status(e.message)}finally{busy=false;state();guardUI();if(selected>=0)upgradeHero(selected)}}
+function drawBoxes(){const L=$('boxLayer'),hero=$('hero');const show=editMode&&!hero.hidden&&guard.mode!=='off';L.hidden=!show;if(!show)return;
+  const vr=hero.parentElement.getBoundingClientRect(),hr=hero.getBoundingClientRect();Object.assign(L.style,{left:(hr.left-vr.left)+'px',top:(hr.top-vr.top)+'px',width:hr.width+'px',height:hr.height+'px'});
+  L.replaceChildren();guard.boxes.forEach((b,i)=>{const d=document.createElement('div');d.className='gb';d.dataset.i=i;Object.assign(d.style,{left:b[0]*100+'%',top:b[1]*100+'%',width:b[2]*100+'%',height:b[3]*100+'%'});
+    if(i===activeBox){d.classList.add('act');const hd=document.createElement('div');hd.className='h';const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Delete box');
+    x.onpointerdown=e=>{e.stopPropagation()};x.onclick=e=>{e.stopPropagation();guard.boxes.splice(i,1);activeBox=-1;boxesDirty=recipes.length>0;guardUI();drawBoxes()};d.append(hd,x)}L.append(d)})}
+(()=>{const L=$('boxLayer');let drag=null;const pt=e=>{const r=L.getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+  L.addEventListener('pointerdown',e=>{if(busy)return;e.preventDefault();L.setPointerCapture(e.pointerId);const p=pt(e),t=e.target,box=t.closest('.gb');
+    if(box){const i=+box.dataset.i;activeBox=i;drag={kind:t.classList.contains('h')?'resize':'move',i,start:p,orig:guard.boxes[i].slice()}}
+    else{guard.boxes.push([p[0],p[1],0,0]);activeBox=guard.boxes.length-1;drag={kind:'new',i:activeBox,start:p}}});
+  L.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),b=guard.boxes[drag.i],r4=v=>Math.round(v*10000)/10000;
+    if(drag.kind==='new'){b[0]=r4(Math.min(p[0],drag.start[0]));b[1]=r4(Math.min(p[1],drag.start[1]));b[2]=r4(Math.abs(p[0]-drag.start[0]));b[3]=r4(Math.abs(p[1]-drag.start[1]))}
+    else if(drag.kind==='move'){b[0]=r4(Math.min(1-b[2],Math.max(0,drag.orig[0]+p[0]-drag.start[0])));b[1]=r4(Math.min(1-b[3],Math.max(0,drag.orig[1]+p[1]-drag.start[1])))}
+    else{b[2]=r4(Math.max(.01,Math.min(1-b[0],drag.orig[2]+p[0]-drag.start[0])));b[3]=r4(Math.max(.01,Math.min(1-b[1],drag.orig[3]+p[1]-drag.start[1])))}drawBoxes()});
+  const end=()=>{if(!drag)return;const b=guard.boxes[drag.i];if(drag.kind==='new'&&(b[2]<.01||b[3]<.006)){guard.boxes.splice(drag.i,1);activeBox=-1}drag=null;boxesDirty=recipes.length>0;guardUI();drawBoxes()};
+  L.addEventListener('pointerup',end);L.addEventListener('pointercancel',end);addEventListener('resize',drawBoxes)})();
+guardUI();
 refreshLibrary();state();

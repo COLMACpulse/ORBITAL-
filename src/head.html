@@ -35,7 +35,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:6px 10p
 /* stage */
 .center{display:flex;flex-direction:column;gap:14px;min-width:0}
 .views{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.view{position:relative;background:#0b0907;border:1px solid var(--line);border-radius:8px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.view{position:relative;background:#0b0907;border:1px solid var(--line);border-radius:8px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .view canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
 .view canvas[hidden]{display:none}
 .tag{position:absolute;left:12px;top:12px;background:rgba(15,12,10,.82);border:1px solid var(--line2);border-radius:5px;padding:5px 10px;font-size:12px;letter-spacing:.14em;z-index:2}
@@ -64,7 +64,9 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:6px 10p
 .card .slot{color:#6b5d50;font-size:11px}
 #galleryHint{display:none}
 /* controls */
-.controls-panel{display:grid;grid-template-columns:1fr auto;gap:18px}
+.controls-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px}
+.guardbox{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}.guardline{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.guardline .seg{flex:0 0 auto}
+.guardbox .fine{margin:8px 0 0}
 .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
 .ctl label{display:grid;grid-template-columns:80px 1fr 48px;align-items:center;gap:10px;font-size:14px}
 .ctl output{text-align:right;color:var(--ink)}
@@ -105,6 +107,15 @@ input[type=range]{accent-color:var(--acc);width:100%}
 .menu button:hover{background:var(--panel2)}
 #signatureDetail,#oldNote,.fine{font-size:12px;color:var(--mute);margin:0}
 #vaultBackup{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15px;letter-spacing:.16em;padding:14px}
+/* text guard */
+.guardrow{display:none;flex-wrap:wrap;gap:6px}.guardrow.on{display:flex}.guardrow button{font-size:11px;padding:8px 10px;letter-spacing:.08em}
+#editBoxes[aria-pressed=true]{background:var(--accbg);border-color:var(--acc)}
+#boxLayer{position:absolute;z-index:3;touch-action:none;cursor:crosshair}
+#boxLayer[hidden]{display:none}
+#boxLayer .gb{position:absolute;border:2px dashed #ffb35c;background:rgba(255,160,60,.12);cursor:move}
+#boxLayer .gb.act{border-style:solid;background:rgba(255,160,60,.22);z-index:2}
+#boxLayer .gb .h{position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#ffb35c;border-radius:3px;cursor:nwse-resize}
+#boxLayer .gb .x{position:absolute;right:-9px;top:-9px;width:18px;height:18px;line-height:16px;text-align:center;background:#1a1612;border:1px solid #ffb35c;border-radius:50%;font-size:12px;color:#ffb35c;cursor:pointer;padding:0}
 /* drawer */
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17130f;border-left:1px solid var(--line2);z-index:40;padding:18px;overflow:auto;transform:translateX(105%);transition:transform .2s}
 #drawer.open{transform:none}
@@ -129,7 +140,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
  .dirs{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}.dirs button{flex:none;width:auto;padding:9px 12px;font-size:12px}.dirs button svg{display:none}
  .rail .panel{padding:10px}.dirhint{display:none}
  .center{order:1}
- .views{grid-template-columns:1fr}.view.src{display:none}.view{aspect-ratio:auto;min-height:260px;max-height:62vh}
+ .views{grid-template-columns:1fr}.view.src{display:none}.view{aspect-ratio:auto;min-height:260px;max-height:62vh}.view canvas{max-height:calc(62vh - 2px)}
  #grid{grid-template-columns:repeat(6,minmax(84px,1fr));overflow-x:auto}
  .controls-panel{grid-template-columns:1fr}
  .actions{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#16120e;border-top:1px solid var(--line2);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px}
@@ -141,7 +152,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.20</div>
+ <div class="ver">v0.21</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -162,7 +173,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <main class="center" id="main">
  <div class="views">
   <div class="view src"><span class="tag">SOURCE</span><canvas id="srcView" hidden></canvas><div id="empty"><b>&#9678;</b>Import an image<br>or try the demo.</div></div>
-  <div class="view fin"><span class="tag" id="stageTitle">FINISH</span><button class="arrow l" id="prevFin" aria-label="Previous finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><canvas id="hero" hidden></canvas><button class="arrow r" id="nextFin" aria-label="Next finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="view fin"><span class="tag" id="stageTitle">FINISH</span><button class="arrow l" id="prevFin" aria-label="Previous finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><canvas id="hero" hidden></canvas><div id="boxLayer" hidden></div><button class="arrow r" id="nextFin" aria-label="Next finish"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </div>
  <canvas id="original"></canvas>
  <div class="finbar"><div id="metrics">Original source stays untouched.</div><small id="dimensions">No image loaded</small><small id="count">0 finishes</small><button id="compare">SHOW ORIGINAL</button><button id="export">FINISH / PNG</button><button id="share" hidden>SHARE / SAVE</button></div>
@@ -188,6 +199,12 @@ input[type=range]{accent-color:var(--acc);width:100%}
    <div class="seg" id="modeSeg"><button data-m="refine">REFINE</button><button data-m="express" aria-pressed="true">EXPRESS</button><button data-m="chaos">CHAOS</button></div>
    <select id="mode" class="hidden-native" aria-hidden="true" tabindex="-1"><option value="refine">REFINE</option><option value="express" selected>EXPRESS</option><option value="chaos">CHAOS</option></select>
    <div class="toggles"><label><input type="checkbox" id="diverse" checked> Quality gate</label><label><input type="checkbox" id="wild"> Random controls</label></div>
+  </div>
+  <div class="guardbox">
+   <div class="eyebrow">TEXT GUARD</div>
+   <div class="guardline"><div class="seg" id="guardSeg"><button data-g="off" aria-pressed="true">OFF</button><button data-g="crisp">CRISP</button><button data-g="original">ORIGINAL</button></div>
+   <div class="guardrow" id="guardRow"><button id="findText">FIND TEXT</button><button id="editBoxes" aria-pressed="false">EDIT BOXES</button><button id="clearBoxes">CLEAR</button><button id="applyGuard" class="primary">APPLY</button></div></div>
+   <p class="fine" id="guardInfo">Off. Text gets the full finish.</p>
   </div>
  </section>
 
@@ -231,6 +248,6 @@ input[type=range]{accent-color:var(--acc);width:100%}
  <input type="file" id="vaultFile" accept=".json" hidden>
  <p class="fine">Reproduce needs the same source image and checks the preview hash. Transfer puts the selected formula on the current image.</p>
  <h3>ABOUT</h3>
- <p class="fine">ORBITAL v0.20. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
+ <p class="fine">ORBITAL v0.21. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p>
  <button id="drawerClose" style="margin-top:16px;width:100%">CLOSE</button>
 </aside>

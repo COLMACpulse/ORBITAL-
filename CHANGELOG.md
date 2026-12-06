@@ -1,5 +1,22 @@
 # Changelog
 
+v0.21 (text guard)
++ TEXT GUARD: leave lettering alone while the image gets the finish. OFF (default, same as v0.20), CRISP (text keeps its source sharpness and takes the finish colour grade), ORIGINAL (text areas keep their source pixels).
++ Turning the guard on looks for text automatically. FIND TEXT reruns it. EDIT BOXES lets you draw, move, resize and delete boxes on the image. APPLY re-renders the six finishes.
++ Kept formulas store the guard. REPRODUCE restores it. TRANSFER finds text on the new image.
++ Engine untouched (engine ID unchanged). The guard runs after the engine, so recipes and their SHA-256 are unaffected.
++ Fixed: portrait images were cropped at the bottom of the desktop stage.
++ Fixed: EDIT BOXES on phone scrolls the image into view.
+
+What text detection does and does not do: it finds clean printed text (titles, labels, captions). It misses stylized, curved or tiny lettering, and can flag fine repeating texture. That is what the editable boxes are for.
+
+CREW ERRORS ON RECORD
+- First detector (smearing) boxed half of every busy photo. Second pass missed small text. A flat-background check killed recall and was pulled. The shipped detector chains letter-sized shapes and needs several of them in a line.
+- First CRISP blend added source detail on top of the finish and turned a red label cyan. Replaced with finish colour plus source brightness detail.
+- Putting TEXT GUARD inside the mode column squeezed the sliders to almost nothing on desktop. Caught in screenshots, moved to its own row.
+- The desktop stage had cropped portrait images since v0.20. Not caught then because every test image was landscape. Caught by the v0.21 smoke test on a portrait poster.
+- With guard on, the first build also guarded the gate's test renders, which cost about 4 s per SPIN for nothing. Removed; guard SPIN now about 5 s.
+
 v0.20 (studio layout)
 + New layout matching the studio mockup: wordmark and tagline header, left rail (Spin, Resand, Keep, Signature), source and finish side by side with arrows, six-thumbnail strip, sliders and mode segments, four-button action bar, Creative Signature panel with tile menus, settings drawer.
 + Direction lock: tap one of the six directions; SPIN and RESAND stay in it until untapped. Persists between visits.

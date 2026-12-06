@@ -14,7 +14,7 @@ Single offline HTML file. No install, no network, nothing leaves the device.
 
 ## Status
 
-Private. v0.20: studio layout and direction lock on the v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
+Private. v0.21: text guard on the v0.20 studio layout and v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
 
 ## Run it
 
@@ -31,7 +31,11 @@ Private. v0.20: studio layout and direction lock on the v0.19 engine. Not field 
 5. **KEEP** saves the full recipe (seed, direction, controls, ordered treatments, coefficients, phases, seeds, locks) with a thumbnail and lineage.
 6. **REPRODUCE** re-renders a kept recipe on the same source and checks the preview SHA-256. **TRANSFER** puts it on a different image. Both are in each tile's menu and in Settings.
 
-Recipes are deterministic: `finished = engine(source, recipe)`.
+7. **TEXT GUARD** keeps lettering readable. CRISP keeps the text sharp and lets it take the finish colour; ORIGINAL keeps the source pixels. Text is found automatically; EDIT BOXES fixes what it misses. The guard is saved with the formula.
+
+![Text guard](docs/screenshot-guard-desktop.png)
+
+Recipes are deterministic: `finished = engine(source, recipe)`. The text guard is applied after the engine and never changes the recipe.
 
 ## Repo layout
 
@@ -39,12 +43,14 @@ Recipes are deterministic: `finished = engine(source, recipe)`.
 index.html            built app (deploy this)
 engine.cjs            built kernel for Node tests
 src/kernel.js         pixel engine (48 treatments, 6 directions, recipe v9 + v10)
+src/guard.js          text guard: detection and compositing
 src/app.js            interface, worker pool, gate, library, lineage
 src/head.html         markup and styles
 tools/build.py        rebuilds index.html and engine.cjs from src/
 test/equivalence.cjs  v8 vs v9 pixel identity, v9 and v10 replay, zero pressure
+test/guard.cjs        text guard on synthetic images
 test/smoke.py         headless browser walk-through (Playwright + Chrome)
-boneyard/             unchanged v0.17, v0.18, v0.19 builds, v8 kernel
+boneyard/             unchanged v0.17 to v0.20 builds, v8 kernel
 docs/proof/           v0.18 vs v0.19 proof sheets on ten test images
 docs/screenshot-*.png desktop and phone screenshots
 CHANGELOG.md          versions and crew errors on record
@@ -55,7 +61,8 @@ CHANGELOG.md          versions and crew errors on record
 ```
 python3 tools/build.py
 node test/equivalence.cjs
-python3 test/smoke.py /abs/path/index.html /abs/path/photo.jpg
+node test/guard.cjs
+python3 test/smoke.py /abs/path/index.html /abs/path/photo.jpg [chrome] [/abs/path/text-image.jpg]
 ```
 
 Edit `src/`, never `index.html` directly. The build embeds the kernel twice (main thread and worker) from one source and stamps the engine ID (SHA-256 of `src/kernel.js`).
@@ -70,7 +77,7 @@ Edit `src/`, never `index.html` directly. The build embeds the kernel twice (mai
 
 ## Not verified
 
-Real iPhone Safari, physical camera, HEIC, native share sheet, memory at 24 MP on a phone.
+Text detection on stylized lettering. Real iPhone Safari, physical camera, HEIC, native share sheet, memory at 24 MP on a phone.
 
 ## Copyright
 
