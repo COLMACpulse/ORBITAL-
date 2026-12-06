@@ -1,5 +1,17 @@
 # Changelog
 
+motion tools (experimental, no app UI)
++ tools/motion/run.sh: kept formula onto a video clip with the unchanged engine, settle still-area shimmer, keep audio. Reproduces byte for byte.
++ Founder's motion proof v0.1 worked (ClintTest, bmacBLUEbuzz). Follow-up found a fine shimmer in still areas: the finish changed about 5 levels per frame where the source changed about 1.
++ Cause: Directional oil (colour bands 22 levels wide, strokes steered by local gradients) amplifies the source's own codec noise. No whole-frame coupling (patch test).
++ Fix, outside the engine: where the source is frozen, blend the finish gently across frames; anything moving takes the new frame. Motion judged on the source only.
++ Result on the encoded clip: still-area change 4.5 to 3.0 per frame, slow areas 7.2 to 6.7, moving unchanged, no ghosting on zoomed frames, file 16 percent smaller.
+
+CREW ERRORS ON RECORD
+- First try steadied the source instead of the output. Cut source noise in half and the shimmer by only 6 percent. Wrong layer.
+- First settle setting (2.5 / 9) scored a 63 percent shimmer cut by the numbers and left visible ghosts on the slowly moving head. Caught by zooming frames, not by the metric. Shipped the tighter setting (1.5 / 4): smaller cut, no ghosts.
+- First encode used -shortest and dropped 4 frames. Caught by frame count.
+
 v0.22.2 (cross-engine proof + device check)
 + Ran the frozen engine in all three browser JavaScript engines on identical pixels: V8 (Chrome, Edge), JavaScriptCore (Safari and every iPhone browser), SpiderMonkey (Firefox). 160 renders (40 recipes x 4 images), text guard, text detection, look fingerprint and adaptive fit: byte-identical in all three.
 + Settings, CHECK THIS DEVICE: renders 12 fixed recipes on a built-in pattern and decodes a built-in JPEG and PNG, compares to desktop Chrome. Tells you in plain words whether formulas reproduce exactly on this device and whether REPRODUCE or TRANSFER is the right move for formulas made elsewhere. About 2 s.

@@ -52,6 +52,7 @@ src/print.js          look fingerprint, match score, adaptive transfer fit
 src/app.js            interface, worker pool, gate, library, lineage
 src/head.html         markup and styles
 tools/build.py        rebuilds index.html and engine.cjs from src/
+tools/motion/         experimental video pipeline (render, settle, encode)
 test/equivalence.cjs  v8 vs v9 pixel identity, v9 and v10 replay, zero pressure
 test/guard.cjs        text guard on synthetic images
 test/print.cjs        fingerprint and fit on synthetic images
@@ -83,6 +84,10 @@ Edit `src/`, never `index.html` directly. The build embeds the kernel twice (mai
 | v10 | current | Speckle treatments capped, analog weighting, contrast floor |
 | v9 | supported | v0.18 recipes. Pixel-identical to v8 math. Reproduces exactly. |
 | v1 to v8 | boneyard | Open in `boneyard/orbital-v0.17.html` |
+
+## Motion (experimental)
+
+`sh tools/motion/run.sh clip.mp4 formula.json out.mp4` applies a kept formula to every frame with the unchanged engine, settles shimmer in still areas, and keeps the audio. Add `--raw` to skip settling. Short clips only for now: about 0.27 s per 910 x 512 frame per core.
 
 ## Cross-engine
 
