@@ -48,6 +48,7 @@ function currentNode(){return nodes[selected]||null}
 function syncStage(){let hero=$('hero'),sv=$('srcView'),cards=[...document.querySelectorAll('.card')];
   if(base){sv.width=base.width;sv.height=base.height;sv.getContext('2d').drawImage(base,0,0)}sv.hidden=!base;$('empty').hidden=!!base;
   let cv=selected>=0?(showing?base:(heroCache[selected]||cards[selected]?.querySelector('canvas')||null)):(editMode&&base?base:null);
+  if(tune&&tune.cv&&selected===tune.i&&!showing)cv=tune.cv;
   $('count').textContent=recipes.length+' finishes';hero.hidden=!cv;
   $('dimensions').textContent=source?source.width+' × '+source.height:'No image loaded';
   $('stageTitle').textContent=selected>=0?(showing?'ORIGINAL':'FINISH '+(selected+1)+' of '+recipes.length):'FINISH';
@@ -69,7 +70,7 @@ function state(){document.body.classList.toggle('nosrc',!source);syncStage();$('
 function clearShare(){shareFile=null;$('share').hidden=true}
 function choose(i){if(!recipes[i])return;if(i!==selected)clearShare();selected=i;lastExport=null;
   if(nodes[i])record('select',{id:nodes[i].id,recipe:recipes[i]});showing=false;lbl('compare').textContent='SHOW ORIGINAL';
-  document.querySelectorAll('.card').forEach((el,j)=>el.classList.toggle('active',i===j));state();upgradeHero(i)}
+  document.querySelectorAll('.card').forEach((el,j)=>el.classList.toggle('active',i===j));setControlsFrom(recipes[i]);state();upgradeHero(i)}
 async function upgradeHero(i){if(heroCache[i]||!base)return;let rec=recipes[i];
   try{let px=await pool.render('hero',rec,3,batchGuard);if(recipes[i]!==rec)return;let cv=canvas(base.width,base.height);paint(cv,px,base.width,base.height);heroCache[i]=cv;if(selected===i&&!showing)syncStage()}catch(e){}}
 function cardShell(i){let el=document.createElement('article');el.className='card';el.tabIndex=0;
@@ -351,4 +352,52 @@ $('liveFlip').onclick=()=>{live.facing=live.facing==='user'?'environment':'user'
 $('liveSize').onclick=()=>{live.side=live.side===320?480:320;$('liveSize').textContent=live.side===320?'FAST':'SHARP';live.st=null};
 addEventListener('keydown',e=>{if(live.on&&e.key==='Escape')closeLive();else if(live.on&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();shootLive()}});
 document.addEventListener('visibilitychange',()=>{if(!live.on)return;if(document.hidden)stopStream();else startStream()});
+// ---------- v0.24 tuner ----------
+// Dials and sliders tune the SELECTED finish: same seed, same treatments, only the render controls move.
+// Live preview at card size while held; on release the tuned recipe replaces the finish (lineage: 'tune').
+let tune=null;const TUNABLE=['gritR','orbit','pressure','passesR'];
+const DIALS=[['gritR','Grit'],['rpm','RPM'],['orbit','Orbit'],['passesR','Passes'],['pressure','Pressure']];
+function setControlsFrom(r){if(!r||!r.controls)return;const c=r.controls,g=GRITS.indexOf(c.grit);
+  if(g>=0){$('gritR').value=g;$('grit').value=String(c.grit);$('gv').value=c.grit}
+  $('orbit').value=c.orbit;$('ov').value=c.orbit;$('pressure').value=c.pressure;$('pv').value=c.pressure;
+  $('passesR').value=c.passes;$('passes').value=String(c.passes);$('psv').value=c.passes;$('protect').checked=!!c.protect;setMode(c.mode);drawKnobs()}
+function tunedRecipe(){const r=copy(tune.base),c=controls();r.controls={...r.controls,grit:c.grit,pressure:c.pressure,orbit:c.orbit,passes:c.passes,protect:c.protect,mode:c.mode};return r}
+function tuneBegin(){if(tune||busy||selected<0||!recipes[selected])return false;tune={i:selected,base:copy(recipes[selected]),node:nodes[selected],cv:null,inflight:false,dirty:false,last:null};$('tuneHint').classList.add('live');return true}
+function tunePreview(){if(!tune)return;tune.dirty=true;$('tuneHint').textContent=`Tuning FINISH ${String(tune.i+1).padStart(2,'0')}: grit ${$('grit').value} · pressure ${$('pressure').value} · orbit ${$('orbit').value} · passes ${$('passes').value}`;
+  if(tune.inflight)return;const rec=tunedRecipe(),key=JSON.stringify(rec.controls);if(key===tune.last){tune.dirty=false;return}tune.inflight=true;tune.dirty=false;tune.last=key;const cs=pool.sources.get('card');
+  pool.render('card',rec,3).then(px=>{if(!tune)return;tune.inflight=false;if(!tune.cv)tune.cv=canvas(cs.w,cs.h);paint(tune.cv,px,cs.w,cs.h);syncStage();if(tune.dirty)tunePreview()}).catch(()=>{if(tune)tune.inflight=false})}
+async function tuneEnd(){if(!tune)return;const t=tune,rec=tunedRecipe();const same=JSON.stringify(rec.controls)===JSON.stringify(t.base.controls);
+  $('tuneHint').classList.remove('live');$('tuneHint').textContent='Press, hold and drag a dial up or down to tune. With a finish selected you see it change live.';
+  if(same){tune=null;syncStage();return}
+  recipes[t.i]=rec;nodes[t.i]=newNode(rec,t.node,'tune');record('tune',{from:t.node?.id||null,controls:rec.controls});heroCache[t.i]=null;
+  const card=document.querySelectorAll('.card')[t.i],cs=pool.sources.get('card');
+  try{const px=await pool.render('card',rec,2,batchGuard);const cv=card&&card.querySelector('canvas');if(cv)paint(cv,px,cs.w,cs.h);
+    if(card&&!card.querySelector('.tuned')){const b=document.createElement('span');b.className='tuned';b.textContent='TUNED';card.append(b)}
+    const p=card&&card.querySelector('p');if(p)p.textContent=`${rec.controls.mode} · ${DIRECTIONS[rec.direction]} · ${rec.ops.length} treatments · tuned`}catch(e){}
+  tune=null;if(selected===t.i){syncStage();upgradeHero(t.i)}status(`FINISH ${String(t.i+1).padStart(2,'0')} tuned. KEEP saves this version.`)}
+// sliders: live while dragging, commit on release
+for(const id of TUNABLE){const el=$(id);el.addEventListener('pointerdown',()=>tuneBegin());el.addEventListener('input',()=>{if(!tune&&!el._kbd)tuneBegin();tunePreview();drawKnobs()});el.addEventListener('change',()=>tuneEnd());
+  el.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')||e.key==='Home'||e.key==='End'||e.key.startsWith('Page'))tuneBegin()})}
+$('rpm').addEventListener('input',()=>drawKnobs());
+$('protect').addEventListener('change',()=>{if(tuneBegin()){tunePreview();tuneEnd()}});
+document.querySelectorAll('#modeSeg button').forEach(b=>b.addEventListener('click',()=>{if(tuneBegin()){tunePreview();tuneEnd()}}));
+// dials
+function knobSVG(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><path class="trk" d="" fill="none" stroke-width="3.2" stroke-linecap="round"/><path class="val" d="" fill="none" stroke-width="3.2" stroke-linecap="round"/><circle class="cap" cx="20" cy="20" r="12.5" stroke-width="1.2"/><line class="ptr" x1="20" y1="20" x2="20" y2="10" stroke-width="2.2" stroke-linecap="round"/></svg>'}
+const arc=(a0,a1)=>{const r=17,p=a=>[20+r*Math.cos(a),20+r*Math.sin(a)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`};
+function drawKnobs(){for(const k of document.querySelectorAll('.knob')){const s=$(k.dataset.for),mn=+s.min,mx=+s.max,v=+s.value,f=mx>mn?(v-mn)/(mx-mn):0,A0=Math.PI*.75,A1=Math.PI*2.25,a=A0+(A1-A0)*f;
+  k.querySelector('.trk').setAttribute('d',arc(A0,A1));k.querySelector('.val').setAttribute('d',f>0.001?arc(A0,a):'');
+  const l=k.querySelector('.ptr');l.setAttribute('x2',(20+9.5*Math.cos(a)).toFixed(2));l.setAttribute('y2',(20+9.5*Math.sin(a)).toFixed(2));
+  k.setAttribute('aria-valuenow',v);k.setAttribute('aria-valuemin',mn);k.setAttribute('aria-valuemax',mx);k.setAttribute('aria-valuetext',s.parentElement.querySelector('output').value)}}
+function setSlider(s,v){const mn=+s.min,mx=+s.max,st=+s.step||1;v=Math.min(mx,Math.max(mn,Math.round(v/st)*st));if(+s.value===v)return false;s.value=v;s._kbd=true;s.dispatchEvent(new Event('input',{bubbles:true}));s._kbd=false;return true}
+for(const [id,name] of DIALS){const s=$(id),lab=s.closest('label'),k=document.createElement('span');k.className='knob';k.dataset.for=id;k.tabIndex=0;k.setAttribute('role','slider');k.setAttribute('aria-label',name+(id==='rpm'?' (next SPIN)':''));k.innerHTML=knobSVG();
+  k.title=id==='rpm'?'RPM: how many treatments the next SPIN uses. Drag up or down.':name+': press, hold and drag up or down. Shift for fine steps.';
+  lab.insertBefore(k,s.nextSibling);if(id==='rpm')lab.classList.add('spinonly');
+  let drag=null;
+  k.addEventListener('pointerdown',e=>{if(busy)return;e.preventDefault();k.setPointerCapture(e.pointerId);k.classList.add('held');k.focus();drag={y:e.clientY,x:e.clientX,v:+s.value};if(id!=='rpm')tuneBegin()});
+  k.addEventListener('pointermove',e=>{if(!drag)return;const range=(+s.max)-(+s.min),px=e.shiftKey?900:240,d=(drag.y-e.clientY)+(e.clientX-drag.x)*.5;if(setSlider(s,drag.v+d/px*range)&&id!=='rpm')tunePreview()});
+  const up=()=>{if(!drag)return;drag=null;k.classList.remove('held');if(id!=='rpm')tuneEnd()};k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);
+  k.addEventListener('wheel',e=>{if(busy)return;e.preventDefault();if(id!=='rpm'&&!tune)tuneBegin();if(setSlider(s,+s.value+(e.deltaY<0?1:-1)*(+s.step||1))&&id!=='rpm')tunePreview();clearTimeout(k._t);k._t=setTimeout(()=>{if(id!=='rpm')tuneEnd()},350)},{passive:false});
+  k.addEventListener('keydown',e=>{const st=+s.step||1,big=Math.max(st,Math.round(((+s.max)-(+s.min))/10));const m={ArrowUp:st,ArrowRight:st,ArrowDown:-st,ArrowLeft:-st,PageUp:big,PageDown:-big}[e.key];
+    if(m===undefined&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();if(id!=='rpm'&&!tune)tuneBegin();const v=e.key==='Home'?+s.min:e.key==='End'?+s.max:+s.value+m;if(setSlider(s,v)&&id!=='rpm')tunePreview();clearTimeout(k._t);k._t=setTimeout(()=>{if(id!=='rpm')tuneEnd()},400)})}
+drawKnobs();
 refreshLibrary();state();

@@ -1,5 +1,19 @@
 # Changelog
 
+v0.24 (tuner)
++ Every control now has a dial next to its slider. Press, hold and drag up or down to tune (Shift for fine steps). Mouse wheel and arrow keys work too.
++ Dials and sliders tune the SELECTED finish, live: the big image re-renders as you turn. Let go and the tuned version replaces that finish with a TUNED badge. Same seed, same treatments; only Pressure, Grit, Orbit, Passes, Protect and Mode move. Nothing random.
++ Selecting a finish sets the dials to that finish's values, so you start from what you see.
++ Tuned finishes are recorded in lineage. KEEP saves the tuned version; REPRODUCE matches it exactly.
++ RPM only shapes the next SPIN (how many treatments), so it is labelled NEXT SPIN and never changes the current finish.
++ Desktop controls now one per row in tuning order (Pressure, Grit, Orbit, Passes, Protect, RPM): sliders went from about 30 px to 280 px wide.
++ Phone: anything scrolled into view now stays clear of the bottom bar.
++ Founder request: "yes it's random, but the tuning shouldn't be."
+
+CREW ERRORS ON RECORD
+- First drag speed moved Pressure 35 points in 64 px. Too touchy for tuning; slowed to a full range in 240 px.
+- On phone, scrolling a dial into view parked it under the fixed bottom bar. Caught by the tuner test, fixed with scroll padding.
+
 v0.23.1 (icon pass)
 + Settings rebuilt as rows: icon, name, and a one-line example of what each option does (Take photo, Try demo, Import/Save recipe, Search quality, Export size, One touch, Reproduce, Transfer, Import formula, Export lineage, Check this device).
 + Icons on SHOW ORIGINAL, FINISH / PNG, the text guard buttons (Find text, Edit boxes, Clear, Apply) and every formula tile menu item.
