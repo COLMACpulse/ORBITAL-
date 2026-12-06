@@ -1,6 +1,10 @@
 # ORBITAL
 
-**Have an AI image? Make it look less AI. Make it yours. Replicate the process.**
+**Discover the unexpected. Keep the formula. Develop your signature.**
+
+Have an AI image? Make it look less AI. Make it yours. Replicate the process.
+
+![ORBITAL desktop](docs/screenshot-desktop.png)
 
 ORBITAL is a finish breeder for AI-generated images. Load an image, SPIN six finishes, pick the one you like, lock the traits worth keeping and RESAND to breed the next six. When a look is right, KEEP it as a named recipe and put it on any other image later. Same recipe, same source, same pixels, every time.
 
@@ -10,7 +14,7 @@ Single offline HTML file. No install, no network, nothing leaves the device.
 
 ## Status
 
-Private. v0.19, phase 2 complete. Not field tested on a real phone yet. Artistic certification is open.
+Private. v0.20: studio layout and direction lock on the v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
 
 ## Run it
 
@@ -20,11 +24,12 @@ Private. v0.19, phase 2 complete. Not field tested on a real phone yet. Artistic
 ## How it works
 
 1. **SPIN** renders six finishes, one per direction: Pigment, Silver, Warmth, Atmosphere, Engraving, Matte.
+   **Direction lock:** tap a direction in the left rail and SPIN and RESAND stay in it until you tap it again. The lock is remembered between visits.
 2. A **gate** checks each candidate for visible change, clipping, edge damage, speckle and lost contrast. Failing slots draw new candidates.
 3. **Select** a finish. Its direction and treatments show under the image with lock toggles.
 4. **RESAND** breeds six children from it: two in the same direction, four in neighbouring ones. Locked treatments always carry over.
 5. **KEEP** saves the full recipe (seed, direction, controls, ordered treatments, coefficients, phases, seeds, locks) with a thumbnail and lineage.
-6. **REPRODUCE** re-renders a kept recipe on the same source and checks the preview SHA-256. **TRANSFER** puts it on a different image.
+6. **REPRODUCE** re-renders a kept recipe on the same source and checks the preview SHA-256. **TRANSFER** puts it on a different image. Both are in each tile's menu and in Settings.
 
 Recipes are deterministic: `finished = engine(source, recipe)`.
 
@@ -39,8 +44,9 @@ src/head.html         markup and styles
 tools/build.py        rebuilds index.html and engine.cjs from src/
 test/equivalence.cjs  v8 vs v9 pixel identity, v9 and v10 replay, zero pressure
 test/smoke.py         headless browser walk-through (Playwright + Chrome)
-boneyard/             unchanged v0.17 and v0.18 builds, v8 kernel
+boneyard/             unchanged v0.17, v0.18, v0.19 builds, v8 kernel
 docs/proof/           v0.18 vs v0.19 proof sheets on ten test images
+docs/screenshot-*.png desktop and phone screenshots
 CHANGELOG.md          versions and crew errors on record
 ```
 

@@ -1,4 +1,4 @@
-// ORBITAL v0.19 app layer. Kernel: v9 path pixel-identical to v8; v10 path = phase 2 (capped speckle, weighted analog, contrast floor).
+// ORBITAL v0.20 app layer (studio layout + direction lock). Kernel: v9 path pixel-identical to v8; v10 path = phase 2 (capped speckle, weighted analog, contrast floor).
 const $=id=>document.getElementById(id);
 const DIRECTIONS=['Pigment','Silver','Warmth','Atmosphere','Engraving','Matte'];
 const QUALITY={field:{size:128,per:3},studio:{size:160,per:6}};
@@ -44,14 +44,15 @@ const pool={workers:[],idle:[],queue:[],pending:new Map(),sources:new Map(),seq:
 
 // ---------- stage, traits, cards ----------
 function currentNode(){return nodes[selected]||null}
-function syncStage(){let hero=$('hero'),cards=[...document.querySelectorAll('.card')];
-  let cv=selected>=0&&!showing?(heroCache[selected]||cards[selected]?.querySelector('canvas')||base):base;
-  $('count').textContent=recipes.length+' finishes';$('empty').hidden=!!cv;hero.hidden=!cv;
+function syncStage(){let hero=$('hero'),sv=$('srcView'),cards=[...document.querySelectorAll('.card')];
+  if(base){sv.width=base.width;sv.height=base.height;sv.getContext('2d').drawImage(base,0,0)}sv.hidden=!base;$('empty').hidden=!!base;
+  let cv=selected>=0?(showing?base:(heroCache[selected]||cards[selected]?.querySelector('canvas')||null)):null;
+  $('count').textContent=recipes.length+' finishes';hero.hidden=!cv;
   $('dimensions').textContent=source?source.width+' × '+source.height:'No image loaded';
-  $('stageTitle').textContent=selected>=0&&!showing?'FINISH '+String(selected+1).padStart(2,'0'):'01 / SOURCE';
-  $('metrics').textContent=selected>=0&&!showing&&cards[selected]?[...cards[selected].querySelectorAll('p')].map(x=>x.textContent).join(' | '):'Original source stays untouched.';
+  $('stageTitle').textContent=selected>=0?(showing?'ORIGINAL':'FINISH '+(selected+1)+' of '+recipes.length):'FINISH';
+  let ps=selected>=0&&!showing&&cards[selected]?[...cards[selected].querySelectorAll('p')].map(x=>x.textContent):null;$('metrics').textContent=ps&&ps.length?ps[0]+(ps[1]&&ps.length>2?' · '+ps[1].split(' · ')[0]:''):'Original source stays untouched.';$('metrics').title=ps?ps.join('\n'):'';
   if(cv){hero.width=cv.width;hero.height=cv.height;hero.getContext('2d').drawImage(cv,0,0)}
-  traits()}
+  traits();dirButtons()}
 function traits(){let box=$('traits');box.replaceChildren();let rec=recipes[selected];if(!rec||showing)return;
   let d=document.createElement('span');d.className='dir';d.textContent='Direction: '+DIRECTIONS[rec.direction];box.append(d);
   for(const o of rec.ops){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=o.lock;c.disabled=busy;
@@ -60,7 +61,8 @@ function traits(){let box=$('traits');box.replaceChildren();let rec=recipes[sele
   let p=document.createElement('p');p.className='hint';p.textContent='Locked traits always carry into RESAND.';box.append(p)}
 function state(){syncStage();$('cancel').hidden=!busy;
   for(const id of ['share','quick','quality','exportSize'])$(id).disabled=busy;
-  for(const el of document.querySelectorAll('.controls input,.controls select'))el.disabled=busy;
+  for(const el of document.querySelectorAll('.controls-panel input,.controls-panel select,#modeSeg button,#dirs button'))el.disabled=busy;
+  for(const id of ['keepMain','navKeep','signatureKeep','prevFin','nextFin'])$(id).disabled=busy||selected<0;$('navSpin').disabled=busy||!source;$('navResand').disabled=busy||selected<0;
   for(const id of ['spin','resand','compare','save','export'])$(id).disabled=busy||!source||(id!=='spin'&&selected<0);
   for(const id of ['file','camera','cameraButton','uploadButton','demo','load'])$(id).disabled=busy}
 function clearShare(){shareFile=null;$('share').hidden=true}
@@ -106,7 +108,7 @@ async function batch(parent=null,imported=null,replayParent=null){if(busy||!sour
   let fallback=0,retries=0;
   try{let q=QUALITY[$('quality').value]||QUALITY.studio,gate=!imported&&$('diverse').checked;
     if(!proxyInfo||proxyInfo.size!==q.size){let pc=scaled(base,q.size);proxyInfo={size:q.size,pixels:pixelsOf(pc),w:pc.width,h:pc.height};pool.setSource('proxy',proxyInfo.pixels,pc.width,pc.height)}
-    let plan=directionPlan(parent),count=imported?1:6;
+    let plan=dirLock==null?directionPlan(parent):[0,1,2,3,4,5].map(()=>dirLock),count=imported?1:6;
     let make=i=>{let s=seed(),c=controls();if($('wild').checked){let r=rng(s^12345);c={...c,grit:[2000,1000,600,320,120,40][Math.floor(r()*6)],rpm:2+Math.floor(r()*11),pressure:35+Math.floor(r()*66),orbit:Math.floor(r()*101),passes:1+Math.floor(r()*3)}}return recipe(s,c,parent,plan[i])};
     let slots=[];for(let i=0;i<count;i++){let cands=gate?Array.from({length:q.per},()=>make(i)):[];let renders=cands.map(r=>pool.render('proxy',r,1));renders.forEach(p=>p.catch(()=>{}));slots.push({cands,renders})}
     let accepted=[],cardJobs=[];let cs=pool.sources.get('card');
@@ -118,7 +120,7 @@ async function batch(parent=null,imported=null,replayParent=null){if(busy||!sour
       recipes.push(rec);nodes.push(newNode(rec,parentNode,imported?'import':parent?'resand':'spin'));
       cardJobs.push(pool.render('card',rec,2).then(px=>{cardFill(el,rec,assessment,px,cs.w,cs.h);if(selected<0)choose(i);else if(selected===i)syncStage()}));cardJobs[cardJobs.length-1].catch(()=>{})}
     await Promise.all(cardJobs);if(selected<0)choose(0);
-    status(`Done in ${((performance.now()-t0)/1000).toFixed(1)} s. ${fallback?fallback+' finish(es) below the gate; best available shown. ':''}Lock traits, then RESAND.`)}
+    status(`Done in ${((performance.now()-t0)/1000).toFixed(1)} s. ${dirLock!=null&&!imported?'Locked to '+DIRECTIONS[dirLock]+'. ':''}${fallback?fallback+' finish(es) below the gate; best available shown. ':''}Lock traits, then RESAND.`)}
   catch(e){if(recipes.length&&selected<0)choose(0);status(e.message)}
   finally{busy=false;state()}}
 $('spin').onclick=()=>batch();$('resand').onclick=()=>batch(recipes[selected]);
@@ -126,7 +128,7 @@ $('cancel').onclick=()=>{cancelled=true;pool.cancel()};
 $('compare').onclick=()=>{showing=!showing;$('compare').textContent=showing?'SHOW FINISHES':'SHOW ORIGINAL';syncStage()};
 $('quick').onclick=()=>{let on=document.querySelector('main').classList.toggle('quick');$('quick').textContent='ONE TOUCH: '+(on?'ON':'OFF')};
 $('share').onclick=async()=>{try{if(shareFile&&navigator.canShare?.({files:[shareFile]}))await navigator.share({files:[shareFile]});else if(shareFile)download(shareFile,shareFile.name)}catch(e){status(e.message)}};
-if(matchMedia('(max-width:760px)').matches){$('quality').value='field';$('quick').click()}else $('exportSize').value='0';
+if(matchMedia('(max-width:900px)').matches){$('quality').value='field';$('quick').click()}else $('exportSize').value='0';
 
 // ---------- recipes, export ----------
 function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
@@ -161,7 +163,7 @@ function refreshLibrary(){let el=$('formulaList');el.replaceChildren();library.f
 async function captureFormula(){if(busy||selected<0)return;busy=true;state();
   try{let name=$('formulaName').value.trim()||'Finish '+recipes[selected].seed,cardCv=document.querySelectorAll('.card')[selected]?.querySelector('canvas');if(!cardCv)throw Error('Wait for this finish to render.');
     let f={schema:'orbital-formula/2',engine:recipes[selected].version===9?V9_ENGINE_ID:ENGINE_ID,name,source:await fingerprint(source),recipe:copy(recipes[selected]),node:copy(currentNode()),trail:copy(trail),preview:await fingerprint(cardCv),export:copy(lastExport)};
-    f.thumbnail=cardCv.toDataURL('image/jpeg',.55);library.push(f);let saved=persist();refreshLibrary();$('formulaList').value=library.length-1;signatureDetail();
+    f.thumbnail=cardCv.toDataURL('image/jpeg',.55);library.push(f);$('formulaName').value='';let saved=persist();refreshLibrary();$('formulaList').value=library.length-1;signatureDetail();
     download(new Blob([JSON.stringify(f,null,2)],{type:'application/json'}),'orbital-formula-'+f.recipe.seed+'.json');
     status(saved?'Kept. Saved in this browser and downloaded.':'Downloaded. Browser storage is full or unavailable.')}
   catch(e){status(e.message)}finally{busy=false;state()}}
@@ -176,27 +178,30 @@ async function applyFormula(f,transfer){if(busy||!source)return;
   catch(e){status(e.message)}}
 
 const oldCount=loadLibrary();
-const sig=document.createElement('section');sig.className='panel';
-sig.innerHTML=`<div class="panelhead"><h2>YOUR CREATIVE SIGNATURE</h2><small id="signatureCount"></small></div><p>Breed it. Keep it. Put it on any image.</p><div class="row"><input id="formulaName" placeholder="Name this finish" maxlength="100"><button id="signatureKeep" class="primary">KEEP SELECTED FINISH</button><input id="signatureSearch" placeholder="Find a formula" aria-label="Find a formula"></div><div id="signatureGrid"></div><p id="signatureDetail"></p><div class="row"><button id="signatureRename">RENAME</button><button id="signatureDelete">REMOVE</button><button id="signatureBranch">RESTORE FOR RESAND</button></div><p id="oldNote"></p><p>Keep original images and JSON backups. Thumbnails are previews, not artwork.</p>`;
-const panel=document.createElement('section');panel.className='panel';
-panel.innerHTML=`<h2>FORMULA VAULT / LINEAGE</h2><select id="formulaList" aria-label="Saved formulas"></select><button id="vaultReplay">REPRODUCE</button><button id="vaultTransfer">TRANSFER</button><button id="vaultImport">IMPORT FORMULA</button><input type="file" id="vaultFile" accept=".json" hidden><button id="vaultBackup">BACKUP LIBRARY</button><button id="vaultTrail">EXPORT LINEAGE</button><p>Reproduce needs the same source image and checks the preview hash. Transfer puts the recipe on another image.</p>`;
-document.querySelector('main').append(sig,panel);
-const rowStyle=document.createElement('style');rowStyle.textContent='.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1;min-width:120px}#formulaName,#signatureSearch{background:#111;color:#fff;border:1px solid #555;padding:10px;border-radius:5px}';document.head.append(rowStyle);
-function refreshSignature(){const grid=$('signatureGrid');if(!grid)return;grid.replaceChildren();let term=$('signatureSearch').value.toLowerCase();
-  library.forEach((f,i)=>{if(!f.name.toLowerCase().includes(term))return;const item=document.createElement('button');item.className='signatureTile';
-    if(typeof f.thumbnail==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f.thumbnail)){const img=document.createElement('img');img.src=f.thumbnail;img.alt='Saved finish preview';item.append(img)}
+
+function refreshSignature(){const grid=$('signatureGrid');if(!grid)return;grid.replaceChildren();let term=$('signatureSearch').value.toLowerCase(),cur=+$('formulaList').value;
+  library.forEach((f,i)=>{if(!f.name.toLowerCase().includes(term))return;const item=document.createElement('div');item.className='signatureTile'+(i===cur?' sel':'');item.tabIndex=0;
+    if(typeof f.thumbnail==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f.thumbnail)){const img=document.createElement('img');img.src=f.thumbnail;img.alt='Saved finish preview';item.append(img)}else{const d=document.createElement('div');d.className='noimg';item.append(d)}
     const n=document.createElement('strong');n.textContent=f.name;item.append(n);const m=document.createElement('small');m.textContent=DIRECTIONS[f.recipe.direction]+' · '+f.recipe.ops.length+' treatments';item.append(m);
-    item.onclick=()=>{$('formulaList').value=i;signatureDetail()};grid.append(item)});
+    const dots=document.createElement('button');dots.className='dots';dots.setAttribute('aria-label','Formula actions for '+f.name);dots.textContent='⋮';dots.onclick=e=>{e.stopPropagation();selectFormula(i);openMenu(dots,i)};item.append(dots);
+    item.onclick=()=>selectFormula(i);item.onkeydown=e=>{if(e.key==='Enter')selectFormula(i)};grid.append(item)});
   $('signatureCount').textContent=library.length+' kept';signatureDetail()}
+function selectFormula(i){$('formulaList').value=i;[...document.querySelectorAll('.signatureTile')].forEach(t=>t.classList.remove('sel'));refreshSignature()}
+function closeMenu(){document.querySelectorAll('.menu').forEach(m=>m.remove())}
+function openMenu(anchor,i){closeMenu();const m=document.createElement('div');m.className='menu';
+  for(const [label,fn] of [['Transfer to this image',()=>applyFormula(library[i],true)],['Restore for RESAND (same image)',()=>applyFormula(library[i],false)],['Rename',()=>renameFormula(i)],['Remove',()=>deleteFormula(i)]]){const b=document.createElement('button');b.textContent=label;b.onclick=e=>{e.stopPropagation();closeMenu();fn()};m.append(b)}
+  document.body.append(m);const r=anchor.getBoundingClientRect();m.style.top=(scrollY+r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,scrollX+r.right-m.offsetWidth))+'px'}
+document.addEventListener('click',closeMenu);
+function renameFormula(i){if(busy)return;let f=library[i];if(!f)return;let n=prompt('Formula name',f.name);
+  if(n&&n.trim()){f.name=n.trim().slice(0,100);let ok=persist();refreshLibrary();selectFormula(i);status(ok?'Renamed.':'Renamed in memory only. Export formulas as a backup.')}}
+function deleteFormula(i){if(busy||!library[i]||!confirm('Remove this formula from this browser? Exported copies are unaffected.'))return;library.splice(i,1);let ok=persist();refreshLibrary();status(ok?'Removed from this browser.':'Removed in memory only.')}
 function signatureDetail(){const f=library[$('formulaList').value];$('signatureDetail').textContent=f?f.name+' · '+f.trail.filter(e=>e.type==='select').length+' recorded selections · source '+f.source.width+' × '+f.source.height:'Select a kept finish.'}
 $('oldNote').textContent=oldCount?`${oldCount} formula(s) from v0.17 or earlier are untouched in this browser. Open boneyard/orbital-v0.17.html to use them.`:'';
 $('signatureKeep').onclick=()=>{if(selected<0||busy){status('Select a finish first.');return}captureFormula()};
-$('signatureSearch').oninput=refreshSignature;$('formulaList').onchange=signatureDetail;
-$('signatureRename').onclick=()=>{if(busy)return;let i=+$('formulaList').value,f=library[i];if(!f)return;let n=prompt('Formula name',f.name);
-  if(n&&n.trim()){f.name=n.trim().slice(0,100);let ok=persist();refreshLibrary();$('formulaList').value=i;signatureDetail();status(ok?'Renamed.':'Renamed in memory only. Back up the library.')}};
-$('signatureDelete').onclick=()=>{if(busy)return;let i=+$('formulaList').value;if(!library[i]||!confirm('Remove this formula from this browser? Downloaded copies are unaffected.'))return;
-  library.splice(i,1);let ok=persist();refreshLibrary();status(ok?'Removed from this browser.':'Removed in memory only.')};
-$('signatureBranch').onclick=()=>applyFormula(library[$('formulaList').value],false);
+$('signatureSearch').oninput=refreshSignature;
+
+
+
 $('vaultReplay').onclick=()=>applyFormula(library[$('formulaList').value],false);
 $('vaultTransfer').onclick=()=>applyFormula(library[$('formulaList').value],true);
 $('vaultImport').onclick=()=>$('vaultFile').click();
@@ -205,4 +210,26 @@ $('vaultFile').onchange=async()=>{try{let f=JSON.parse(await $('vaultFile').file
   library.push(...items);let ok=persist();refreshLibrary();status(ok?'Library imported.':'Imported in memory only; storage unavailable.')}catch(e){status(e.message)}finally{$('vaultFile').value=''}};
 $('vaultBackup').onclick=()=>download(new Blob([JSON.stringify(library,null,2)],{type:'application/json'}),'orbital-library.json');
 $('vaultTrail').onclick=async()=>{try{if(!source)throw Error('Load a source image first.');download(new Blob([JSON.stringify({engine:ENGINE_ID,source:await fingerprint(source),trail},null,2)],{type:'application/json'}),'orbital-lineage.json')}catch(e){status(e.message)}};
+// ---------- v0.20 studio wiring ----------
+const DIR_ICONS=['<path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/>','<circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14" opacity=".5"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>','<path d="M6 18a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17 18z"/>','<path d="M4 20L20 4M4 14l10-10M10 20L20 10"/>','<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15h16" opacity=".5"/>'];
+let dirLock=null;try{let v=localStorage.getItem('orbital.dirLock');if(v!==null&&/^[0-5]$/.test(v))dirLock=+v}catch(e){}
+function dirButtons(){const box=$('dirs');if(!box.children.length){DIRECTIONS.forEach((n,d)=>{const b=document.createElement('button');b.dataset.d=d;b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">'+DIR_ICONS[d]+'</svg>';b.append(n.toUpperCase());b.onclick=()=>setDirLock(dirLock===d?null:d);box.append(b)})}
+  const cur=recipes[selected]?.direction;[...box.children].forEach((b,d)=>{b.setAttribute('aria-pressed',String(dirLock===d));b.classList.toggle('current',cur===d);b.title=dirLock===d?'Locked. Tap to unlock.':'Tap to lock SPIN and RESAND to '+DIRECTIONS[d]});
+  $('dirhint').textContent=dirLock==null?'Tap a direction to lock it. SPIN and RESAND stay there until you tap it again.':'Locked to '+DIRECTIONS[dirLock]+'. Tap it again to unlock.'}
+function setDirLock(d){if(busy)return;dirLock=d;try{d==null?localStorage.removeItem('orbital.dirLock'):localStorage.setItem('orbital.dirLock',String(d))}catch(e){}dirButtons();status(d==null?'Direction unlocked. SPIN shows all six.':'Direction locked to '+DIRECTIONS[d]+'.')}
+const GRITS=[2000,1000,600,320,120,40];
+$('gritR').oninput=()=>{$('grit').value=String(GRITS[+$('gritR').value]);$('gv').value=$('grit').value};
+$('passesR').oninput=()=>{$('passes').value=$('passesR').value;$('psv').value=$('passesR').value};
+function setMode(m){$('mode').value=m;document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)))}
+document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{if(!busy)setMode(b.dataset.m)});
+$('prevFin').onclick=()=>{if(recipes.length)choose((selected-1+recipes.length)%recipes.length)};
+$('nextFin').onclick=()=>{if(recipes.length)choose((selected+1)%recipes.length)};
+const keep=()=>$('signatureKeep').click();$('keepMain').onclick=keep;
+function nav(id){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.id===id))}
+$('navSpin').onclick=()=>{nav('navSpin');$('spin').click()};$('navResand').onclick=()=>{nav('navResand');$('resand').click()};$('navKeep').onclick=()=>{nav('navKeep');keep()};
+$('navSig').onclick=()=>{nav('navSig');document.querySelector('.sig').scrollIntoView({behavior:'smooth',block:'start'});$('signatureSearch').focus({preventScroll:true})};
+function drawer(open){$('drawer').classList.toggle('open',open);$('scrim').classList.toggle('on',open)}
+$('gear').onclick=()=>drawer(true);$('drawerClose').onclick=()=>drawer(false);$('scrim').onclick=()=>drawer(false);
+for(const id of ['cameraButton','demo','load','save','vaultReplay','vaultTransfer','vaultImport','vaultTrail'])$(id).addEventListener('click',()=>drawer(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);closeMenu()}if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('nextFin').click();if(e.key==='ArrowLeft')$('prevFin').click()});
 refreshLibrary();state();
