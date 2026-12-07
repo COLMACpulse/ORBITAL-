@@ -147,6 +147,9 @@ function validPrint(p){return !!p&&p.v===PRINT_VERSION&&Array.isArray(p.bins)&&p
 // Adaptive transfer: steer a recipe toward a target fingerprint on a new source.
 // Only overall pressure and each treatment's strength move; the result is a plain recipe.
 // render(px,w,h,recipe) returns a Promise of pixels, so each round's candidates run in parallel.
+// MATCHED fits on this proxy everywhere (app, browser batch, CLI batch): pure JS, so the fitted recipe
+// for one image is the same on every device and in every tool.
+const MATCH_SIDE=256;function matchProxy(px,w,h){return pProxy(px,w,h,MATCH_SIDE)}
 async function fitRecipe(rec,target,px,w,h,render,opts){opts=opts||{};const lam=opts.lambda??.04,rounds=opts.rounds??2;
   const base=canon(rec),P0=Math.max(1,base.controls.pressure);let pres=P0,scales=base.ops.map(()=>1),evals=0;
   const build=(p,sc)=>{const r=canon(base);r.controls.pressure=Math.max(1,Math.min(100,Math.round(p)));r.ops=r.ops.map((o,k)=>({...o,a:Math.max(-1,Math.min(1,Math.round(o.a*sc[k]*1e6)/1e6))}));return r};
@@ -170,4 +173,4 @@ function engineCheck(){const w=160,h=120,px=new Uint8ClampedArray(w*h*4);
   parts.push(checkHash(applyGuard(px,last,w,h,{mode:'crisp',boxes:[[.1,.1,.5,.2]]})));parts.push(JSON.stringify(detectText(px,w,h)));parts.push(JSON.stringify(lookPrint(px,last,w,h)));
   const all=parts.join('|');let u=new Uint8Array(all.length);for(let i=0;i<all.length;i++)u[i]=all.charCodeAt(i)&255;return checkHash(u)}
 
-module.exports={engineCheck,checkHash,lookPrint,printScore,printDistance,fitRecipe,validPrint,pProxy,PRINT_VERSION,applyGuard,detectText,detectTextScaled,validGuard,GUARD_VERSION,recipe,processPixels,metrics,selectCandidate,selectRendered,directionPlan,materialField,names,profiles,rng,seed,canon,speckle,contrastKeep};
+module.exports={ENGINE_ID:'c719488e7f5074bdaa2730cd674b8d6923995132c3b8efccde1b8a98796f2bdd',V9_ENGINE_ID:'01d640e61ce8cb1a81fc2d3049a0e4d7f1cdfc8f225aad3632bb825427ddba85',matchProxy,MATCH_SIDE,engineCheck,checkHash,lookPrint,printScore,printDistance,fitRecipe,validPrint,pProxy,PRINT_VERSION,applyGuard,detectText,detectTextScaled,validGuard,GUARD_VERSION,recipe,processPixels,metrics,selectCandidate,selectRendered,directionPlan,materialField,names,profiles,rng,seed,canon,speckle,contrastKeep};

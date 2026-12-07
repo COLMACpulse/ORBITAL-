@@ -1,5 +1,27 @@
 # Changelog
 
+v0.26 (batch)
++ BATCH tab: one kept formula over a whole ZIP, in the browser. Proof six, approve, finish all, pause and carry on, download the ZIP and a receipt. Your ZIP is never changed. Built from the founder's Batch Studio v0.1 to v0.3.
++ Command line batch (batch/batch.py) for WebP, big archives and resume across runs. Checkpoints, parallel workers, receipt, contact sheet.
++ One MATCHED method everywhere: the app, the BATCH tab and the command line all fit on the same pure JS proxy (matchProxy, 256 px), so one image gets one recipe on every device. In the app, MATCHED now fits from the full source instead of a canvas resize of the preview.
++ Text Guard in the command line now detects at 1024 like the app. Before, it looked at full resolution and could find different boxes.
++ Command line reads images like the browser: EXIF rotation applied, colour profiles converted to sRGB, hidden pixels under full transparency cleared. Plain sRGB PNGs now come out pixel identical in both tools.
++ Command line accepts v9 formulas, refuses formulas from another engine with a plain message, refuses MATCHED without a fingerprint before starting, refuses encrypted entries, and both tools pick the same six proof images.
++ Receipts from both tools record the exact recipe and text boxes per image.
++ BATCH tab styled like the rest of the deck, with icons. It refreshes the formula list when opened and says so plainly if a later build breaks a piece it depends on.
++ Finished images are held as Blobs and go straight into the output ZIP, one copy instead of two.
++ JSZip 3.10.1 bundled offline (MIT, docs/JSZIP-LICENSE.md). index.html grows from 165 KB to about 279 KB.
++ Engine untouched. ENGINE_ID unchanged.
+
+CREW ERRORS ON RECORD
+- Founder's v0.3 browser batch was never run in a browser. My review flagged it; the new browser test found three real differences between it and the command line (colour profiles, EXIF rotation, transparent pixels), all fixed or documented.
+- My first pause test passed nothing: the proof had already finished every unique image, so the run completed before PAUSE was pressed. Fixture grown so pause lands mid-run.
+- Ran one browser test against a stale build after editing the batch code. Rebuilt; build now runs before every test pass.
+
+KNOWN
+- Images with a colour profile: Chrome and LittleCMS convert colour within one level on about 5% of pixels, which can move a MATCHED fit one step. Documented in batch/README.md.
+- The Tapboard run on the founder's Batch Studio v0.2 was an experiment, not final art.
+
 v0.25 (instrument deck)
 + New layout built around the image. Desktop: image, finish strip and a control deck side by side, everything on one 1440 x 900 screen with no scrolling. Phone: image, strip, the full Tune deck and the bottom bar fit on one screen (390 x 844); on a small phone (375 x 667) the image shrinks to fit.
 + Control deck with four tabs, remembered between visits: TUNE (dials, Mode, Protect), LOOK (six directions, trait locks), TEXT (text guard), KEEP (name, KEEP, formula library).

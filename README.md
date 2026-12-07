@@ -14,7 +14,7 @@ Single offline HTML file. No install, no network, nothing leaves the device.
 
 ## Status
 
-Private. v0.25: instrument deck layout, tuner dials, live camera, look match on transfer, text guard, studio layout, v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
+Private. v0.26: batch (BATCH tab and command line), instrument deck layout, tuner dials, live camera, look match on transfer, text guard, studio layout, v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
 
 ## Run it
 
@@ -55,6 +55,9 @@ src/guard.js          text guard: detection and compositing
 src/print.js          look fingerprint, match score, adaptive transfer fit
 src/app.js            interface, worker pool, gate, library, lineage
 src/head.html         markup and styles
+src/batch-ui.js       BATCH tab
+src/zip.min.js        JSZip 3.10.1 (MIT), bundled for offline ZIP in and out
+batch/                command line batch: batch.py, render.cjs, example formula, README
 tools/build.py        rebuilds index.html and engine.cjs from src/
 tools/motion/         experimental video pipeline (render, settle, encode)
 test/equivalence.cjs  v8 vs v9 pixel identity, v9 and v10 replay, zero pressure
@@ -65,7 +68,9 @@ test/live.py          live camera with a fake camera feed
 test/tune.py          tuner dials and live tuning
 test/layout.py        deck layout: fits the screen, tabs, hold and swipe
 test/smoke.py         headless browser walk-through (Playwright + Chrome)
-boneyard/             unchanged v0.17 to v0.21.1 builds, v8 kernel
+test/batchfix.py      builds batch test fixtures (ZIP and formulas)
+test/batch.py         BATCH tab walk-through and parity with the command line
+boneyard/             unchanged v0.17 to v0.21.1 and v0.25 builds, v8 kernel, founder's Batch Studio v0.1 to v0.3 pieces
 docs/proof/           v0.18 vs v0.19 proof sheets on ten test images
 docs/screenshot-*.png desktop and phone screenshots
 CHANGELOG.md          versions and crew errors on record
@@ -80,6 +85,8 @@ node test/guard.cjs
 node test/print.cjs
 sh test/engines.sh
 python3 test/smoke.py /abs/path/index.html /abs/path/photo.jpg [chrome] [/abs/path/text-image.jpg]
+python3 test/batchfix.py /tmp/bt photo1.jpg photo2.jpg photo3.jpg
+python3 test/batch.py /abs/path/index.html /tmp/bt [chrome]
 ```
 
 Edit `src/`, never `index.html` directly. The build embeds the kernel twice (main thread and worker) from one source and stamps the engine ID (SHA-256 of `src/kernel.js`).
@@ -91,6 +98,10 @@ Edit `src/`, never `index.html` directly. The build embeds the kernel twice (mai
 | v10 | current | Speckle treatments capped, analog weighting, contrast floor |
 | v9 | supported | v0.18 recipes. Pixel-identical to v8 math. Reproduces exactly. |
 | v1 to v8 | boneyard | Open in `boneyard/orbital-v0.17.html` |
+
+## Batch
+
+One kept formula over a whole ZIP. In the app: the BATCH tab. For WebP, big archives or resume across runs: `python3 batch/batch.py INPUT.zip FORMULA.json OUTPUT.zip --proof`. Both give a receipt with the exact recipe per image. See `batch/README.md`.
 
 ## Motion (experimental)
 

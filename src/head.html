@@ -188,9 +188,20 @@ header{padding:4px 8px 10px}
 .stagewrap{grid-area:stage;display:flex;flex-direction:column;gap:10px;min-width:0}
 .deck{grid-area:deck;position:sticky;top:10px;display:flex;flex-direction:column;max-height:calc(100vh - 20px);padding:0;overflow:hidden}
 .actions{grid-area:actions}#status{grid-area:status;margin:0}
-.decktabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);flex:none}
+.decktabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);flex:none}
 .decktabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 4px 9px;background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;font-size:11px;letter-spacing:.16em;color:var(--mute);cursor:pointer}
 @media (hover:hover){.decktabs button:hover{color:var(--ink)}}.decktabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}.decktabs button[aria-selected=true] svg{color:var(--acc)}
+.batch{display:grid;gap:10px}.batch .eyebrow{margin-bottom:0}.batch .fine{margin:0}
+.bsrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.bsrow small{color:var(--mute)}
+.bsfield{display:grid;gap:4px;flex:1 1 140px;font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.bsfield select{background:#100d0a;border:1px solid var(--line2);border-radius:6px;padding:9px;letter-spacing:.04em;color:var(--ink)}
+.filebtn{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:9px 14px;cursor:pointer;letter-spacing:.08em}
+.filebtn:hover,.filebtn:focus-within{border-color:var(--acc)}.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+.batch button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bsinv{max-height:150px;overflow:auto;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:6px 8px}.bsinv:empty{display:none}.bsinv label{display:block;padding:2px 0;overflow-wrap:anywhere}
+.bstiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.bstiles figure{margin:0}.bstiles figure div{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.bstiles img{width:100%;aspect-ratio:1;object-fit:contain;background:#100d0a;border-radius:4px}.bstiles figcaption{font-size:11px;color:var(--mute);overflow-wrap:anywhere;margin-top:3px}
+.batch progress{width:100%;accent-color:var(--acc)}
 .pane{display:none;padding:14px 16px 16px;overflow:auto;min-height:0}.pane.on{display:block}
 .pane .eyebrow:first-child{margin-top:0}.pane .modebox{margin-top:14px}.pane .guardbox{grid-column:auto;border-top:0;padding-top:0}
 .pane #signatureGrid{max-height:none}.pane .sig{gap:10px}.pane .sighead h2{font-size:15px}
@@ -219,6 +230,7 @@ header{padding:4px 8px 10px}
 @media(max-width:900px){
  .center{display:flex;flex-direction:column;gap:8px}
  .stagewrap{position:sticky;top:0;z-index:25;background:var(--bg);margin:0 -10px;padding:6px 10px;gap:6px;border-bottom:1px solid var(--line)}
+ body.batching .stagewrap{display:none}
  .view{min-height:0;height:36vh;max-height:36vh}.view canvas{max-height:calc(36vh - 2px)}
  #metrics,#dimensions{display:none}.finbar{flex-wrap:nowrap;gap:6px}.finbar button{padding:6px 9px;font-size:11px;gap:5px}.finbar button svg{width:15px;height:15px}#count{margin-right:auto;font-size:11px}
  #grid{grid-template-columns:repeat(6,76px);gap:6px}
@@ -259,7 +271,7 @@ header{padding:4px 8px 10px}
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.25</div>
+ <div class="ver">v0.26</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -282,7 +294,7 @@ header{padding:4px 8px 10px}
  <div id="grid"></div><p id="galleryHint"></p>
  </div>
  <section class="deck panel" id="deck">
-  <nav class="decktabs" role="tablist" aria-label="Controls"><button role="tab" data-tab="tune" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>TUNE</span></button><button role="tab" data-tab="look" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>LOOK</span></button><button role="tab" data-tab="text" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>TEXT</span></button><button role="tab" data-tab="keep" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>KEEP</span></button></nav>
+  <nav class="decktabs" role="tablist" aria-label="Controls"><button role="tab" data-tab="tune" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>TUNE</span></button><button role="tab" data-tab="look" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>LOOK</span></button><button role="tab" data-tab="text" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>TEXT</span></button><button role="tab" data-tab="keep" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>KEEP</span></button><button role="tab" data-tab="batch" aria-selected="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="13" rx="1"/><path d="M4 7v13h13"/></svg><span>BATCH</span></button></nav>
   <div class="pane" data-pane="tune" role="tabpanel"><div>
    <div class="eyebrow">CONTROLS</div>
    <p class="fine tunehint" id="tuneHint">Press, hold and drag a dial up or down to tune. With a finish selected you see it change live.</p>
@@ -326,6 +338,21 @@ header{padding:4px 8px 10px}
   <p id="oldNote"></p>
   <select id="formulaList" class="hidden-native" aria-hidden="true" tabindex="-1"></select>
  </section></div>
+ <div class="pane" data-pane="batch" role="tabpanel"><section id="batchStudio" class="batch">
+  <div class="eyebrow">BATCH</div>
+  <p class="fine">One kept formula over a whole ZIP of images. Your ZIP is never changed; you get a new one back.</p>
+  <div class="bsrow"><label class="filebtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M4 7l2-3h12l2 3"/><path d="M12 10v2M12 14v2"/></svg><span>CHOOSE ZIP</span><input id="bsZip" type="file" accept=".zip"></label><small id="bsCount"></small></div>
+  <div class="bsrow"><label class="bsfield"><span>FORMULA</span><select id="bsFormula"></select></label><label class="filebtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>IMPORT</span><input id="bsImport" type="file" accept=".json,application/json"></label></div>
+  <div class="bsrow"><label class="bsfield"><span>TRANSFER</span><select id="bsMode"><option value="as-kept">AS KEPT</option><option value="matched">MATCHED</option></select></label>
+  <label class="bsfield"><span>TEXT GUARD</span><select id="bsGuard"><option value="off">OFF</option><option value="crisp">CRISP</option><option value="original">ORIGINAL</option></select></label></div>
+  <div id="bsInventory" class="bsinv"></div>
+  <button id="bsProof" class="primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7"/><rect x="13" y="4" width="8" height="7"/><rect x="3" y="13" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/></svg>PROOF 6</button>
+  <div id="bsTiles" class="bstiles" hidden></div>
+  <div class="bsrow"><button id="bsRun" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>APPROVE AND FINISH ALL</button><button id="bsPause" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>PAUSE</button></div>
+  <progress id="bsProgress" value="0" max="1"></progress><p id="bsStatus" class="fine" role="status"></p>
+  <div class="bsrow"><button id="bsExport" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>DOWNLOAD ZIP</button><button id="bsReceipt" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/><path d="M10 8h4M10 12h4"/></svg>RECEIPT</button></div>
+  <p class="fine">PNG and JPEG get finished; everything else comes back untouched. Browsers may drop photo metadata. For WebP, very large jobs or resume after closing the page, use the command line tool in batch/.</p>
+ </section></div>
  </section>
 
  
@@ -367,6 +394,6 @@ header{padding:4px 8px 10px}
  <p class="fine" id="deviceOut"></p>
  <h3>ABOUT</h3>
  <p class="fine">Breed a finish for your AI art and own the recipe. This changes the look of an image. It does not hide that an image was made with AI. Runs offline. Nothing leaves this device. Exports are capped at 24 MP / 8192 px.</p>
- <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.25. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
+ <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.26. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
  <button id="drawerClose" class="setclose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>CLOSE</button>
 </aside>

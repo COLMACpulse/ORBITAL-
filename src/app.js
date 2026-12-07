@@ -292,8 +292,8 @@ async function transferChoices(f){const P=f.recipe.controls.pressure,steps=[[.7,
   if(!f.print){cardTags=['AS KEPT',...steps.map(s=>s[1])];transferNote='Transfer ready. Matching unlocks after you REPRODUCE this formula once on its original image.';
     await batch(null,[copy(f.recipe),...steps.map(s=>vary(s[0]))]);return}
   busy=true;state();let fit;
-  try{status('Matching the look to this image...');await tick();const c=scaled(base,256),px=pixelsOf(c);
-    fit=await fitRecipe(f.recipe,f.print,px,c.width,c.height,(p,w,h,r)=>pool.renderInline(p,w,h,r))}
+  try{status('Matching the look to this image...');await tick();const m=matchProxy(pixelsOf(source),source.width,source.height);
+    fit=await fitRecipe(f.recipe,f.print,m.px,m.w,m.h,(p,w,h,r)=>pool.renderInline(p,w,h,r))}
   catch(e){fit=null}finally{busy=false;state()}
   const list=[copy(f.recipe),...(fit?[fit.recipe]:[]),...steps.map(s=>vary(s[0]))],labels=['AS KEPT',...(fit?['MATCHED']:[]),...steps.map(s=>s[1])];
   let scores=[];try{const c=scaled(base,PRINT_SIDE),px=pixelsOf(c);scores=await Promise.all(list.map(async r=>printScore(f.print,lookPrint(px,await pool.renderInline(px,c.width,c.height,r),c.width,c.height))))}catch(e){}
@@ -404,7 +404,7 @@ drawKnobs();
 $('compare').title='Show original (or hold the image)';$('export').title='Export finish as PNG';$('compare').setAttribute('aria-label','Show original');$('export').setAttribute('aria-label','Export finish as PNG');
 function openTab(t){if(!document.querySelector(`.pane[data-pane="${t}"]`))t='tune';
   document.querySelectorAll('.decktabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
-  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===t));try{localStorage.setItem('orbital.tab',t)}catch(e){}if(t==='text')drawBoxes()}
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===t));document.body.classList.toggle('batching',t==='batch');try{localStorage.setItem('orbital.tab',t)}catch(e){}if(t==='text')drawBoxes()}
 document.querySelectorAll('.decktabs button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
 document.querySelector('.decktabs').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('.decktabs button')],i=bs.indexOf(document.activeElement);if(i<0)return;
   const j=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i+bs.length-1)%bs.length:-1;if(j<0)return;e.preventDefault();bs[j].focus();openTab(bs[j].dataset.tab)});

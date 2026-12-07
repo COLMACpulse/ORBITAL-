@@ -32,6 +32,9 @@ function validPrint(p){return !!p&&p.v===PRINT_VERSION&&Array.isArray(p.bins)&&p
 // Adaptive transfer: steer a recipe toward a target fingerprint on a new source.
 // Only overall pressure and each treatment's strength move; the result is a plain recipe.
 // render(px,w,h,recipe) returns a Promise of pixels, so each round's candidates run in parallel.
+// MATCHED fits on this proxy everywhere (app, browser batch, CLI batch): pure JS, so the fitted recipe
+// for one image is the same on every device and in every tool.
+const MATCH_SIDE=256;function matchProxy(px,w,h){return pProxy(px,w,h,MATCH_SIDE)}
 async function fitRecipe(rec,target,px,w,h,render,opts){opts=opts||{};const lam=opts.lambda??.04,rounds=opts.rounds??2;
   const base=canon(rec),P0=Math.max(1,base.controls.pressure);let pres=P0,scales=base.ops.map(()=>1),evals=0;
   const build=(p,sc)=>{const r=canon(base);r.controls.pressure=Math.max(1,Math.min(100,Math.round(p)));r.ops=r.ops.map((o,k)=>({...o,a:Math.max(-1,Math.min(1,Math.round(o.a*sc[k]*1e6)/1e6))}));return r};

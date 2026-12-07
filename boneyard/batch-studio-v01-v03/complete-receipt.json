@@ -1,0 +1,5183 @@
+{
+  "engine": "c719488e7f5074bdaa2730cd674b8d6923995132c3b8efccde1b8a98796f2bdd",
+  "formula": "bmacBLUEbuzz",
+  "mode": "as-kept",
+  "guard": "off",
+  "proof": false,
+  "files": [
+    {
+      "path": "android/app/src/main/res/drawable/tv_banner.png",
+      "status": "preserved",
+      "source": "c2da93e81cf79464a5ed673be74baa881f6c19a1461e7835f580df3268e1ae4f",
+      "output": "c2da93e81cf79464a5ed673be74baa881f6c19a1461e7835f580df3268e1ae4f",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "docs/assets/amber.jpg",
+      "status": "processed",
+      "source": "60b569e7e5847802bc20a4737bb943a663273426ebb79639bc8e6afea8d778a4",
+      "output": "94dafd34955ba5d5b5da9bd6044e299ffd1605e105e1483907294ddcbc178c07",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/brewery.jpg",
+      "status": "processed",
+      "source": "7d7e434ff0b5c120ed496def5e6feb9cfffc186a9b190c7a22ea61b7f016f97a",
+      "output": "aa10418b2ef339a1f907d9b61a0946e3a2f8b09d84ec7a7f9b9fedcae4d31207",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/dark.jpg",
+      "status": "processed",
+      "source": "5ea28ad0fcdb88da8934fd95d060c08de4ba5e8d737641defc86914dd600cdb5",
+      "output": "a44ae97cf36969873bbb64c072cf40d8a8855fdc2024e2cbb173601197adc3b2",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/flight.jpg",
+      "status": "processed",
+      "source": "59018f19c91a6e58a53963d48160cab169342d260c8f6db2e9b6846936b4a66a",
+      "output": "236734ac8c1d4cd4475969481235853d474f0c15a1d08fcee402b085bbf35e98",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/hazy.jpg",
+      "status": "processed",
+      "source": "2c45a93249525fa068f7dfc00304ab18e6a2f7a01a6e1bf88a5dbea75491f41e",
+      "output": "d9acefdadaf6ef240072eb8e9f7a67484e26d626a3bd93cc4be837500d4ec6e8",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/pilsner.jpg",
+      "status": "processed",
+      "source": "e5f2885fa1e625fa2072f86ec0486425d3c5f7000d8fff635d4e01016600d102",
+      "output": "f0e0bc3908545fe0c3cecbf55f79a61bfcf0af674b8ef4f936ec0be21a9b4122",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/taproom-hero.jpg",
+      "status": "processed",
+      "source": "bcda7f80138dfc0b65573f9fd182e2cf7db53bbf67741699ce83ee8be693a097",
+      "output": "6c828fd6a58db19933076c394d66b4fa8d1157f68daf23ff671b576ed1a9cae7",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/amber.jpg",
+      "status": "processed",
+      "source": "60b569e7e5847802bc20a4737bb943a663273426ebb79639bc8e6afea8d778a4",
+      "output": "94dafd34955ba5d5b5da9bd6044e299ffd1605e105e1483907294ddcbc178c07",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/amber.svg",
+      "status": "preserved",
+      "source": "43d2dccb73160f800f60807b4d53eae7ce084d2c39207807deeb28f1614c8a4d",
+      "output": "43d2dccb73160f800f60807b4d53eae7ce084d2c39207807deeb28f1614c8a4d",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/apple.jpg",
+      "status": "processed",
+      "source": "45db5a4043f2d59313d6ae9ddf36b64b089b6aebb13752fb51692e5144026311",
+      "output": "3de1d72395c2ca2c758ef8abef4028f5689c3da6861a7c86806b507d13fbc85f",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/apple.svg",
+      "status": "preserved",
+      "source": "48fcd2b411361ce06b7b6ffaf525c17a2e43550846f73253ad2aac85586dd2bb",
+      "output": "48fcd2b411361ce06b7b6ffaf525c17a2e43550846f73253ad2aac85586dd2bb",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/banana.jpg",
+      "status": "processed",
+      "source": "9ace299733f1c4343fae233a80336fa2bc30f08f6826da5cc8b69cc3b4a066de",
+      "output": "e5fc5b0c68ff8bfe29a1c8d16b984a8b9720f1b542bea65749b95b2368db5e55",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/barleyfield.jpg",
+      "status": "processed",
+      "source": "437a36bb1de0e36190681dbb7db0449253e77393a6ec7582771051b623fc60e7",
+      "output": "0b873150d0dfde4aeb17912b208fb47feddfa72209fbf5da26beb321a4b415a6",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/barrel.jpg",
+      "status": "processed",
+      "source": "5408c981b23ede2b16a0abafdc549034eddd78c7231f2cb09ccf74271dd0bfce",
+      "output": "1347947a61f20f97ea72919769d3be9915024d9d6cb032b672e643933c98bf0b",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/barrel.svg",
+      "status": "preserved",
+      "source": "16dd77ece4030126706665c78666121e52c72267ad24a77cb7fee238b416e978",
+      "output": "16dd77ece4030126706665c78666121e52c72267ad24a77cb7fee238b416e978",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/blossom.jpg",
+      "status": "processed",
+      "source": "ed2275a7a2a570223d95c60cf266cca09f4c95e9bdc5f89dd497c77d1065e67a",
+      "output": "f257023dbef1595cbbdf9f16300f46b03a85e4a9c12d4502c0c80480bb2a13a6",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/book.jpg",
+      "status": "processed",
+      "source": "26af291e2c1b160dadf75077d765a11b272223a7c26e0532bdcf8e8fc7cf6a8b",
+      "output": "8c832c66777dab1d642a3bfc301aa43f43807efdec45dc8ab025e766b0e3ada3",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/book.svg",
+      "status": "preserved",
+      "source": "d6c1e17f3055f2dee8c455f2952d4d0c7b3223681cdcfefd174f06a4a8851fa6",
+      "output": "d6c1e17f3055f2dee8c455f2952d4d0c7b3223681cdcfefd174f06a4a8851fa6",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/bottle.jpg",
+      "status": "processed",
+      "source": "152c9d4d894a9ac798f1eb54baf01a4d125581767a3291a18d09da278ea9fc39",
+      "output": "3f34f814ff3d98999c0d02d08f2729b89aed2d1372c65d1c283f2d210137bb2d",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/bottle.svg",
+      "status": "preserved",
+      "source": "22621496983fbe43cdf12c1e44da03ad7468194f431f423da473440de6b49b5a",
+      "output": "22621496983fbe43cdf12c1e44da03ad7468194f431f423da473440de6b49b5a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/bread.jpg",
+      "status": "processed",
+      "source": "dc8343c20ef6778f95d66a7e840208d0e7c7358d8ef7a71e07dedbf13252c116",
+      "output": "4cd19b24fea023a68d34c8188cb38caab9fc1ba9e2ad179605927f484a16e747",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/brewery.jpg",
+      "status": "processed",
+      "source": "7d7e434ff0b5c120ed496def5e6feb9cfffc186a9b190c7a22ea61b7f016f97a",
+      "output": "aa10418b2ef339a1f907d9b61a0946e3a2f8b09d84ec7a7f9b9fedcae4d31207",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/can.jpg",
+      "status": "processed",
+      "source": "d71cea132b7dc85263a633705badc1157a0d2985440650cec5549af1ed12f4a2",
+      "output": "c7af63e459ae5ca4cadc3ac6fec538375e7fb24209f0df090680fae3b420c009",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/can.svg",
+      "status": "preserved",
+      "source": "faf4e3bcb062e77d28e55363df0bcf80c7ef80210354d91a9519884b73be6505",
+      "output": "faf4e3bcb062e77d28e55363df0bcf80c7ef80210354d91a9519884b73be6505",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/cask.jpg",
+      "status": "processed",
+      "source": "4e8757fe26a6bef89b52e974740f158726fa550d57aaa7f029487726b62d17c5",
+      "output": "68af4fb3199c600472eb0d0cd6d8f99602875af605ec54e99530f7992c812e91",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/clove.jpg",
+      "status": "processed",
+      "source": "fad74747cfcd1f1d4439d36f25c1080750b5f3323b97e63f7ee0cd30f7eab28d",
+      "output": "962203efe669322674b92d398798eb56674f7e5a6ef1692972ba9accd8265be8",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/copper.jpg",
+      "status": "processed",
+      "source": "383d679c240df6ea83ece070c8d6fe1d35aac4782a4779e162c1255ec3596264",
+      "output": "b5df1b69903f3cf58db1acd6a0ae80278ababfbdadd55d55a4c0fb4205253f1b",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/coriander.jpg",
+      "status": "processed",
+      "source": "9781d853c323fe5833dd6b39b7818fd5acf12e31e00e77b2632710804c505cc7",
+      "output": "c07148d93466f6b2f45e5366c148c7481f577b7bd9fd43195a55125be6d7fff9",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/coriander.svg",
+      "status": "preserved",
+      "source": "2e0c13616237d2b7535b1b66b88a5161e5f9a52752fec554edf8e7bb3d1dcb16",
+      "output": "2e0c13616237d2b7535b1b66b88a5161e5f9a52752fec554edf8e7bb3d1dcb16",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/corn.jpg",
+      "status": "processed",
+      "source": "700166904916b728b365f26ee874e9aacdedefb736b01de7d99e9342ca342924",
+      "output": "ef040253221ce413b328a73694c2ce66101c6570d8a6a0ff1972a28bc563305b",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/corn.svg",
+      "status": "preserved",
+      "source": "e38da0449d7cad30411518928f69b6fbc5b6bb6723280c7f8346b8925a75f30e",
+      "output": "e38da0449d7cad30411518928f69b6fbc5b6bb6723280c7f8346b8925a75f30e",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/crystalmalt.jpg",
+      "status": "processed",
+      "source": "7d8f74d1852711d875fb9e9272abd6932527763c9eaf1109d085e71e269534dd",
+      "output": "fcd7ae70822799502ab8e119bbc500f59ceb58ba484841008cebb45278e64468",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/dark.jpg",
+      "status": "processed",
+      "source": "5ea28ad0fcdb88da8934fd95d060c08de4ba5e8d737641defc86914dd600cdb5",
+      "output": "a44ae97cf36969873bbb64c072cf40d8a8855fdc2024e2cbb173601197adc3b2",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/dark.svg",
+      "status": "preserved",
+      "source": "6a8490c1cde2821adcc095a92ec62feb494bc73b9c522ce7f3f559cb3d06b232",
+      "output": "6a8490c1cde2821adcc095a92ec62feb494bc73b9c522ce7f3f559cb3d06b232",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/filter.jpg",
+      "status": "processed",
+      "source": "93e9ff7f20a6f5fc53ad9d67922c9b858fbbb1436060402d2c052a71c046caf2",
+      "output": "233f118bae9fc3187ea26b49b745ca76f862ed5182a2e032a2a76fdf1cbb797b",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/filter.svg",
+      "status": "preserved",
+      "source": "45701dde6cc825c8512091b7269d4916fb306b3edeb9086d93c0dead8d356fd2",
+      "output": "45701dde6cc825c8512091b7269d4916fb306b3edeb9086d93c0dead8d356fd2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/flask.jpg",
+      "status": "processed",
+      "source": "517ba2958eef337eae6790a1be79387cd4bc9d7ad5d75c28dd6b6359dae0d1ab",
+      "output": "45283594ca41477e75c34b4dd549a2cf51f465abf5e4604b268b3e5d614aa821",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/flight.jpg",
+      "status": "processed",
+      "source": "59018f19c91a6e58a53963d48160cab169342d260c8f6db2e9b6846936b4a66a",
+      "output": "236734ac8c1d4cd4475969481235853d474f0c15a1d08fcee402b085bbf35e98",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/foam.jpg",
+      "status": "processed",
+      "source": "cf82467848f3e67676d338beaf6f0d9423e1c45bb446477f2a6d75c13244a2d7",
+      "output": "6f6bf99b3799db7a73d09caff196c7d70cd4ab57b21916c61b79d9567946d665",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/foam.svg",
+      "status": "preserved",
+      "source": "d08a6d1f4f0ab55bf2f251510b398e0b48b874fde344591e53724a106a904d86",
+      "output": "d08a6d1f4f0ab55bf2f251510b398e0b48b874fde344591e53724a106a904d86",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/fruit.jpg",
+      "status": "processed",
+      "source": "9352cfa6395cf1c622d7cb0bd97dc0cfe2aeed4b2ece76c6678e097dfcb7c3f6",
+      "output": "1522d59a729a2e539684bfefa659ddf199dd7c29c11206328f12ffd26ade31cb",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/fruit.svg",
+      "status": "preserved",
+      "source": "1d6d79f7c82e64236e6e79a6efafad58ee32e7606942eaae3dadfd854a8dbb89",
+      "output": "1d6d79f7c82e64236e6e79a6efafad58ee32e7606942eaae3dadfd854a8dbb89",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/gauge.jpg",
+      "status": "processed",
+      "source": "a2cbc981fcd13442c8f8ae0abec771e1fe8d87e1c367cfba7d78478e06d6a522",
+      "output": "ad4803e2c0dae8696bf0d81f742ad2f42bbc69005e9f896fbed367c6441b4b7a",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/gauge.svg",
+      "status": "preserved",
+      "source": "cc236b01a0d384eadb772ac4c1a592a4f75eb40065a28910f230d451d34dcad0",
+      "output": "cc236b01a0d384eadb772ac4c1a592a4f75eb40065a28910f230d451d34dcad0",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/glass.jpg",
+      "status": "processed",
+      "source": "78c3f68cf083fc1a097de7a12f530b42c301f891da1e93d556bf3c2aca287214",
+      "output": "fc1d5fff47999f2fea886d2c5cea73155efeff0d0ba6f995e28174a9c3718db3",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/glass.svg",
+      "status": "preserved",
+      "source": "49d40fce26cd5c2eb4bdb79776988d23f423c8eb9c2a41ff26ab6380ce07f1aa",
+      "output": "49d40fce26cd5c2eb4bdb79776988d23f423c8eb9c2a41ff26ab6380ce07f1aa",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/grain.jpg",
+      "status": "processed",
+      "source": "5bdcb73b71dcafa7faecaf3f81e4d004d3a6ecdc00324b063442c537acd1465c",
+      "output": "5622052fb024f7b082bb1680c674b6fb9b35de762dcc729217994495d4ef4324",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/grain.svg",
+      "status": "preserved",
+      "source": "927caa72c620c81c303db75bffc4539e496b7673cd7fe9ca3ab6ed4b16a611ff",
+      "output": "927caa72c620c81c303db75bffc4539e496b7673cd7fe9ca3ab6ed4b16a611ff",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/grapefruit.jpg",
+      "status": "processed",
+      "source": "5cbe31e6113cd2fc3483f9d06df53146b264fe0314e534e53b99add5c40ea7fc",
+      "output": "c5927098322412663390a4d4648e88d3b3dff65740ebd1f59b75ab18d43509ae",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/growler.jpg",
+      "status": "processed",
+      "source": "fc361f9003c93d3235570add1bbfdedecb31c9b7b7f86444609532374b1e7226",
+      "output": "997e15e15b2c24a7967c8aa6c988f6878aba526702f31fdae5a3e207139b09f3",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/hazy.jpg",
+      "status": "processed",
+      "source": "2c45a93249525fa068f7dfc00304ab18e6a2f7a01a6e1bf88a5dbea75491f41e",
+      "output": "d9acefdadaf6ef240072eb8e9f7a67484e26d626a3bd93cc4be837500d4ec6e8",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/hazy.svg",
+      "status": "preserved",
+      "source": "4b3e809f325908a3e527e0d5130b52a5dba2177e0e2ca87aab6a0a1cfd3c2467",
+      "output": "4b3e809f325908a3e527e0d5130b52a5dba2177e0e2ca87aab6a0a1cfd3c2467",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/history.jpg",
+      "status": "processed",
+      "source": "3b721dfe54c230e9d6a2b243c7906f71dd8f549bd0892a592468ec11d69ae801",
+      "output": "66b5cc6676427fec7d48af332db9330f073e8099780d17d91511ed9482cfaa58",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/history.svg",
+      "status": "preserved",
+      "source": "27bcc2b8aa8b4e57d2733eafb3b753eecd884b496a8bd2060b664b985ad32cd2",
+      "output": "27bcc2b8aa8b4e57d2733eafb3b753eecd884b496a8bd2060b664b985ad32cd2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/hopfield.jpg",
+      "status": "processed",
+      "source": "3d275506465375620233b04c35f1c5c3389ade2a8ee1098c4518529941777bf1",
+      "output": "20e9c038f70960f15b2a668cde705c31f47eaa643c936f1cdc15084be8c0b85e",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/hops.jpg",
+      "status": "processed",
+      "source": "8c0acd78b06466b95ddd9dc1c42a27afcc8f45f1e05865d9410efd58d256a7e4",
+      "output": "b626c9cda7ca7197c0d54f94494866b8978cf7d5e10a2dfe5f004f4da64effab",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/hops.svg",
+      "status": "preserved",
+      "source": "8afd33ebe598fc0c226a9c5f230d81a32c5aa1b0c66783b6b211d15f630f5fe8",
+      "output": "8afd33ebe598fc0c226a9c5f230d81a32c5aa1b0c66783b6b211d15f630f5fe8",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/hopvine.jpg",
+      "status": "processed",
+      "source": "07045fab00fbb0f3cff408ce2e2ffc205c1b877055c1135cabe91b3828300eaa",
+      "output": "cdeeaa835a2d3b08f2c543454bfc27a5125f4e637c7833f95027de5ec90463c5",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/hopvine.svg",
+      "status": "preserved",
+      "source": "00be5c8b45d5367a25e43f087d2ae1c2cd5535e4f9f868dffdc4c7e0fe41c5cd",
+      "output": "00be5c8b45d5367a25e43f087d2ae1c2cd5535e4f9f868dffdc4c7e0fe41c5cd",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/ice.jpg",
+      "status": "processed",
+      "source": "536db06d00e7d3e4716bde284584cdca590bcca434f06bcd42becedbe6a76362",
+      "output": "5921f84602925f6061830475299df70e0c7ee43927bb3e4a33f8469cd65620f4",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/ice.svg",
+      "status": "preserved",
+      "source": "d0c29d1388067f7f54232eb42b6002b47a8da94e86254cf5386531be91797780",
+      "output": "d0c29d1388067f7f54232eb42b6002b47a8da94e86254cf5386531be91797780",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/keg.jpg",
+      "status": "processed",
+      "source": "212193cf3988c64b988e859c41bf73b037763c7ee8348910162bfb96eaa06946",
+      "output": "269b7de1c00932ea064097ffd84f8a83be3f308e27207858ca49ad8250d92d8c",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/keg.svg",
+      "status": "preserved",
+      "source": "6a43e7dc44910d5f4ae7a68864194caaed6502ea3ff598ed47241cad1deba203",
+      "output": "6a43e7dc44910d5f4ae7a68864194caaed6502ea3ff598ed47241cad1deba203",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/kettle.jpg",
+      "status": "processed",
+      "source": "b7bdd661252472311b14780b840d232453525f155b14f1505afc2d692fdc72c8",
+      "output": "1c451fd41ee89d3401cffbc29f92461bae28154a29831484accdba17b20e6fad",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/kettle.svg",
+      "status": "preserved",
+      "source": "12251ad2d83938fd241022d26b40dc90d5108c83976153386630f3eb546a585d",
+      "output": "12251ad2d83938fd241022d26b40dc90d5108c83976153386630f3eb546a585d",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/krausen.jpg",
+      "status": "processed",
+      "source": "d37adbf695057bab3059dff96e08dd600af1cfbd9877aee43c9f38224b904fda",
+      "output": "9ec62f8e851df86f70ce9820567610799beae7cfd7d64f2d0bea48ed7470e944",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/krausen.svg",
+      "status": "preserved",
+      "source": "277e15ec07409a159297fec352b4b8d9fbee898d628b3d9d54c73bfa9bad30f1",
+      "output": "277e15ec07409a159297fec352b4b8d9fbee898d628b3d9d54c73bfa9bad30f1",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/mash.jpg",
+      "status": "processed",
+      "source": "dfdb7678ec3d76983689e2fe8f0c947b8d1bf86b33250e14e72db5c71eafdcb9",
+      "output": "67616641eb75f8a72f5096ceb9556c951cfe78f0630fc10e473dfe9773e2283f",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/mash.svg",
+      "status": "preserved",
+      "source": "6d3576b47b4c40bfc1a7a2b5c810f07b16fb1ac672d97eb98c4ffd2a94995238",
+      "output": "6d3576b47b4c40bfc1a7a2b5c810f07b16fb1ac672d97eb98c4ffd2a94995238",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/microscope.jpg",
+      "status": "processed",
+      "source": "e979aefee9b84dcd605628f620564bccc141d1d233fb10c2fe71e5e64cf466df",
+      "output": "66c9daebe17a516653658a44bbea7e12f4533ab1628364a390e28f032c3568f2",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/oats.jpg",
+      "status": "processed",
+      "source": "1ef5a109a6c872f3c6e0140e447985fc7cee65aff55808de66b856acc0a7cd30",
+      "output": "67506fac3c313c9c56ec480dfa6dae8b4c9b688696b1cf13df8c3012155f6a48",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/oats.svg",
+      "status": "preserved",
+      "source": "b9fee0dd562e8381624c22c8c3d16894768156c33a98218b4e02f560945723bb",
+      "output": "b9fee0dd562e8381624c22c8c3d16894768156c33a98218b4e02f560945723bb",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/orange.jpg",
+      "status": "processed",
+      "source": "ce9b610ff88597656eec8d122e0440896225c10770bd782060364d885a42b4d9",
+      "output": "aed3fa4cc4d274dcdda464c9a1bed0ae56a9d2f8b41dd92ee039ccdeb38f71e6",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/orange.svg",
+      "status": "preserved",
+      "source": "5b098cef0839d733a41d3ad5b9ce71d066b53bf30d254e46b36f7c17ac215286",
+      "output": "5b098cef0839d733a41d3ad5b9ce71d066b53bf30d254e46b36f7c17ac215286",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pellets.jpg",
+      "status": "processed",
+      "source": "390dba467e9d908c0657676d35d37a51de8c8cea22d3e8ee454df2c92d731b49",
+      "output": "81631f3a6d302bd4811b941cfcfecb5a283181116230e460a6e9db76d02f58c1",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/pellets.svg",
+      "status": "preserved",
+      "source": "82474fd1f31d8d40af9ae8f02eb5d09fa8122bacbc20848e9f17264df4d71583",
+      "output": "82474fd1f31d8d40af9ae8f02eb5d09fa8122bacbc20848e9f17264df4d71583",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pilsner.jpg",
+      "status": "processed",
+      "source": "e5f2885fa1e625fa2072f86ec0486425d3c5f7000d8fff635d4e01016600d102",
+      "output": "f0e0bc3908545fe0c3cecbf55f79a61bfcf0af674b8ef4f936ec0be21a9b4122",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/pilsner.svg",
+      "status": "preserved",
+      "source": "5e60a681f12454eae92d96fbc6147f7166b6a937e58468ba8f04bea6bcc4f4fc",
+      "output": "5e60a681f12454eae92d96fbc6147f7166b6a937e58468ba8f04bea6bcc4f4fc",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pine.jpg",
+      "status": "processed",
+      "source": "8308b5fbb772971c078b1d878cfb2f43f6c15355468834f43c1eaeb98e8b8260",
+      "output": "0d3ce037144744f9ff9b4b262e1054e3bc32c018884c3547326a3f517ec2e670",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/pineapple.jpg",
+      "status": "processed",
+      "source": "37e592c9aabce738fbfb4f9bc19600ecb40e0d596a448e1febc81ce15621d7ea",
+      "output": "e607b01c446fdb8cba2d03c4da1d2b11768c25ee0074faf818d7d000f2137a27",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/raspberry.jpg",
+      "status": "processed",
+      "source": "8d1ac889ad3dea54a250df03d09caf4f0dc495f7b7dd7f7d4c04f14394fc2c40",
+      "output": "3153ac165fe61fc4c73648bfcb2cc9e58724ca373f7bf2f434846b2f4c431399",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/raspberry.svg",
+      "status": "preserved",
+      "source": "20004528374a334a243e2f29f82ea894769c567619063aac2399edc48609bef7",
+      "output": "20004528374a334a243e2f29f82ea894769c567619063aac2399edc48609bef7",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/red.jpg",
+      "status": "processed",
+      "source": "92e351e857f7d9182a56d72e3fc6f85379b19fc2c96033dd97b1b4454b6114ee",
+      "output": "7a972e06e96120b3650f1cdda1c9e545f233d4656a367fe30439bc6d825f0c3f",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/red.svg",
+      "status": "preserved",
+      "source": "acc2a0fda9c102c9e20105a04489444d12050c6005005e7e815ab71ab0933d7c",
+      "output": "acc2a0fda9c102c9e20105a04489444d12050c6005005e7e815ab71ab0933d7c",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/rice.jpg",
+      "status": "processed",
+      "source": "4b679c4a3cf6a55f556a8312677cbe0df2e36f9b44f6a6c5cd19e7190477242c",
+      "output": "daa6243df1cf97f93a4a14f4d74bd56ef89b14c831c06e42238e5e9d6e0dec1f",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/rice.svg",
+      "status": "preserved",
+      "source": "274f4b90700d69f6e7e5e2f4ef0689ed51535332eec4d1ebecf8c848ef8b1cd0",
+      "output": "274f4b90700d69f6e7e5e2f4ef0689ed51535332eec4d1ebecf8c848ef8b1cd0",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/roast.jpg",
+      "status": "processed",
+      "source": "4a74dbecf905e3f1037eab34e04a048c75f75b0f3787003550e0df36bf6d0916",
+      "output": "6cdd60a374772e0331e786076e6989248b3e7e28e18d8064a87bd623e633c419",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/roast.svg",
+      "status": "preserved",
+      "source": "d59ddee6ad0974c6a60ed9a9291c0103d492a0c39a75db537a194dcf05ac447b",
+      "output": "d59ddee6ad0974c6a60ed9a9291c0103d492a0c39a75db537a194dcf05ac447b",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/rye.jpg",
+      "status": "processed",
+      "source": "113f2829c48ca9b491808ca560ae0413ec0ec0c402ce5bb9c7b94f80b90a5c9e",
+      "output": "c8fc9b440ccd9749f6244991cd192e741ee3f0929cbd2614c76430dbe33f665a",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/smokedmalt.jpg",
+      "status": "processed",
+      "source": "ef7300514f61082eb3b98694450da84e9d9ce2e1043ef765b256e1b4de74e93c",
+      "output": "6c92b2df6b27ea4b88c477a32fc6546ce12a267055545b4a0e71ac040e7a4bb0",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/spice.jpg",
+      "status": "processed",
+      "source": "4f0421cfe9b11793ac96c78db82ba7f99f858e0fdb553ff0471452e17f59c916",
+      "output": "7fbacefa87343e2c6f4a6deaa777c99b50d02df541d200542e3e1fc18aac234a",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/spice.svg",
+      "status": "preserved",
+      "source": "09e50506b7c9a73de9ee5d36d0bd911285f56c8dcddf829a426d6909a107e9f2",
+      "output": "09e50506b7c9a73de9ee5d36d0bd911285f56c8dcddf829a426d6909a107e9f2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/sunbottle.jpg",
+      "status": "processed",
+      "source": "42223d8400144a427dc0de2d4a45191d8d3cca841c4be3fd41cc969ca0795230",
+      "output": "6b6b14eff5516c8f5f984bb18d75985862ce4f32b28f81d83eda72a9d7383a79",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/tank.jpg",
+      "status": "processed",
+      "source": "a35255dc39d883417655e64a2638b37404a93ec23c310ad2ac2be4f0a16787b6",
+      "output": "eb80535a015a810e8e85fde93197d9c3867fd3c97722a52864445b21f9112a39",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/tank.svg",
+      "status": "preserved",
+      "source": "cd9ce76c482c7dee05546ef761bc25bf239932c841f6e1c8cb3a164882eb5a75",
+      "output": "cd9ce76c482c7dee05546ef761bc25bf239932c841f6e1c8cb3a164882eb5a75",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/tap.jpg",
+      "status": "processed",
+      "source": "278802aca865ce477f91ff074d5b092a777b928c2cf757e6fd4f4b0ff7d19a3a",
+      "output": "94ce2d9d4f06f91a4b2ff84d15df7ccc7eafd179d8ef506bba24800d266308c7",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/tap.svg",
+      "status": "preserved",
+      "source": "3874139ccecc251bc25f400e43ed94dee77d9b2089c8bba1f3f66a6d5e704c53",
+      "output": "3874139ccecc251bc25f400e43ed94dee77d9b2089c8bba1f3f66a6d5e704c53",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/temperature.jpg",
+      "status": "processed",
+      "source": "fed9a8de479b23db0b58a2bb8d20a5f709b87b693dc886459dce7adcdfd4d1fd",
+      "output": "4fb1e12798a0395db2604dfdfabf081566af8ef26bc49d508707733c97129d67",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/temperature.svg",
+      "status": "preserved",
+      "source": "3e622c61b29271aa21b8423ddbbcc90c4e86d820fe1ad45f3b26d0c03d5da086",
+      "output": "3e622c61b29271aa21b8423ddbbcc90c4e86d820fe1ad45f3b26d0c03d5da086",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/water.jpg",
+      "status": "processed",
+      "source": "3d7bbba5cdba0d0075c37c11e5ccebc95fbc427a80095ccca8a166639b042ad4",
+      "output": "9d3e0144dc4b7909a76bbe5280a613bc3a73de55b75c5019e6cd4aea07db0aab",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/water.svg",
+      "status": "preserved",
+      "source": "4e31f293e8e705ad45400d4367ece063dc4cb79632e24de5d5e55220ebba09a2",
+      "output": "4e31f293e8e705ad45400d4367ece063dc4cb79632e24de5d5e55220ebba09a2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/wheat.jpg",
+      "status": "processed",
+      "source": "6436621eb4a8784f006486f84d4f680017e36560e817d50c9ba43f7c0082508a",
+      "output": "79621f8ac1d237263dbfb4fc8f1c6ecf9edb43c8f9f5410653c777d974653f57",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/wheat.svg",
+      "status": "preserved",
+      "source": "ad1e0c4b15339655a3bb9678db653f8c8bb0d640c90ae81e63de4e347a678335",
+      "output": "ad1e0c4b15339655a3bb9678db653f8c8bb0d640c90ae81e63de4e347a678335",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/wort.jpg",
+      "status": "processed",
+      "source": "427dbb0a40fecfd504b5ff78784d56698b60b858f54f9d29ed49fc6fb2178a6c",
+      "output": "df68560c812815d491495b3217656b66a5c33c4fccdb2d041637337e915e0ab9",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/wort.svg",
+      "status": "preserved",
+      "source": "5674f0573012b8b9b08dd38b8d32717d9b08c829f5b7d4ae92bf67b23675e66e",
+      "output": "5674f0573012b8b9b08dd38b8d32717d9b08c829f5b7d4ae92bf67b23675e66e",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/yeast.jpg",
+      "status": "processed",
+      "source": "0c14f85cd2d0cb85476bf89d4391fb54f425c7071e5a5882dd0bfe7a68e9bd15",
+      "output": "74aa8a4f260bee7f726ebbf34f3b98e8977f725d0515a0d6a33135d829913465",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/yeast.svg",
+      "status": "preserved",
+      "source": "a89d54982853857f2b661bd84b36f1663c58cd5a33575031e8db2858d394089a",
+      "output": "a89d54982853857f2b661bd84b36f1663c58cd5a33575031e8db2858d394089a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/001_c4cb0c22b8.jpg",
+      "status": "processed",
+      "source": "c4cb0c22b898f2379094578d7f17993d0ced321aa03cba522cd4725fac6d93ba",
+      "output": "8f2fcaad7ecb49b0abb7b4c45bc7317e7f7c34b3b66c1c9b8dad9e38a51c8f76",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/002_83803addbb.jpg",
+      "status": "processed",
+      "source": "83803addbb25566624a0d1d0ae8fd23e1e1c8ebcc7d701441d7fe628568f24a5",
+      "output": "6fee3eb84aaed2c66900ea50cff3f43bfc27bdab296777d1a6fd79295e517937",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/003_35f737cb98.jpg",
+      "status": "processed",
+      "source": "35f737cb98f29d98c37cb8c096d12db4261f57a280a5f1eb66b8d84fb4b6878a",
+      "output": "f9de5f2a21e33ccd93b15223d554c76ab7438cca131f0e418fe619dfe839a7c0",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/004_4777b0da80.jpg",
+      "status": "processed",
+      "source": "4777b0da8009bc49ee3b6f6f571728b5ce4dc3783295e949678b9d12451fd321",
+      "output": "0c9e77410f406e92e88bd9b8cb8ffaca2d24ac9b6c1cb97d23c7f5b1cf37dca2",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/005_d6a7aa6bdb.jpg",
+      "status": "processed",
+      "source": "d6a7aa6bdbef050fc2e09bb89b11742fd6a10cbb6a957d7a340e57cdd92b8795",
+      "output": "74031d5b18b0ff9efe20aee2cf03da0b2ca2dad253cce8b98ebea984fea7e9f3",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/006_54a90a705d.jpg",
+      "status": "processed",
+      "source": "54a90a705d2a97d40396bc4c1021aea70f2bf2bffccfb07b20fbb3f636149e81",
+      "output": "8653f836bbe4c5e3ace15e5ec08328cf546242a26abdc70b0adc13eb002549e6",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/007_a70b2b2b1d.jpg",
+      "status": "processed",
+      "source": "a70b2b2b1d04324a88d9732a1a1297d310e32c69b28881ce7343f85630254d76",
+      "output": "b3d0b5b51ed96ecab5fc168f0c9770812cb1d6fba01478a1000f8262e998796e",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/008_a8b3bb0a89.jpg",
+      "status": "processed",
+      "source": "a8b3bb0a894aa6095458c406e85c57661831c168bc050e3679b2e63a5887c2d3",
+      "output": "c8a04b5319eee12555e535fd3f40ca1f70221693e4aa144336e7b4c6d14f8017",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/009_72afe9b519.jpg",
+      "status": "processed",
+      "source": "72afe9b5197ab5e3fe7f9bfb4e79af5194bcd0bd69d453c4240202a48fd3a8a8",
+      "output": "a9eaa53ae0425747918786731e11976d72e9eab03dd01393f794d79b538eed7e",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/010_e3cbb0df66.jpg",
+      "status": "processed",
+      "source": "e3cbb0df665d246e0cff33ec5eaca3af5cb06b3bf43ee5d1680604481da95e8a",
+      "output": "f2725f5a9a582d994683e5d566ff7b0d327c955519209dfd3c963e637f64c3a9",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/011_4e224658b0.jpg",
+      "status": "processed",
+      "source": "4e224658b0716930f44d6573fc0161cac8a534a2f95ea15f33d074239c55c5ed",
+      "output": "e5d203f9a6c893c594bd0ae056783459a3715a42f1edb339227aa73c1a84eb59",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/012_3b4b6e72e6.svg",
+      "status": "preserved",
+      "source": "3b4b6e72e6288807b0c8e557a3630d448df4b5a3bcbc049922dcaf703d64602b",
+      "output": "3b4b6e72e6288807b0c8e557a3630d448df4b5a3bcbc049922dcaf703d64602b",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/013_8a59a5db6b.jpg",
+      "status": "processed",
+      "source": "8a59a5db6b9464d9f6396fd9aca8bde646f9e35c312576938e703c88de018f4f",
+      "output": "97054f5febce57f2dae1a61247598641efee0cfea8fdd571205f2cafdaf61aac",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/014_d3c116ffe9.svg",
+      "status": "preserved",
+      "source": "d3c116ffe999dcabe723efa4284c1fc622bfecd83df37f761abfd299b168b3ea",
+      "output": "d3c116ffe999dcabe723efa4284c1fc622bfecd83df37f761abfd299b168b3ea",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/015_c2acfb8469.jpg",
+      "status": "processed",
+      "source": "c2acfb8469f36cff4505df241509a70d45d5923c1c6d0685667f54f024a02a36",
+      "output": "5b8adeb150876533399e052aba917441b2d0781ad739c39e480c83d53fb09e08",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/016_2930f7b2c6.jpg",
+      "status": "processed",
+      "source": "2930f7b2c63df965155b62ed7f9524724e52a88603db6fee7622d4630a7b76d2",
+      "output": "1e83baeaff4a5615ac82892565fff7dbcce44cbaf151629d57e0f40657adef36",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/017_9224f58ed8.jpg",
+      "status": "processed",
+      "source": "9224f58ed8297661ba11b55a18f5e0c6c0c27422aa11118907fc563157ff6ff8",
+      "output": "676bc872c559c8726ff8f2bbbfb0e92bdc72c796b86753abf2929740fe5e9d61",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "embedded/018_dfa1a096e6.jpg",
+      "status": "processed",
+      "source": "dfa1a096e68a143944543877d169f1e4f32df99b17d6e9c0a2ef72394f928d63",
+      "output": "b2dd85814ff0d815612f6fb52dfcdbe3e53f2e9a3f0f462ee13f0e31300b561b",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "EMBEDDED_IMAGE_MAP.csv",
+      "status": "preserved",
+      "source": "c982d2a34f948e6bcc41969d04b3332dc336c2479b3407e324cf5c1717d5c9c7",
+      "output": "c982d2a34f948e6bcc41969d04b3332dc336c2479b3407e324cf5c1717d5c9c7",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "README.txt",
+      "status": "preserved",
+      "source": "318608d70958134f095a3da8f6813875c6d4fbc5fd9ed069652d188b72b7d024",
+      "output": "318608d70958134f095a3da8f6813875c6d4fbc5fd9ed069652d188b72b7d024",
+      "error": null,
+      "recipe": null
+    }
+  ]
+}
