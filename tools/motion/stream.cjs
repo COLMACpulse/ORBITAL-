@@ -7,7 +7,8 @@ const {Worker,isMainThread,workerData,parentPort}=require('worker_threads'),path
 if(!isMainThread){const K=require(path.join(__dirname,'../../engine.cjs')),{W,H,rec}=workerData;
   parentPort.on('message',m=>{const r=K.processPixels(new Uint8ClampedArray(m.buf),W,H,rec);parentPort.postMessage({i:m.i,buf:r.buffer},[r.buffer])});return}
 
-const fs=require('fs'),crypto=require('crypto'),a=process.argv.slice(2),W=+a[0],H=+a[1],rec=JSON.parse(fs.readFileSync(a[2])).recipe;
+const fs=require('fs'),crypto=require('crypto'),a=process.argv.slice(2),W=+a[0],H=+a[1],formula=JSON.parse(fs.readFileSync(a[2])),rec=formula.recipe;
+require(path.join(__dirname,'../../engine.cjs')).authorizeSignature(formula,'motion');
 const opt=k=>{const i=a.indexOf(k);return i<0?null:a[i+1]};
 const NW=Math.max(1,+(opt('--workers')||require('os').cpus().length)),RAW=a.includes('--raw');
 const [T1,T2,KMIN]=(opt('--settle')||'1.5,4,0.12').split(',').map(Number),N=W*H*4,P=W*H;

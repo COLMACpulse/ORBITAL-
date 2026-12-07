@@ -1,0 +1,14 @@
+{
+  "signature_id": "a694efd15746eb128da03ca7ac1678875b76d551de86c65a050ff06feee7272d",
+  "source_sha256": "eb547c5a1656aae19b0c2b0147d981e878438dc89f0224b84165cc8e748f532f",
+  "formula_sha256": "c102d2cf2bf082eece805665a31f2228e20c7d8bf8a743e036e20467b89fed08",
+  "engine": "c719488e7f5074bdaa2730cd674b8d6923995132c3b8efccde1b8a98796f2bdd",
+  "output_sha256": "3dfb2fdc34da3cbee97ea2e59c979ef4eac63006e419aba70dc014377697031c",
+  "frames": 9,
+  "rate": "30",
+  "width": 910,
+  "height": 512,
+  "mode": "AS KEPT",
+  "audio": "stream copy",
+  "temporal_smoothing": false
+}

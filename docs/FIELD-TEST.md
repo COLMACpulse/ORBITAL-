@@ -1,6 +1,19 @@
-# ORBITAL field test
+# ORBITAL field test (v0.27 RC3)
 
-Two passes: your iPhone, then other people. Write down what happens, not what you think should happen.
+Four passes: your PC, your iPhone, Motion Studio on your computer, then other people. Write down what happens, not what you think should happen.
+
+Record every check in `docs/field-results.csv` (device, browser, result PASS or FAIL, and evidence: a screenshot, file name or note). Do not call a build certified until every row says PASS or has a written reason.
+
+Already covered by the automated suite on this build, so you can skip proving them by hand: the full browser walk-through on desktop and phone sizes (spin, keep, tune, layout, look match, live camera with a test feed, BATCH including pause and MATCHED with Text Guard, Motion Studio window). What only you can test: a real phone, a real camera, real clips, and moving a formula between devices.
+
+## 0. PC browser (Chrome or Edge, then Safari or Firefox if you have them)
+
+1. Load one of your own images. SPIN, pick, KEEP with a name. Do the PNG and the formula file download?
+2. Settings, Import formula: load the file you just saved. KEEP tab: hover the formula's detail line. Write down the look ID (first 12 characters show).
+3. REPRODUCE it on the same image. Same finish?
+4. Live camera with your webcam: allow, run, shoot, stop. Does the camera light go off when you stop?
+5. Live camera again, but click Block when the browser asks. Plain message, no freeze?
+6. BATCH: a ZIP of 10 or more of your images, PROOF 6, APPROVE, PAUSE halfway, APPROVE again, DOWNLOAD ZIP and RECEIPT. Counts right? Untouched files still open?
 
 ## 1. iPhone
 
@@ -27,6 +40,9 @@ Then tap Share, Add to Home Screen. Opening from the Home Screen icon makes Safa
 12. Pick a finish and turn the Pressure dial. Can you see the image the whole time? Hold the image: does the original show? Swipe it: does the next finish come up?
 13. Do the five tabs (TUNE, LOOK, TEXT, KEEP, BATCH) make sense without explanation?
 14. BATCH: zip 10 or more photos, PROOF 6, APPROVE AND FINISH ALL, DOWNLOAD ZIP. Does it finish? Does the ZIP open in Files?
+15. Live camera: tap Don't Allow when asked. Plain message, no freeze? Allow next time, shoot, stop: does the green camera dot go away?
+16. Signature, phone to PC: KEEP a formula on the phone, send the file to the PC (AirDrop, email, Files). Import it on the PC. Same look ID on both? REPRODUCE on the same image: same finish?
+17. Signature, PC to phone: the same in reverse.
 
 ## 2. Other people (3 to 5)
 

@@ -2,7 +2,7 @@
 // Uses these app pieces. If any goes missing in a later build, the tab says so instead of half working.
 (()=>{
 const NEEDS={$:typeof $,library:typeof library,pool:typeof pool,canvas:typeof canvas,copy:typeof copy,download:typeof download,state:typeof state,
-  validateFormula:typeof validateFormula,validPrint:typeof validPrint,fitRecipe:typeof fitRecipe,matchProxy:typeof matchProxy,detectTextScaled:typeof detectTextScaled,JSZip:typeof JSZip};
+  validateFormula:typeof validateFormula,formulaProblem:typeof formulaProblem,authorizeSignature:typeof authorizeSignature,lookPayload:typeof lookPayload,signaturePayload:typeof signaturePayload,validPrint:typeof validPrint,fitRecipe:typeof fitRecipe,matchProxy:typeof matchProxy,detectTextScaled:typeof detectTextScaled,JSZip:typeof JSZip};
 const missing=Object.keys(NEEDS).filter(k=>NEEDS[k]==='undefined');
 const stats={renders:0,reused:0};window.ORBITAL_BATCH={missing,stats};
 const el=id=>document.getElementById('bs'+id),say=s=>el('Status').textContent=s;
@@ -27,7 +27,7 @@ function lock(on){running=on;busy=on;if(on)cancelled=false;state();$('cancel').h
 
 document.querySelector('.decktabs [data-tab="batch"]')?.addEventListener('click',()=>{if(!running)refresh()});
 el('Formula').onchange=el('Mode').onchange=el('Guard').onchange=()=>{results.clear();invalidate()};
-el('Import').onchange=async()=>{try{const f=JSON.parse(await el('Import').files[0].text());if(!validateFormula(f))throw Error('Not a formula this engine can replay.');
+el('Import').onchange=async()=>{try{const f=JSON.parse(await el('Import').files[0].text());const why=formulaProblem(f);if(why)throw Error(why);
   imported=f;refresh();el('Formula').value='import';results.clear();invalidate();say('Formula loaded: '+f.name)}catch(e){say(e.message)}};
 
 // Read the central directory ourselves first: refuse unsafe paths, encryption, split archives and zip bombs before JSZip touches it.
@@ -76,8 +76,8 @@ async function transform(e,f,mode,guard){
 
 function check(){if(busy&&!running)throw Error('Finish the current ORBITAL operation first.');const f=formula();
   if(!zip)throw Error('Choose a ZIP first.');if(!selected().length)throw Error('No images ticked.');
-  if(!f||!validateFormula(f))throw Error('Choose a kept formula or import one.');
-  if(el('Mode').value==='matched'&&!validPrint(f.print))throw Error('MATCHED needs a look fingerprint. REPRODUCE this formula once on its original image.');
+  if(!f)throw Error('Choose a kept formula or import one.');
+  authorizeSignature(f,'batch',el('Mode').value,el('Guard').value);
   config=JSON.stringify([f.engine,f.recipe,f.print||null,el('Mode').value,el('Guard').value]);return f}
 
 async function tile(e,v){const d=document.createElement('figure'),pair=document.createElement('div');
@@ -105,7 +105,7 @@ el('Run').onclick=async()=>{try{const f=check();if(!approved)return;lock(true);p
     say(`Done. ${n('processed')} finished, ${n('preserved')} left alone, ${n('failed')} failed (originals kept).`)}
   catch(e){output=null;say(e.message)}finally{if(running)lock(false)}};
 el('Export').onclick=()=>{if(output)download(output,filename.replace(/\.zip$/i,'')+'-ORBITAL.zip')};
-el('Receipt').onclick=()=>{const f=formula(),[,,,mode,guard]=JSON.parse(config);
-  download(new Blob([JSON.stringify({tool:'orbital-batch-browser',engine:f.engine,formula:f.name,mode,guard,proof:false,files:rows},null,2)],{type:'application/json'}),filename.replace(/\.zip$/i,'')+'-ORBITAL.zip.json')};
+el('Receipt').onclick=async()=>{const f=formula(),[,,,mode,guard]=JSON.parse(config),enc=x=>new TextEncoder().encode(x);
+  download(new Blob([JSON.stringify({tool:'orbital-batch-browser',look_id:await hash(enc(lookPayload(f))),signature_id:await hash(enc(signaturePayload(f))),engine:f.engine,formula:f.name,mode,guard,proof:false,files:rows},null,2)],{type:'application/json'}),filename.replace(/\.zip$/i,'')+'-ORBITAL.zip.json')};
 refresh();say('Choose a ZIP and a formula.');
 })();

@@ -14,7 +14,7 @@ Single offline HTML file. No install, no network, nothing leaves the device.
 
 ## Status
 
-Private. v0.26.1: Motion Studio hardened, batch (BATCH tab and command line), instrument deck layout, tuner dials, live camera, look match on transfer, text guard, studio layout, v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
+Private. v0.27 RC3: shared formula rulebook with look ID, Motion Studio hardened, batch (BATCH tab and command line), instrument deck layout, tuner dials, live camera, look match on transfer, text guard, studio layout, v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
 
 ## Run it
 
@@ -53,16 +53,19 @@ engine.cjs            built kernel for Node tests
 src/kernel.js         pixel engine (48 treatments, 6 directions, recipe v9 + v10)
 src/guard.js          text guard: detection and compositing
 src/print.js          look fingerprint, match score, adaptive transfer fit
+src/signature.js      shared formula rulebook, look ID and record ID (docs/SIGNATURE.md)
 src/app.js            interface, worker pool, gate, library, lineage
 src/head.html         markup and styles
 src/batch-ui.js       BATCH tab
 src/zip.min.js        JSZip 3.10.1 (MIT), bundled for offline ZIP in and out
 batch/                command line batch: batch.py, render.cjs, example formula, README
 tools/build.py        rebuilds index.html and engine.cjs from src/
+tools/signature.cjs   check a formula and print its IDs
 tools/motion/         Motion Studio (studio.py window and command line, stream.cjs frame pipe), older render/settle/run.sh
 test/equivalence.cjs  v8 vs v9 pixel identity, v9 and v10 replay, zero pressure
 test/guard.cjs        text guard on synthetic images
 test/print.cjs        fingerprint and fit on synthetic images
+test/signature.cjs    rulebook and IDs across app, batch and motion
 test/match.py         transfer with look match in the browser
 test/live.py          live camera with a fake camera feed
 test/tune.py          tuner dials and live tuning
@@ -72,7 +75,7 @@ test/batchfix.py      builds batch test fixtures (ZIP and formulas)
 test/batch.py         BATCH tab walk-through and parity with the command line
 test/motion.py        Motion Studio certification run (builds its own clips)
 test/motion_gui.py    drives the Motion Studio window under a virtual display
-boneyard/             unchanged v0.17 to v0.21.1 and v0.25 builds, v8 kernel, founder's Batch Studio v0.1 to v0.3 and Motion Studio v0.1
+boneyard/             unchanged v0.17 to v0.21.1 and v0.25 builds, v8 kernel, founder's Batch Studio v0.1 to v0.3, Motion Studio v0.1, Signature Authority v0.1 and RC1/RC2 reports
 docs/proof/           v0.18 vs v0.19 proof sheets on ten test images
 docs/screenshot-*.png desktop and phone screenshots
 CHANGELOG.md          versions and crew errors on record
@@ -85,6 +88,7 @@ python3 tools/build.py
 node test/equivalence.cjs
 node test/guard.cjs
 node test/print.cjs
+node test/signature.cjs
 sh test/engines.sh
 python3 test/smoke.py /abs/path/index.html /abs/path/photo.jpg [chrome] [/abs/path/text-image.jpg]
 python3 test/batchfix.py /tmp/bt photo1.jpg photo2.jpg photo3.jpg
@@ -109,6 +113,14 @@ One kept formula over a whole ZIP. In the app: the BATCH tab. For WebP, big arch
 ## Motion Studio
 
 A kept formula on a video clip, on your computer: `python3 tools/motion/studio.py` opens the window (Windows: `tools/motion/MOTION_STUDIO_WINDOWS.bat`). Exact engine on every frame, shimmer settled, audio copied untouched, receipt with frame hashes. Refuses rotated, variable rate and HDR phone clips with a plain message. See `docs/MOTION-STUDIO.md`. The older `tools/motion/run.sh` still works.
+
+## Formula IDs
+
+Every formula has a look ID (engine + recipe: the look, survives renaming) and a record ID (the whole file). One rulebook in `src/signature.js` decides what every instrument accepts. See `docs/SIGNATURE.md`.
+
+## Field test
+
+`docs/FIELD-TEST.md` is the checklist; record results in `docs/field-results.csv`.
 
 ## Cross-engine
 

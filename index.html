@@ -271,7 +271,7 @@ header{padding:4px 8px 10px}
 <header>
  <div class="mark"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15" fill="none" stroke="#ece3d6" stroke-width="3"/><path d="M6 30 A19 19 0 0 1 36 7" fill="none" stroke="#d7863a" stroke-width="2"/></svg><b>RBITAL</b></div>
  <div class="tagline">Discover the unexpected. Keep the formula. Develop your signature.</div>
- <div class="ver">v0.26</div>
+ <div class="ver">v0.27</div>
  <button id="gear" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -394,7 +394,7 @@ header{padding:4px 8px 10px}
  <p class="fine" id="deviceOut"></p>
  <h3>ABOUT</h3>
  <p class="fine">Breed a finish for your AI art and own the recipe. This changes the look of an image. It does not hide that an image was made with AI. Runs offline. Nothing leaves this device. Exports are capped at 24 MP / 8192 px.</p>
- <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.26. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
+ <div class="setabout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><p class="fine">ORBITAL v0.27. Recipe v10. v9 recipes reproduce exactly. Older work opens in boneyard/orbital-v0.17.html.</p></div>
  <button id="drawerClose" class="setclose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>CLOSE</button>
 </aside>
 <script>
@@ -573,6 +573,38 @@ function engineCheck(){const w=160,h=120,px=new Uint8ClampedArray(w*h*4);
   parts.push(checkHash(applyGuard(px,last,w,h,{mode:'crisp',boxes:[[.1,.1,.5,.2]]})));parts.push(JSON.stringify(detectText(px,w,h)));parts.push(JSON.stringify(lookPrint(px,last,w,h)));
   const all=parts.join('|');let u=new Uint8Array(all.length);for(let i=0;i<all.length;i++)u[i]=all.charCodeAt(i)&255;return checkHash(u)}
 
+// ---------- v0.27 signature rulebook (from the founder's Signature Authority v0.1) ----------
+// One set of rules for every instrument: the app (still), BATCH, the batch command line and Motion Studio.
+// Two IDs, both SHA-256 of key-sorted JSON (array order kept):
+//   look ID   = engine + recipe. Follows the look: rename it, add history, it stays the same.
+//   record ID = the whole formula file. Changes with name, history, fingerprint; proves which file was used.
+// Neither is a digital signature or proof of ownership.
+function valid(r){let c=r?.controls;return (r?.version===9||r?.version===10)&&Number.isInteger(r.direction)&&r.direction>=0&&r.direction<6&&Number.isInteger(r.seed)&&r.seed>=0&&r.seed<=4294967295&&c&&Object.hasOwn(profiles,c.mode)&&typeof c.protect==='boolean'
+  &&[2000,1000,600,320,120,40].includes(c.grit)&&[['rpm',1,12],['pressure',0,100],['orbit',0,100],['passes',1,3]].every(([k,a,b])=>Number.isInteger(c[k])&&c[k]>=a&&c[k]<=b)
+  &&Array.isArray(r.ops)&&r.ops.length>=1&&r.ops.length<=12&&new Set(r.ops.map(o=>o.id)).size===r.ops.length
+  &&r.ops.every(o=>Number.isInteger(o.id)&&o.id>=0&&o.id<48&&Number.isFinite(o.a)&&Math.abs(o.a)<=1&&Number.isFinite(o.phase)&&Math.abs(o.phase)<=7&&Number.isInteger(o.seed)&&o.seed>=0&&o.seed<=4294967295&&typeof o.lock==='boolean')}
+// Why a formula can't be used, in plain words. Empty string means it is fine.
+function formulaProblem(f){
+  if(!f||typeof f!=='object'||f.schema!=='orbital-formula/2')return 'This is not an ORBITAL formula. Export one from KEEP in the app.';
+  if(!(f.engine===ENGINE_ID||(f.engine===V9_ENGINE_ID&&f.recipe?.version===9)))return 'This formula was made by a different engine and cannot be replayed exactly.';
+  if(!valid(f.recipe)||typeof f.name!=='string'||!f.source||!/^[a-f0-9]{64}$/.test(f.source.sha256)||!Number.isInteger(f.source.width)||!Number.isInteger(f.source.height)||f.source.width<=0||f.source.height<=0||!Array.isArray(f.trail))return 'This formula file is damaged or incomplete.';
+  if(f.guard!==undefined&&!validGuard(f.guard))return 'This formula has damaged Text Guard settings.';
+  if(f.print!==undefined&&!validPrint(f.print))return 'This formula has a damaged look fingerprint.';
+  return ''}
+function validateFormula(f){return formulaProblem(f)===''}
+function signatureCanonical(v){if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(signatureCanonical).join(',')+']';
+  return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+signatureCanonical(v[k])).join(',')+'}'}
+function signaturePayload(f){const p=formulaProblem(f);if(p)throw Error(p);return signatureCanonical(f)}
+function lookPayload(f){const p=formulaProblem(f);if(p)throw Error(p);return signatureCanonical({engine:f.engine,recipe:f.recipe})}
+// Can this instrument run this formula this way? Throws a plain sentence if not.
+function authorizeSignature(f,instrument,mode='as-kept',guard='off'){const p=formulaProblem(f);if(p)throw Error(p);
+  if(mode==='matched'&&!validPrint(f.print))throw Error('MATCHED needs a look fingerprint. REPRODUCE this formula once on its original image, then KEEP.');
+  if(instrument==='motion'){
+    if(f.recipe.version!==10)throw Error('Motion takes formulas from this engine (recipe v10) only. Open it in the app, REPRODUCE, KEEP and export again.');
+    if(mode!=='as-kept')throw Error('Motion runs AS KEPT only.');
+    if(guard!=='off'||(f.guard&&f.guard.mode!=='off'))throw Error('This formula has Text Guard on. Motion does not guard text yet; keep a copy with Text Guard OFF.')}
+  return f}
+
 // ORBITAL v0.22 app layer (studio layout + direction lock + text guard + look match). Kernel: v9 path pixel-identical to v8; v10 path = phase 2 (capped speckle, weighted analog, contrast floor).
 const $=id=>document.getElementById(id);
 const DIRECTIONS=['Pigment','Silver','Warmth','Atmosphere','Engraving','Matte'];
@@ -720,10 +752,6 @@ if(matchMedia('(max-width:900px)').matches){$('quality').value='field';$('quick'
 function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 $('save').onclick=()=>download(new Blob([JSON.stringify(recipes[selected],null,2)],{type:'application/json'}),'orbital-recipe.json');
 $('load').onclick=()=>$('recipefile').click();
-function valid(r){let c=r?.controls;return (r?.version===9||r?.version===10)&&Number.isInteger(r.direction)&&r.direction>=0&&r.direction<6&&Number.isInteger(r.seed)&&r.seed>=0&&r.seed<=4294967295&&c&&Object.hasOwn(profiles,c.mode)&&typeof c.protect==='boolean'
-  &&[2000,1000,600,320,120,40].includes(c.grit)&&[['rpm',1,12],['pressure',0,100],['orbit',0,100],['passes',1,3]].every(([k,a,b])=>Number.isInteger(c[k])&&c[k]>=a&&c[k]<=b)
-  &&Array.isArray(r.ops)&&r.ops.length>=1&&r.ops.length<=12&&new Set(r.ops.map(o=>o.id)).size===r.ops.length
-  &&r.ops.every(o=>Number.isInteger(o.id)&&o.id>=0&&o.id<48&&Number.isFinite(o.a)&&Math.abs(o.a)<=1&&Number.isFinite(o.phase)&&Math.abs(o.phase)<=7&&Number.isInteger(o.seed)&&o.seed>=0&&o.seed<=4294967295&&typeof o.lock==='boolean')}
 const OLD_MSG='Made with v0.17 or earlier. Open it in boneyard/orbital-v0.17.html.';
 $('recipefile').onchange=async()=>{try{if(!source)throw Error('Load a source image first.');let r=JSON.parse(await $('recipefile').files[0].text());
   if(r?.version>=1&&r.version<=8)throw Error(OLD_MSG);if(!valid(r))throw Error('Invalid recipe');await batch(null,r)}catch(e){status(e.message)}finally{$('recipefile').value=''}};
@@ -741,7 +769,6 @@ async function digest(bytes){if(!crypto.subtle)throw Error('SHA-256 requires HTT
 async function fingerprint(c){return {width:c.width,height:c.height,sha256:await digest(pixelsOf(c))}}
 function record(type,data){trail.push({type,at:new Date().toISOString(),...copy(data)})}
 function newNode(rec,parent,kind){let n={id:crypto.getRandomValues(new Uint32Array(4)).join('-'),parent:parent?.id||null,kind,recipe:copy(rec)};trail.push({type:'candidate',...copy(n)});return n}
-function validateFormula(f){return f?.schema==='orbital-formula/2'&&(f.engine===ENGINE_ID||(f.engine===V9_ENGINE_ID&&f.recipe?.version===9))&&valid(f.recipe)&&typeof f.name==='string'&&f.source&&/^[a-f0-9]{64}$/.test(f.source.sha256)&&Number.isInteger(f.source.width)&&Number.isInteger(f.source.height)&&Array.isArray(f.trail)&&(f.guard===undefined||validGuard(f.guard))&&(f.print===undefined||validPrint(f.print))}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify([...library,...rejected]));return true}catch(e){return false}}
 function loadLibrary(){try{let raw=JSON.parse(localStorage.getItem(KEY)||'[]');library=raw.filter(validateFormula);rejected=raw.filter(f=>!validateFormula(f))}catch(e){library=[];rejected=[]}
   let old=0;try{old=(JSON.parse(localStorage.getItem(OLD_KEY)||'[]')||[]).length}catch(e){}return old}
@@ -784,7 +811,9 @@ document.addEventListener('click',closeMenu);
 function renameFormula(i){if(busy)return;let f=library[i];if(!f)return;let n=prompt('Formula name',f.name);
   if(n&&n.trim()){f.name=n.trim().slice(0,100);let ok=persist();refreshLibrary();selectFormula(i);status(ok?'Renamed.':'Renamed in memory only. Export formulas as a backup.')}}
 function deleteFormula(i){if(busy||!library[i]||!confirm('Remove this formula from this browser? Exported copies are unaffected.'))return;library.splice(i,1);let ok=persist();refreshLibrary();status(ok?'Removed from this browser.':'Removed in memory only.')}
-function signatureDetail(){const f=library[$('formulaList').value];$('signatureDetail').textContent=f?f.name+' · '+f.trail.filter(e=>e.type==='select').length+' recorded selections · source '+f.source.width+' × '+f.source.height:'Select a kept finish.'}
+async function signatureDetail(){const f=library[$('formulaList').value],el=$('signatureDetail');el.textContent=f?f.name+' · '+f.trail.filter(e=>e.type==='select').length+' recorded selections · source '+f.source.width+' × '+f.source.height:'Select a kept finish.';
+  if(!f)return;try{const look=await digest(new TextEncoder().encode(lookPayload(f))),rec=await digest(new TextEncoder().encode(signaturePayload(f)));
+    if(library[$('formulaList').value]===f){el.textContent+=' · look ID '+look.slice(0,12);el.title='Look ID '+look+'\nRecord ID '+rec+'\nThe look ID stays the same when you rename it. The record ID covers the whole file.'}}catch(e){}}
 $('oldNote').textContent=oldCount?`${oldCount} formula(s) from v0.17 or earlier are untouched in this browser. Open boneyard/orbital-v0.17.html to use them.`:'';
 $('signatureKeep').onclick=()=>{if(selected<0||busy){status('Select a finish first.');return}captureFormula()};
 $('signatureSearch').oninput=refreshSignature;
@@ -1013,7 +1042,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 // Uses these app pieces. If any goes missing in a later build, the tab says so instead of half working.
 (()=>{
 const NEEDS={$:typeof $,library:typeof library,pool:typeof pool,canvas:typeof canvas,copy:typeof copy,download:typeof download,state:typeof state,
-  validateFormula:typeof validateFormula,validPrint:typeof validPrint,fitRecipe:typeof fitRecipe,matchProxy:typeof matchProxy,detectTextScaled:typeof detectTextScaled,JSZip:typeof JSZip};
+  validateFormula:typeof validateFormula,formulaProblem:typeof formulaProblem,authorizeSignature:typeof authorizeSignature,lookPayload:typeof lookPayload,signaturePayload:typeof signaturePayload,validPrint:typeof validPrint,fitRecipe:typeof fitRecipe,matchProxy:typeof matchProxy,detectTextScaled:typeof detectTextScaled,JSZip:typeof JSZip};
 const missing=Object.keys(NEEDS).filter(k=>NEEDS[k]==='undefined');
 const stats={renders:0,reused:0};window.ORBITAL_BATCH={missing,stats};
 const el=id=>document.getElementById('bs'+id),say=s=>el('Status').textContent=s;
@@ -1038,7 +1067,7 @@ function lock(on){running=on;busy=on;if(on)cancelled=false;state();$('cancel').h
 
 document.querySelector('.decktabs [data-tab="batch"]')?.addEventListener('click',()=>{if(!running)refresh()});
 el('Formula').onchange=el('Mode').onchange=el('Guard').onchange=()=>{results.clear();invalidate()};
-el('Import').onchange=async()=>{try{const f=JSON.parse(await el('Import').files[0].text());if(!validateFormula(f))throw Error('Not a formula this engine can replay.');
+el('Import').onchange=async()=>{try{const f=JSON.parse(await el('Import').files[0].text());const why=formulaProblem(f);if(why)throw Error(why);
   imported=f;refresh();el('Formula').value='import';results.clear();invalidate();say('Formula loaded: '+f.name)}catch(e){say(e.message)}};
 
 // Read the central directory ourselves first: refuse unsafe paths, encryption, split archives and zip bombs before JSZip touches it.
@@ -1087,8 +1116,8 @@ async function transform(e,f,mode,guard){
 
 function check(){if(busy&&!running)throw Error('Finish the current ORBITAL operation first.');const f=formula();
   if(!zip)throw Error('Choose a ZIP first.');if(!selected().length)throw Error('No images ticked.');
-  if(!f||!validateFormula(f))throw Error('Choose a kept formula or import one.');
-  if(el('Mode').value==='matched'&&!validPrint(f.print))throw Error('MATCHED needs a look fingerprint. REPRODUCE this formula once on its original image.');
+  if(!f)throw Error('Choose a kept formula or import one.');
+  authorizeSignature(f,'batch',el('Mode').value,el('Guard').value);
   config=JSON.stringify([f.engine,f.recipe,f.print||null,el('Mode').value,el('Guard').value]);return f}
 
 async function tile(e,v){const d=document.createElement('figure'),pair=document.createElement('div');
@@ -1116,8 +1145,8 @@ el('Run').onclick=async()=>{try{const f=check();if(!approved)return;lock(true);p
     say(`Done. ${n('processed')} finished, ${n('preserved')} left alone, ${n('failed')} failed (originals kept).`)}
   catch(e){output=null;say(e.message)}finally{if(running)lock(false)}};
 el('Export').onclick=()=>{if(output)download(output,filename.replace(/\.zip$/i,'')+'-ORBITAL.zip')};
-el('Receipt').onclick=()=>{const f=formula(),[,,,mode,guard]=JSON.parse(config);
-  download(new Blob([JSON.stringify({tool:'orbital-batch-browser',engine:f.engine,formula:f.name,mode,guard,proof:false,files:rows},null,2)],{type:'application/json'}),filename.replace(/\.zip$/i,'')+'-ORBITAL.zip.json')};
+el('Receipt').onclick=async()=>{const f=formula(),[,,,mode,guard]=JSON.parse(config),enc=x=>new TextEncoder().encode(x);
+  download(new Blob([JSON.stringify({tool:'orbital-batch-browser',look_id:await hash(enc(lookPayload(f))),signature_id:await hash(enc(signaturePayload(f))),engine:f.engine,formula:f.name,mode,guard,proof:false,files:rows},null,2)],{type:'application/json'}),filename.replace(/\.zip$/i,'')+'-ORBITAL.zip.json')};
 refresh();say('Choose a ZIP and a formula.');
 })();
 
