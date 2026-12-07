@@ -1,0 +1,1334 @@
+{
+  "signature_id": "a694efd15746eb128da03ca7ac1678875b76d551de86c65a050ff06feee7272d",
+  "engine": "c719488e7f5074bdaa2730cd674b8d6923995132c3b8efccde1b8a98796f2bdd",
+  "formula": "bmacBLUEbuzz",
+  "mode": "as-kept",
+  "guard": "off",
+  "proof": true,
+  "files": [
+    {
+      "path": "android/app/src/main/res/drawable/tv_banner.png",
+      "status": "preserved",
+      "source": "c2da93e81cf79464a5ed673be74baa881f6c19a1461e7835f580df3268e1ae4f",
+      "output": "c2da93e81cf79464a5ed673be74baa881f6c19a1461e7835f580df3268e1ae4f",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "docs/assets/amber.jpg",
+      "status": "processed",
+      "source": "60b569e7e5847802bc20a4737bb943a663273426ebb79639bc8e6afea8d778a4",
+      "output": "94dafd34955ba5d5b5da9bd6044e299ffd1605e105e1483907294ddcbc178c07",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/brewery.jpg",
+      "status": "preserved",
+      "source": "7d7e434ff0b5c120ed496def5e6feb9cfffc186a9b190c7a22ea61b7f016f97a",
+      "output": "7d7e434ff0b5c120ed496def5e6feb9cfffc186a9b190c7a22ea61b7f016f97a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "docs/assets/dark.jpg",
+      "status": "preserved",
+      "source": "5ea28ad0fcdb88da8934fd95d060c08de4ba5e8d737641defc86914dd600cdb5",
+      "output": "5ea28ad0fcdb88da8934fd95d060c08de4ba5e8d737641defc86914dd600cdb5",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "docs/assets/flight.jpg",
+      "status": "preserved",
+      "source": "59018f19c91a6e58a53963d48160cab169342d260c8f6db2e9b6846936b4a66a",
+      "output": "59018f19c91a6e58a53963d48160cab169342d260c8f6db2e9b6846936b4a66a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "docs/assets/hazy.jpg",
+      "status": "preserved",
+      "source": "2c45a93249525fa068f7dfc00304ab18e6a2f7a01a6e1bf88a5dbea75491f41e",
+      "output": "2c45a93249525fa068f7dfc00304ab18e6a2f7a01a6e1bf88a5dbea75491f41e",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "docs/assets/pilsner.jpg",
+      "status": "preserved",
+      "source": "e5f2885fa1e625fa2072f86ec0486425d3c5f7000d8fff635d4e01016600d102",
+      "output": "e5f2885fa1e625fa2072f86ec0486425d3c5f7000d8fff635d4e01016600d102",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "docs/assets/taproom-hero.jpg",
+      "status": "preserved",
+      "source": "bcda7f80138dfc0b65573f9fd182e2cf7db53bbf67741699ce83ee8be693a097",
+      "output": "bcda7f80138dfc0b65573f9fd182e2cf7db53bbf67741699ce83ee8be693a097",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/amber.jpg",
+      "status": "preserved",
+      "source": "60b569e7e5847802bc20a4737bb943a663273426ebb79639bc8e6afea8d778a4",
+      "output": "60b569e7e5847802bc20a4737bb943a663273426ebb79639bc8e6afea8d778a4",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/amber.svg",
+      "status": "preserved",
+      "source": "43d2dccb73160f800f60807b4d53eae7ce084d2c39207807deeb28f1614c8a4d",
+      "output": "43d2dccb73160f800f60807b4d53eae7ce084d2c39207807deeb28f1614c8a4d",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/apple.jpg",
+      "status": "preserved",
+      "source": "45db5a4043f2d59313d6ae9ddf36b64b089b6aebb13752fb51692e5144026311",
+      "output": "45db5a4043f2d59313d6ae9ddf36b64b089b6aebb13752fb51692e5144026311",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/apple.svg",
+      "status": "preserved",
+      "source": "48fcd2b411361ce06b7b6ffaf525c17a2e43550846f73253ad2aac85586dd2bb",
+      "output": "48fcd2b411361ce06b7b6ffaf525c17a2e43550846f73253ad2aac85586dd2bb",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/banana.jpg",
+      "status": "preserved",
+      "source": "9ace299733f1c4343fae233a80336fa2bc30f08f6826da5cc8b69cc3b4a066de",
+      "output": "9ace299733f1c4343fae233a80336fa2bc30f08f6826da5cc8b69cc3b4a066de",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/barleyfield.jpg",
+      "status": "preserved",
+      "source": "437a36bb1de0e36190681dbb7db0449253e77393a6ec7582771051b623fc60e7",
+      "output": "437a36bb1de0e36190681dbb7db0449253e77393a6ec7582771051b623fc60e7",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/barrel.jpg",
+      "status": "preserved",
+      "source": "5408c981b23ede2b16a0abafdc549034eddd78c7231f2cb09ccf74271dd0bfce",
+      "output": "5408c981b23ede2b16a0abafdc549034eddd78c7231f2cb09ccf74271dd0bfce",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/barrel.svg",
+      "status": "preserved",
+      "source": "16dd77ece4030126706665c78666121e52c72267ad24a77cb7fee238b416e978",
+      "output": "16dd77ece4030126706665c78666121e52c72267ad24a77cb7fee238b416e978",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/blossom.jpg",
+      "status": "preserved",
+      "source": "ed2275a7a2a570223d95c60cf266cca09f4c95e9bdc5f89dd497c77d1065e67a",
+      "output": "ed2275a7a2a570223d95c60cf266cca09f4c95e9bdc5f89dd497c77d1065e67a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/book.jpg",
+      "status": "processed",
+      "source": "26af291e2c1b160dadf75077d765a11b272223a7c26e0532bdcf8e8fc7cf6a8b",
+      "output": "8c832c66777dab1d642a3bfc301aa43f43807efdec45dc8ab025e766b0e3ada3",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/book.svg",
+      "status": "preserved",
+      "source": "d6c1e17f3055f2dee8c455f2952d4d0c7b3223681cdcfefd174f06a4a8851fa6",
+      "output": "d6c1e17f3055f2dee8c455f2952d4d0c7b3223681cdcfefd174f06a4a8851fa6",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/bottle.jpg",
+      "status": "preserved",
+      "source": "152c9d4d894a9ac798f1eb54baf01a4d125581767a3291a18d09da278ea9fc39",
+      "output": "152c9d4d894a9ac798f1eb54baf01a4d125581767a3291a18d09da278ea9fc39",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/bottle.svg",
+      "status": "preserved",
+      "source": "22621496983fbe43cdf12c1e44da03ad7468194f431f423da473440de6b49b5a",
+      "output": "22621496983fbe43cdf12c1e44da03ad7468194f431f423da473440de6b49b5a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/bread.jpg",
+      "status": "preserved",
+      "source": "dc8343c20ef6778f95d66a7e840208d0e7c7358d8ef7a71e07dedbf13252c116",
+      "output": "dc8343c20ef6778f95d66a7e840208d0e7c7358d8ef7a71e07dedbf13252c116",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/brewery.jpg",
+      "status": "preserved",
+      "source": "7d7e434ff0b5c120ed496def5e6feb9cfffc186a9b190c7a22ea61b7f016f97a",
+      "output": "7d7e434ff0b5c120ed496def5e6feb9cfffc186a9b190c7a22ea61b7f016f97a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/can.jpg",
+      "status": "preserved",
+      "source": "d71cea132b7dc85263a633705badc1157a0d2985440650cec5549af1ed12f4a2",
+      "output": "d71cea132b7dc85263a633705badc1157a0d2985440650cec5549af1ed12f4a2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/can.svg",
+      "status": "preserved",
+      "source": "faf4e3bcb062e77d28e55363df0bcf80c7ef80210354d91a9519884b73be6505",
+      "output": "faf4e3bcb062e77d28e55363df0bcf80c7ef80210354d91a9519884b73be6505",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/cask.jpg",
+      "status": "preserved",
+      "source": "4e8757fe26a6bef89b52e974740f158726fa550d57aaa7f029487726b62d17c5",
+      "output": "4e8757fe26a6bef89b52e974740f158726fa550d57aaa7f029487726b62d17c5",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/clove.jpg",
+      "status": "preserved",
+      "source": "fad74747cfcd1f1d4439d36f25c1080750b5f3323b97e63f7ee0cd30f7eab28d",
+      "output": "fad74747cfcd1f1d4439d36f25c1080750b5f3323b97e63f7ee0cd30f7eab28d",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/copper.jpg",
+      "status": "preserved",
+      "source": "383d679c240df6ea83ece070c8d6fe1d35aac4782a4779e162c1255ec3596264",
+      "output": "383d679c240df6ea83ece070c8d6fe1d35aac4782a4779e162c1255ec3596264",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/coriander.jpg",
+      "status": "preserved",
+      "source": "9781d853c323fe5833dd6b39b7818fd5acf12e31e00e77b2632710804c505cc7",
+      "output": "9781d853c323fe5833dd6b39b7818fd5acf12e31e00e77b2632710804c505cc7",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/coriander.svg",
+      "status": "preserved",
+      "source": "2e0c13616237d2b7535b1b66b88a5161e5f9a52752fec554edf8e7bb3d1dcb16",
+      "output": "2e0c13616237d2b7535b1b66b88a5161e5f9a52752fec554edf8e7bb3d1dcb16",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/corn.jpg",
+      "status": "preserved",
+      "source": "700166904916b728b365f26ee874e9aacdedefb736b01de7d99e9342ca342924",
+      "output": "700166904916b728b365f26ee874e9aacdedefb736b01de7d99e9342ca342924",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/corn.svg",
+      "status": "preserved",
+      "source": "e38da0449d7cad30411518928f69b6fbc5b6bb6723280c7f8346b8925a75f30e",
+      "output": "e38da0449d7cad30411518928f69b6fbc5b6bb6723280c7f8346b8925a75f30e",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/crystalmalt.jpg",
+      "status": "preserved",
+      "source": "7d8f74d1852711d875fb9e9272abd6932527763c9eaf1109d085e71e269534dd",
+      "output": "7d8f74d1852711d875fb9e9272abd6932527763c9eaf1109d085e71e269534dd",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/dark.jpg",
+      "status": "preserved",
+      "source": "5ea28ad0fcdb88da8934fd95d060c08de4ba5e8d737641defc86914dd600cdb5",
+      "output": "5ea28ad0fcdb88da8934fd95d060c08de4ba5e8d737641defc86914dd600cdb5",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/dark.svg",
+      "status": "preserved",
+      "source": "6a8490c1cde2821adcc095a92ec62feb494bc73b9c522ce7f3f559cb3d06b232",
+      "output": "6a8490c1cde2821adcc095a92ec62feb494bc73b9c522ce7f3f559cb3d06b232",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/filter.jpg",
+      "status": "preserved",
+      "source": "93e9ff7f20a6f5fc53ad9d67922c9b858fbbb1436060402d2c052a71c046caf2",
+      "output": "93e9ff7f20a6f5fc53ad9d67922c9b858fbbb1436060402d2c052a71c046caf2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/filter.svg",
+      "status": "preserved",
+      "source": "45701dde6cc825c8512091b7269d4916fb306b3edeb9086d93c0dead8d356fd2",
+      "output": "45701dde6cc825c8512091b7269d4916fb306b3edeb9086d93c0dead8d356fd2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/flask.jpg",
+      "status": "processed",
+      "source": "517ba2958eef337eae6790a1be79387cd4bc9d7ad5d75c28dd6b6359dae0d1ab",
+      "output": "45283594ca41477e75c34b4dd549a2cf51f465abf5e4604b268b3e5d614aa821",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/flight.jpg",
+      "status": "preserved",
+      "source": "59018f19c91a6e58a53963d48160cab169342d260c8f6db2e9b6846936b4a66a",
+      "output": "59018f19c91a6e58a53963d48160cab169342d260c8f6db2e9b6846936b4a66a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/foam.jpg",
+      "status": "preserved",
+      "source": "cf82467848f3e67676d338beaf6f0d9423e1c45bb446477f2a6d75c13244a2d7",
+      "output": "cf82467848f3e67676d338beaf6f0d9423e1c45bb446477f2a6d75c13244a2d7",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/foam.svg",
+      "status": "preserved",
+      "source": "d08a6d1f4f0ab55bf2f251510b398e0b48b874fde344591e53724a106a904d86",
+      "output": "d08a6d1f4f0ab55bf2f251510b398e0b48b874fde344591e53724a106a904d86",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/fruit.jpg",
+      "status": "preserved",
+      "source": "9352cfa6395cf1c622d7cb0bd97dc0cfe2aeed4b2ece76c6678e097dfcb7c3f6",
+      "output": "9352cfa6395cf1c622d7cb0bd97dc0cfe2aeed4b2ece76c6678e097dfcb7c3f6",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/fruit.svg",
+      "status": "preserved",
+      "source": "1d6d79f7c82e64236e6e79a6efafad58ee32e7606942eaae3dadfd854a8dbb89",
+      "output": "1d6d79f7c82e64236e6e79a6efafad58ee32e7606942eaae3dadfd854a8dbb89",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/gauge.jpg",
+      "status": "preserved",
+      "source": "a2cbc981fcd13442c8f8ae0abec771e1fe8d87e1c367cfba7d78478e06d6a522",
+      "output": "a2cbc981fcd13442c8f8ae0abec771e1fe8d87e1c367cfba7d78478e06d6a522",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/gauge.svg",
+      "status": "preserved",
+      "source": "cc236b01a0d384eadb772ac4c1a592a4f75eb40065a28910f230d451d34dcad0",
+      "output": "cc236b01a0d384eadb772ac4c1a592a4f75eb40065a28910f230d451d34dcad0",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/glass.jpg",
+      "status": "preserved",
+      "source": "78c3f68cf083fc1a097de7a12f530b42c301f891da1e93d556bf3c2aca287214",
+      "output": "78c3f68cf083fc1a097de7a12f530b42c301f891da1e93d556bf3c2aca287214",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/glass.svg",
+      "status": "preserved",
+      "source": "49d40fce26cd5c2eb4bdb79776988d23f423c8eb9c2a41ff26ab6380ce07f1aa",
+      "output": "49d40fce26cd5c2eb4bdb79776988d23f423c8eb9c2a41ff26ab6380ce07f1aa",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/grain.jpg",
+      "status": "preserved",
+      "source": "5bdcb73b71dcafa7faecaf3f81e4d004d3a6ecdc00324b063442c537acd1465c",
+      "output": "5bdcb73b71dcafa7faecaf3f81e4d004d3a6ecdc00324b063442c537acd1465c",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/grain.svg",
+      "status": "preserved",
+      "source": "927caa72c620c81c303db75bffc4539e496b7673cd7fe9ca3ab6ed4b16a611ff",
+      "output": "927caa72c620c81c303db75bffc4539e496b7673cd7fe9ca3ab6ed4b16a611ff",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/grapefruit.jpg",
+      "status": "preserved",
+      "source": "5cbe31e6113cd2fc3483f9d06df53146b264fe0314e534e53b99add5c40ea7fc",
+      "output": "5cbe31e6113cd2fc3483f9d06df53146b264fe0314e534e53b99add5c40ea7fc",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/growler.jpg",
+      "status": "preserved",
+      "source": "fc361f9003c93d3235570add1bbfdedecb31c9b7b7f86444609532374b1e7226",
+      "output": "fc361f9003c93d3235570add1bbfdedecb31c9b7b7f86444609532374b1e7226",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/hazy.jpg",
+      "status": "preserved",
+      "source": "2c45a93249525fa068f7dfc00304ab18e6a2f7a01a6e1bf88a5dbea75491f41e",
+      "output": "2c45a93249525fa068f7dfc00304ab18e6a2f7a01a6e1bf88a5dbea75491f41e",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/hazy.svg",
+      "status": "preserved",
+      "source": "4b3e809f325908a3e527e0d5130b52a5dba2177e0e2ca87aab6a0a1cfd3c2467",
+      "output": "4b3e809f325908a3e527e0d5130b52a5dba2177e0e2ca87aab6a0a1cfd3c2467",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/history.jpg",
+      "status": "preserved",
+      "source": "3b721dfe54c230e9d6a2b243c7906f71dd8f549bd0892a592468ec11d69ae801",
+      "output": "3b721dfe54c230e9d6a2b243c7906f71dd8f549bd0892a592468ec11d69ae801",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/history.svg",
+      "status": "preserved",
+      "source": "27bcc2b8aa8b4e57d2733eafb3b753eecd884b496a8bd2060b664b985ad32cd2",
+      "output": "27bcc2b8aa8b4e57d2733eafb3b753eecd884b496a8bd2060b664b985ad32cd2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/hopfield.jpg",
+      "status": "preserved",
+      "source": "3d275506465375620233b04c35f1c5c3389ade2a8ee1098c4518529941777bf1",
+      "output": "3d275506465375620233b04c35f1c5c3389ade2a8ee1098c4518529941777bf1",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/hops.jpg",
+      "status": "preserved",
+      "source": "8c0acd78b06466b95ddd9dc1c42a27afcc8f45f1e05865d9410efd58d256a7e4",
+      "output": "8c0acd78b06466b95ddd9dc1c42a27afcc8f45f1e05865d9410efd58d256a7e4",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/hops.svg",
+      "status": "preserved",
+      "source": "8afd33ebe598fc0c226a9c5f230d81a32c5aa1b0c66783b6b211d15f630f5fe8",
+      "output": "8afd33ebe598fc0c226a9c5f230d81a32c5aa1b0c66783b6b211d15f630f5fe8",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/hopvine.jpg",
+      "status": "processed",
+      "source": "07045fab00fbb0f3cff408ce2e2ffc205c1b877055c1135cabe91b3828300eaa",
+      "output": "cdeeaa835a2d3b08f2c543454bfc27a5125f4e637c7833f95027de5ec90463c5",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/hopvine.svg",
+      "status": "preserved",
+      "source": "00be5c8b45d5367a25e43f087d2ae1c2cd5535e4f9f868dffdc4c7e0fe41c5cd",
+      "output": "00be5c8b45d5367a25e43f087d2ae1c2cd5535e4f9f868dffdc4c7e0fe41c5cd",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/ice.jpg",
+      "status": "preserved",
+      "source": "536db06d00e7d3e4716bde284584cdca590bcca434f06bcd42becedbe6a76362",
+      "output": "536db06d00e7d3e4716bde284584cdca590bcca434f06bcd42becedbe6a76362",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/ice.svg",
+      "status": "preserved",
+      "source": "d0c29d1388067f7f54232eb42b6002b47a8da94e86254cf5386531be91797780",
+      "output": "d0c29d1388067f7f54232eb42b6002b47a8da94e86254cf5386531be91797780",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/keg.jpg",
+      "status": "preserved",
+      "source": "212193cf3988c64b988e859c41bf73b037763c7ee8348910162bfb96eaa06946",
+      "output": "212193cf3988c64b988e859c41bf73b037763c7ee8348910162bfb96eaa06946",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/keg.svg",
+      "status": "preserved",
+      "source": "6a43e7dc44910d5f4ae7a68864194caaed6502ea3ff598ed47241cad1deba203",
+      "output": "6a43e7dc44910d5f4ae7a68864194caaed6502ea3ff598ed47241cad1deba203",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/kettle.jpg",
+      "status": "preserved",
+      "source": "b7bdd661252472311b14780b840d232453525f155b14f1505afc2d692fdc72c8",
+      "output": "b7bdd661252472311b14780b840d232453525f155b14f1505afc2d692fdc72c8",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/kettle.svg",
+      "status": "preserved",
+      "source": "12251ad2d83938fd241022d26b40dc90d5108c83976153386630f3eb546a585d",
+      "output": "12251ad2d83938fd241022d26b40dc90d5108c83976153386630f3eb546a585d",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/krausen.jpg",
+      "status": "preserved",
+      "source": "d37adbf695057bab3059dff96e08dd600af1cfbd9877aee43c9f38224b904fda",
+      "output": "d37adbf695057bab3059dff96e08dd600af1cfbd9877aee43c9f38224b904fda",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/krausen.svg",
+      "status": "preserved",
+      "source": "277e15ec07409a159297fec352b4b8d9fbee898d628b3d9d54c73bfa9bad30f1",
+      "output": "277e15ec07409a159297fec352b4b8d9fbee898d628b3d9d54c73bfa9bad30f1",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/mash.jpg",
+      "status": "preserved",
+      "source": "dfdb7678ec3d76983689e2fe8f0c947b8d1bf86b33250e14e72db5c71eafdcb9",
+      "output": "dfdb7678ec3d76983689e2fe8f0c947b8d1bf86b33250e14e72db5c71eafdcb9",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/mash.svg",
+      "status": "preserved",
+      "source": "6d3576b47b4c40bfc1a7a2b5c810f07b16fb1ac672d97eb98c4ffd2a94995238",
+      "output": "6d3576b47b4c40bfc1a7a2b5c810f07b16fb1ac672d97eb98c4ffd2a94995238",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/microscope.jpg",
+      "status": "preserved",
+      "source": "e979aefee9b84dcd605628f620564bccc141d1d233fb10c2fe71e5e64cf466df",
+      "output": "e979aefee9b84dcd605628f620564bccc141d1d233fb10c2fe71e5e64cf466df",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/oats.jpg",
+      "status": "preserved",
+      "source": "1ef5a109a6c872f3c6e0140e447985fc7cee65aff55808de66b856acc0a7cd30",
+      "output": "1ef5a109a6c872f3c6e0140e447985fc7cee65aff55808de66b856acc0a7cd30",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/oats.svg",
+      "status": "preserved",
+      "source": "b9fee0dd562e8381624c22c8c3d16894768156c33a98218b4e02f560945723bb",
+      "output": "b9fee0dd562e8381624c22c8c3d16894768156c33a98218b4e02f560945723bb",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/orange.jpg",
+      "status": "preserved",
+      "source": "ce9b610ff88597656eec8d122e0440896225c10770bd782060364d885a42b4d9",
+      "output": "ce9b610ff88597656eec8d122e0440896225c10770bd782060364d885a42b4d9",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/orange.svg",
+      "status": "preserved",
+      "source": "5b098cef0839d733a41d3ad5b9ce71d066b53bf30d254e46b36f7c17ac215286",
+      "output": "5b098cef0839d733a41d3ad5b9ce71d066b53bf30d254e46b36f7c17ac215286",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pellets.jpg",
+      "status": "preserved",
+      "source": "390dba467e9d908c0657676d35d37a51de8c8cea22d3e8ee454df2c92d731b49",
+      "output": "390dba467e9d908c0657676d35d37a51de8c8cea22d3e8ee454df2c92d731b49",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pellets.svg",
+      "status": "preserved",
+      "source": "82474fd1f31d8d40af9ae8f02eb5d09fa8122bacbc20848e9f17264df4d71583",
+      "output": "82474fd1f31d8d40af9ae8f02eb5d09fa8122bacbc20848e9f17264df4d71583",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pilsner.jpg",
+      "status": "preserved",
+      "source": "e5f2885fa1e625fa2072f86ec0486425d3c5f7000d8fff635d4e01016600d102",
+      "output": "e5f2885fa1e625fa2072f86ec0486425d3c5f7000d8fff635d4e01016600d102",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pilsner.svg",
+      "status": "preserved",
+      "source": "5e60a681f12454eae92d96fbc6147f7166b6a937e58468ba8f04bea6bcc4f4fc",
+      "output": "5e60a681f12454eae92d96fbc6147f7166b6a937e58468ba8f04bea6bcc4f4fc",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pine.jpg",
+      "status": "preserved",
+      "source": "8308b5fbb772971c078b1d878cfb2f43f6c15355468834f43c1eaeb98e8b8260",
+      "output": "8308b5fbb772971c078b1d878cfb2f43f6c15355468834f43c1eaeb98e8b8260",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/pineapple.jpg",
+      "status": "preserved",
+      "source": "37e592c9aabce738fbfb4f9bc19600ecb40e0d596a448e1febc81ce15621d7ea",
+      "output": "37e592c9aabce738fbfb4f9bc19600ecb40e0d596a448e1febc81ce15621d7ea",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/raspberry.jpg",
+      "status": "processed",
+      "source": "8d1ac889ad3dea54a250df03d09caf4f0dc495f7b7dd7f7d4c04f14394fc2c40",
+      "output": "3153ac165fe61fc4c73648bfcb2cc9e58724ca373f7bf2f434846b2f4c431399",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/raspberry.svg",
+      "status": "preserved",
+      "source": "20004528374a334a243e2f29f82ea894769c567619063aac2399edc48609bef7",
+      "output": "20004528374a334a243e2f29f82ea894769c567619063aac2399edc48609bef7",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/red.jpg",
+      "status": "preserved",
+      "source": "92e351e857f7d9182a56d72e3fc6f85379b19fc2c96033dd97b1b4454b6114ee",
+      "output": "92e351e857f7d9182a56d72e3fc6f85379b19fc2c96033dd97b1b4454b6114ee",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/red.svg",
+      "status": "preserved",
+      "source": "acc2a0fda9c102c9e20105a04489444d12050c6005005e7e815ab71ab0933d7c",
+      "output": "acc2a0fda9c102c9e20105a04489444d12050c6005005e7e815ab71ab0933d7c",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/rice.jpg",
+      "status": "preserved",
+      "source": "4b679c4a3cf6a55f556a8312677cbe0df2e36f9b44f6a6c5cd19e7190477242c",
+      "output": "4b679c4a3cf6a55f556a8312677cbe0df2e36f9b44f6a6c5cd19e7190477242c",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/rice.svg",
+      "status": "preserved",
+      "source": "274f4b90700d69f6e7e5e2f4ef0689ed51535332eec4d1ebecf8c848ef8b1cd0",
+      "output": "274f4b90700d69f6e7e5e2f4ef0689ed51535332eec4d1ebecf8c848ef8b1cd0",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/roast.jpg",
+      "status": "preserved",
+      "source": "4a74dbecf905e3f1037eab34e04a048c75f75b0f3787003550e0df36bf6d0916",
+      "output": "4a74dbecf905e3f1037eab34e04a048c75f75b0f3787003550e0df36bf6d0916",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/roast.svg",
+      "status": "preserved",
+      "source": "d59ddee6ad0974c6a60ed9a9291c0103d492a0c39a75db537a194dcf05ac447b",
+      "output": "d59ddee6ad0974c6a60ed9a9291c0103d492a0c39a75db537a194dcf05ac447b",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/rye.jpg",
+      "status": "preserved",
+      "source": "113f2829c48ca9b491808ca560ae0413ec0ec0c402ce5bb9c7b94f80b90a5c9e",
+      "output": "113f2829c48ca9b491808ca560ae0413ec0ec0c402ce5bb9c7b94f80b90a5c9e",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/smokedmalt.jpg",
+      "status": "preserved",
+      "source": "ef7300514f61082eb3b98694450da84e9d9ce2e1043ef765b256e1b4de74e93c",
+      "output": "ef7300514f61082eb3b98694450da84e9d9ce2e1043ef765b256e1b4de74e93c",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/spice.jpg",
+      "status": "preserved",
+      "source": "4f0421cfe9b11793ac96c78db82ba7f99f858e0fdb553ff0471452e17f59c916",
+      "output": "4f0421cfe9b11793ac96c78db82ba7f99f858e0fdb553ff0471452e17f59c916",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/spice.svg",
+      "status": "preserved",
+      "source": "09e50506b7c9a73de9ee5d36d0bd911285f56c8dcddf829a426d6909a107e9f2",
+      "output": "09e50506b7c9a73de9ee5d36d0bd911285f56c8dcddf829a426d6909a107e9f2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/sunbottle.jpg",
+      "status": "preserved",
+      "source": "42223d8400144a427dc0de2d4a45191d8d3cca841c4be3fd41cc969ca0795230",
+      "output": "42223d8400144a427dc0de2d4a45191d8d3cca841c4be3fd41cc969ca0795230",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/tank.jpg",
+      "status": "preserved",
+      "source": "a35255dc39d883417655e64a2638b37404a93ec23c310ad2ac2be4f0a16787b6",
+      "output": "a35255dc39d883417655e64a2638b37404a93ec23c310ad2ac2be4f0a16787b6",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/tank.svg",
+      "status": "preserved",
+      "source": "cd9ce76c482c7dee05546ef761bc25bf239932c841f6e1c8cb3a164882eb5a75",
+      "output": "cd9ce76c482c7dee05546ef761bc25bf239932c841f6e1c8cb3a164882eb5a75",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/tap.jpg",
+      "status": "preserved",
+      "source": "278802aca865ce477f91ff074d5b092a777b928c2cf757e6fd4f4b0ff7d19a3a",
+      "output": "278802aca865ce477f91ff074d5b092a777b928c2cf757e6fd4f4b0ff7d19a3a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/tap.svg",
+      "status": "preserved",
+      "source": "3874139ccecc251bc25f400e43ed94dee77d9b2089c8bba1f3f66a6d5e704c53",
+      "output": "3874139ccecc251bc25f400e43ed94dee77d9b2089c8bba1f3f66a6d5e704c53",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/temperature.jpg",
+      "status": "preserved",
+      "source": "fed9a8de479b23db0b58a2bb8d20a5f709b87b693dc886459dce7adcdfd4d1fd",
+      "output": "fed9a8de479b23db0b58a2bb8d20a5f709b87b693dc886459dce7adcdfd4d1fd",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/temperature.svg",
+      "status": "preserved",
+      "source": "3e622c61b29271aa21b8423ddbbcc90c4e86d820fe1ad45f3b26d0c03d5da086",
+      "output": "3e622c61b29271aa21b8423ddbbcc90c4e86d820fe1ad45f3b26d0c03d5da086",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/water.jpg",
+      "status": "preserved",
+      "source": "3d7bbba5cdba0d0075c37c11e5ccebc95fbc427a80095ccca8a166639b042ad4",
+      "output": "3d7bbba5cdba0d0075c37c11e5ccebc95fbc427a80095ccca8a166639b042ad4",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/water.svg",
+      "status": "preserved",
+      "source": "4e31f293e8e705ad45400d4367ece063dc4cb79632e24de5d5e55220ebba09a2",
+      "output": "4e31f293e8e705ad45400d4367ece063dc4cb79632e24de5d5e55220ebba09a2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/wheat.jpg",
+      "status": "preserved",
+      "source": "6436621eb4a8784f006486f84d4f680017e36560e817d50c9ba43f7c0082508a",
+      "output": "6436621eb4a8784f006486f84d4f680017e36560e817d50c9ba43f7c0082508a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/wheat.svg",
+      "status": "preserved",
+      "source": "ad1e0c4b15339655a3bb9678db653f8c8bb0d640c90ae81e63de4e347a678335",
+      "output": "ad1e0c4b15339655a3bb9678db653f8c8bb0d640c90ae81e63de4e347a678335",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/wort.jpg",
+      "status": "processed",
+      "source": "427dbb0a40fecfd504b5ff78784d56698b60b858f54f9d29ed49fc6fb2178a6c",
+      "output": "df68560c812815d491495b3217656b66a5c33c4fccdb2d041637337e915e0ab9",
+      "error": null,
+      "recipe": {
+        "version": 10,
+        "seed": 2241398448,
+        "direction": 1,
+        "controls": {
+          "grit": 600,
+          "rpm": 5,
+          "pressure": 65,
+          "orbit": 55,
+          "passes": 1,
+          "protect": true,
+          "mode": "express"
+        },
+        "ops": [
+          {
+            "id": 31,
+            "a": 0.9971861698897555,
+            "phase": 2.680361616323121,
+            "seed": 195555941,
+            "lock": true
+          },
+          {
+            "id": 7,
+            "a": -0.8609475802630187,
+            "phase": 0.5006954110129374,
+            "seed": 414147167,
+            "lock": false
+          },
+          {
+            "id": 42,
+            "a": -0.6521838384796865,
+            "phase": 5.94126004269984,
+            "seed": 2111604701,
+            "lock": true
+          },
+          {
+            "id": 23,
+            "a": 0.9410366942756809,
+            "phase": 0.23659861844037194,
+            "seed": 3488462542,
+            "lock": false
+          },
+          {
+            "id": 30,
+            "a": 0.9994733746163547,
+            "phase": 1.69875239009751,
+            "seed": 4263165576,
+            "lock": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "visual_assets/wort.svg",
+      "status": "preserved",
+      "source": "5674f0573012b8b9b08dd38b8d32717d9b08c829f5b7d4ae92bf67b23675e66e",
+      "output": "5674f0573012b8b9b08dd38b8d32717d9b08c829f5b7d4ae92bf67b23675e66e",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/yeast.jpg",
+      "status": "preserved",
+      "source": "0c14f85cd2d0cb85476bf89d4391fb54f425c7071e5a5882dd0bfe7a68e9bd15",
+      "output": "0c14f85cd2d0cb85476bf89d4391fb54f425c7071e5a5882dd0bfe7a68e9bd15",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "visual_assets/yeast.svg",
+      "status": "preserved",
+      "source": "a89d54982853857f2b661bd84b36f1663c58cd5a33575031e8db2858d394089a",
+      "output": "a89d54982853857f2b661bd84b36f1663c58cd5a33575031e8db2858d394089a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/001_c4cb0c22b8.jpg",
+      "status": "preserved",
+      "source": "c4cb0c22b898f2379094578d7f17993d0ced321aa03cba522cd4725fac6d93ba",
+      "output": "c4cb0c22b898f2379094578d7f17993d0ced321aa03cba522cd4725fac6d93ba",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/002_83803addbb.jpg",
+      "status": "preserved",
+      "source": "83803addbb25566624a0d1d0ae8fd23e1e1c8ebcc7d701441d7fe628568f24a5",
+      "output": "83803addbb25566624a0d1d0ae8fd23e1e1c8ebcc7d701441d7fe628568f24a5",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/003_35f737cb98.jpg",
+      "status": "preserved",
+      "source": "35f737cb98f29d98c37cb8c096d12db4261f57a280a5f1eb66b8d84fb4b6878a",
+      "output": "35f737cb98f29d98c37cb8c096d12db4261f57a280a5f1eb66b8d84fb4b6878a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/004_4777b0da80.jpg",
+      "status": "preserved",
+      "source": "4777b0da8009bc49ee3b6f6f571728b5ce4dc3783295e949678b9d12451fd321",
+      "output": "4777b0da8009bc49ee3b6f6f571728b5ce4dc3783295e949678b9d12451fd321",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/005_d6a7aa6bdb.jpg",
+      "status": "preserved",
+      "source": "d6a7aa6bdbef050fc2e09bb89b11742fd6a10cbb6a957d7a340e57cdd92b8795",
+      "output": "d6a7aa6bdbef050fc2e09bb89b11742fd6a10cbb6a957d7a340e57cdd92b8795",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/006_54a90a705d.jpg",
+      "status": "preserved",
+      "source": "54a90a705d2a97d40396bc4c1021aea70f2bf2bffccfb07b20fbb3f636149e81",
+      "output": "54a90a705d2a97d40396bc4c1021aea70f2bf2bffccfb07b20fbb3f636149e81",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/007_a70b2b2b1d.jpg",
+      "status": "preserved",
+      "source": "a70b2b2b1d04324a88d9732a1a1297d310e32c69b28881ce7343f85630254d76",
+      "output": "a70b2b2b1d04324a88d9732a1a1297d310e32c69b28881ce7343f85630254d76",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/008_a8b3bb0a89.jpg",
+      "status": "preserved",
+      "source": "a8b3bb0a894aa6095458c406e85c57661831c168bc050e3679b2e63a5887c2d3",
+      "output": "a8b3bb0a894aa6095458c406e85c57661831c168bc050e3679b2e63a5887c2d3",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/009_72afe9b519.jpg",
+      "status": "preserved",
+      "source": "72afe9b5197ab5e3fe7f9bfb4e79af5194bcd0bd69d453c4240202a48fd3a8a8",
+      "output": "72afe9b5197ab5e3fe7f9bfb4e79af5194bcd0bd69d453c4240202a48fd3a8a8",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/010_e3cbb0df66.jpg",
+      "status": "preserved",
+      "source": "e3cbb0df665d246e0cff33ec5eaca3af5cb06b3bf43ee5d1680604481da95e8a",
+      "output": "e3cbb0df665d246e0cff33ec5eaca3af5cb06b3bf43ee5d1680604481da95e8a",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/011_4e224658b0.jpg",
+      "status": "preserved",
+      "source": "4e224658b0716930f44d6573fc0161cac8a534a2f95ea15f33d074239c55c5ed",
+      "output": "4e224658b0716930f44d6573fc0161cac8a534a2f95ea15f33d074239c55c5ed",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/012_3b4b6e72e6.svg",
+      "status": "preserved",
+      "source": "3b4b6e72e6288807b0c8e557a3630d448df4b5a3bcbc049922dcaf703d64602b",
+      "output": "3b4b6e72e6288807b0c8e557a3630d448df4b5a3bcbc049922dcaf703d64602b",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/013_8a59a5db6b.jpg",
+      "status": "preserved",
+      "source": "8a59a5db6b9464d9f6396fd9aca8bde646f9e35c312576938e703c88de018f4f",
+      "output": "8a59a5db6b9464d9f6396fd9aca8bde646f9e35c312576938e703c88de018f4f",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/014_d3c116ffe9.svg",
+      "status": "preserved",
+      "source": "d3c116ffe999dcabe723efa4284c1fc622bfecd83df37f761abfd299b168b3ea",
+      "output": "d3c116ffe999dcabe723efa4284c1fc622bfecd83df37f761abfd299b168b3ea",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/015_c2acfb8469.jpg",
+      "status": "preserved",
+      "source": "c2acfb8469f36cff4505df241509a70d45d5923c1c6d0685667f54f024a02a36",
+      "output": "c2acfb8469f36cff4505df241509a70d45d5923c1c6d0685667f54f024a02a36",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/016_2930f7b2c6.jpg",
+      "status": "preserved",
+      "source": "2930f7b2c63df965155b62ed7f9524724e52a88603db6fee7622d4630a7b76d2",
+      "output": "2930f7b2c63df965155b62ed7f9524724e52a88603db6fee7622d4630a7b76d2",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/017_9224f58ed8.jpg",
+      "status": "preserved",
+      "source": "9224f58ed8297661ba11b55a18f5e0c6c0c27422aa11118907fc563157ff6ff8",
+      "output": "9224f58ed8297661ba11b55a18f5e0c6c0c27422aa11118907fc563157ff6ff8",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "embedded/018_dfa1a096e6.jpg",
+      "status": "preserved",
+      "source": "dfa1a096e68a143944543877d169f1e4f32df99b17d6e9c0a2ef72394f928d63",
+      "output": "dfa1a096e68a143944543877d169f1e4f32df99b17d6e9c0a2ef72394f928d63",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "EMBEDDED_IMAGE_MAP.csv",
+      "status": "preserved",
+      "source": "c982d2a34f948e6bcc41969d04b3332dc336c2479b3407e324cf5c1717d5c9c7",
+      "output": "c982d2a34f948e6bcc41969d04b3332dc336c2479b3407e324cf5c1717d5c9c7",
+      "error": null,
+      "recipe": null
+    },
+    {
+      "path": "README.txt",
+      "status": "preserved",
+      "source": "318608d70958134f095a3da8f6813875c6d4fbc5fd9ed069652d188b72b7d024",
+      "output": "318608d70958134f095a3da8f6813875c6d4fbc5fd9ed069652d188b72b7d024",
+      "error": null,
+      "recipe": null
+    }
+  ]
+}

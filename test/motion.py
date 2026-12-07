@@ -64,7 +64,7 @@ json.dump(dict(f, guard={'mode': 'crisp', 'boxes': []}), open(T / 'guard.json', 
 json.dump(dict(f, recipe=dict(f['recipe'], version=9)), open(T / 'v9.json', 'w')); (T / 'junk.json').write_text('{"name":1}')
 for name, args, word in [('rotated', ('rot.mp4', FORM), 'sideways'), ('variable rate', ('vfr.mp4', FORM), 'Variable'), ('HDR', ('hdr.mp4', FORM), 'HDR'),
                          ('odd size', ('odd.mp4', FORM), 'even'), ('not a video', ('notvideo.mp4', FORM), 'video'), ('guarded formula', ('clip.mp4', T / 'guard.json'), 'Text Guard'),
-                         ('other engine', ('clip.mp4', T / 'alien.json'), 'v10'), ('v9 recipe', ('clip.mp4', T / 'v9.json'), 'v10'), ('not a formula', ('clip.mp4', T / 'junk.json'), 'not an ORBITAL'),
+                         ('other engine', ('clip.mp4', T / 'alien.json'), 'different engine'), ('v9 recipe', ('clip.mp4', T / 'v9.json'), 'v10'), ('not a formula', ('clip.mp4', T / 'junk.json'), 'not an ORBITAL'),
                          ('existing output', ('clip.mp4', FORM, 'out.mp4'), 'already exists'), ('wrong extension', ('clip.mp4', FORM, 'x.mov'), '.mp4')]:
     src, frm = args[0], args[1]; outp = T / (args[2] if len(args) > 2 else 'refused-%s.mp4' % name.replace(' ', '-'))
     r = studio_cli(T / src if isinstance(src, str) else src, frm, outp)

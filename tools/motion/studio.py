@@ -51,10 +51,6 @@ def tool_versions():
     return out
 
 
-def engine_ids():
-    return json.loads(sp.check_output(['node', '-p', "const e=require(process.argv[1]);JSON.stringify([e.ENGINE_ID,e.V9_ENGINE_ID])", str(ROOT / 'engine.cjs')]))
-
-
 def probe(p):
     try:
         return json.loads(sp.check_output(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', str(p)], stderr=sp.PIPE))
@@ -63,17 +59,11 @@ def probe(p):
 
 
 def check_formula(path):
-    try:
-        f = json.loads(pathlib.Path(path).read_text())
-    except (OSError, ValueError):
-        raise Refused('Could not read the formula file.')
-    if f.get('schema') != 'orbital-formula/2' or not isinstance(f.get('recipe'), dict):
-        raise Refused('This is not an ORBITAL formula. Export one from KEEP in the app.')
-    if f.get('engine') != engine_ids()[0] or f['recipe'].get('version') != 10:
-        raise Refused('Motion takes formulas from this engine (recipe v10) only. Open it in the app, REPRODUCE, KEEP and export again.')
-    if (f.get('guard') or {}).get('mode', 'off') != 'off':
-        raise Refused('This formula has Text Guard on. Motion does not guard text yet; keep a copy with Text Guard OFF.')
-    return f
+    """The shared rulebook (src/signature.js) decides, same as the app and batch. Returns the formula and its IDs."""
+    r = sp.run(['node', str(ROOT / 'tools/signature.cjs'), str(path), 'motion'], capture_output=True, text=True)
+    if r.returncode:
+        raise Refused(r.stderr.strip() or 'Formula check failed.')
+    return json.loads(pathlib.Path(path).read_text()), json.loads(r.stdout)
 
 
 def check_video(source):
@@ -135,7 +125,7 @@ def run(source, formula, out, preview=False, raw=False, workers=None, progress=p
         raise Refused('Output folder does not exist.')
     if out.suffix.lower() != ('.png' if preview else '.mp4'):
         raise Refused('Save the preview as .png.' if preview else 'Save the video as .mp4.')
-    f = check_formula(formula)
+    f, ids = check_formula(formula)
     v = check_video(source)
     w, h, rate, n = v['w'], v['h'], v['rate'], v['n']
     nw = max(1, int(workers or os.cpu_count() or 1))
@@ -210,7 +200,7 @@ def run(source, formula, out, preview=False, raw=False, workers=None, progress=p
     took = time.time() - t0
     if not preview:
         receipt = {
-            'tool': TOOL, 'source': source.name, 'source_sha256': digest(source), 'formula': f.get('name'), 'formula_sha256': digest(formula),
+            'tool': TOOL, 'source': source.name, 'source_sha256': digest(source), 'formula': f.get('name'), 'look_id': ids['look_id'], 'signature_id': ids['signature_id'], 'formula_sha256': digest(formula),
             'engine': f['engine'], 'mode': 'AS KEPT', 'frames': n, 'rate': str(rate), 'width': w, 'height': h,
             'settle': None if raw else dict(zip(('t1', 't2', 'kmin'), SETTLE)),
             'engine_frames_sha256': hashes[0], 'output_frames_sha256': hashes[1],

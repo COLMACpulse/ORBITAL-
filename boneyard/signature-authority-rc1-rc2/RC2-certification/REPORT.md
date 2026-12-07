@@ -1,0 +1,2 @@
+# RC2 — Field Authority
+Fresh automated regression: 251/251 reported cases pass (180 equivalence, 40 replay, 9 guard, 10 print, 12 signature); five integrity hashes match. Localhost Chromium navigation explicitly blocked by administrator. Physical device tests not executed. No source changes. Field results CSV is a blank operator record, not evidence of passing. RC1 field checklist remains applicable. Do not promote to certified release or Temporal Authority until field results are returned.

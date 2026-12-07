@@ -1,0 +1,10 @@
+check,device,expected,result,evidence
+STILL import spin keep export,PC,PNG and formula exported,PENDING,
+STILL reproduce,PC,SHA-256 match,PENDING,
+CAMERA permission denial,PC,Graceful error,PENDING,
+CAMERA capture and stop,iPhone,Camera indicator clears,PENDING,
+BATCH proof pause resume export,PC,Archive and receipt,PENDING,
+BATCH matched and guard,PC,Valid fingerprint and protection,PENDING,
+MOTION preview and export,PC,Playable video and receipt,PENDING,
+SIGNATURE transfer,iPhone to PC,Identical signature identity,PENDING,
+SIGNATURE transfer,PC to iPhone,Identical signature identity,PENDING,

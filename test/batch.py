@@ -21,7 +21,7 @@ with sync_playwright() as pw:
         pg.click('.decktabs [data-tab="batch"]'); pg.wait_for_timeout(200)
         r['wired'] = pg.evaluate("ORBITAL_BATCH.missing.length===0"); r['pane_visible'] = pg.is_visible('#bsProof')
         r['no_sideways_scroll'] = pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-        pg.set_input_files('#bsImport', str(F / 'alien.json')); pg.wait_for_timeout(300); r['alien_refused'] = 'can replay' in pg.inner_text('#bsStatus')
+        pg.set_input_files('#bsImport', str(F / 'alien.json')); pg.wait_for_timeout(300); r['alien_refused'] = 'different engine' in pg.inner_text('#bsStatus')
         pg.set_input_files('#bsImport', str(F / 'v10.json')); pg.wait_for_timeout(300); pg.set_input_files('#bsZip', str(F / 'in.zip')); pg.wait_for_timeout(800)
         r['inventory'] = pg.eval_on_selector_all('#bsInventory input', 'e=>e.length') == 14
         pg.select_option('#bsMode', 'matched'); pg.click('#bsProof'); idle(pg); r['matched_needs_print'] = 'fingerprint' in pg.inner_text('#bsStatus')

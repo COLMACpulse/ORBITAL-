@@ -1,0 +1,10 @@
+PASS fingerprint is valid
+PASS same look scores 100 against itself
+PASS fingerprint is deterministic
+PASS identity finish scores below the look
+PASS validPrint rejects junk
+PASS fit returns a v10 recipe in range
+PASS fit keeps seed, direction and treatments
+PASS fit never worse than its start (0.763 -> 0.556)
+PASS fit does not change the input recipe
+PASS fit is deterministic

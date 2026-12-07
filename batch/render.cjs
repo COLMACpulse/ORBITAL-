@@ -4,6 +4,7 @@ const fs=require('fs'),e=require('../engine.cjs');
 (async()=>{
   const [input,output,w,h,formula,guard,mode]=process.argv.slice(2),W=+w,H=+h;
   const f=JSON.parse(fs.readFileSync(formula)),p=new Uint8ClampedArray(fs.readFileSync(input));
+  e.authorizeSignature(f,'batch',mode,guard);
   let r=f.recipe;
   if(mode==='matched'){if(!e.validPrint(f.print))throw Error('MATCHED needs a saved look fingerprint');
     const m=e.matchProxy(p,W,H);r=(await e.fitRecipe(r,f.print,m.px,m.w,m.h,async(p,w,h,r)=>e.processPixels(p,w,h,r))).recipe}

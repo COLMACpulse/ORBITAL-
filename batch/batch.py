@@ -6,14 +6,11 @@ from PIL import Image,ImageOps,ImageDraw,ImageCms
 ROOT=pathlib.Path(__file__).resolve().parent
 sha=lambda b:hashlib.sha256(b).hexdigest()
 p=argparse.ArgumentParser(description='ORBITAL batch: one kept formula over a whole ZIP.');p.add_argument('archive');p.add_argument('formula');p.add_argument('output');p.add_argument('--guard',choices=['off','crisp','original'],default='off');p.add_argument('--mode',choices=['as-kept','matched'],default='as-kept');p.add_argument('--proof',action='store_true',help='finish 6 evenly spaced images only');p.add_argument('--exclude',action='append',default=[]);p.add_argument("--workers",type=int,default=4);a=p.parse_args()
-ENGINE_ID,V9_ENGINE_ID=json.loads(subprocess.check_output(['node','-p',"const e=require(process.argv[1]);JSON.stringify([e.ENGINE_ID,e.V9_ENGINE_ID])",str(ROOT.parent/'engine.cjs')]))
 def stop(msg):print('ORBITAL batch: '+msg,file=sys.stderr);raise SystemExit(2)
-try:f=json.load(open(a.formula))
-except (OSError,ValueError) as e:stop('cannot read formula: %s'%e)
-if f.get('schema')!='orbital-formula/2' or not isinstance(f.get('recipe'),dict):stop('not an ORBITAL formula file')
-v=f['recipe'].get('version')
-if not (f.get('engine')==ENGINE_ID and v in (9,10)) and not (f.get('engine')==V9_ENGINE_ID and v==9):stop('formula was made by a different engine and cannot be replayed exactly')
-if a.mode=='matched' and not f.get('print'):stop('MATCHED needs a look fingerprint. REPRODUCE this formula once in the app on its original image, KEEP it, then export again.')
+# The shared rulebook (src/signature.js) decides, same as the app and Motion Studio.
+chk=subprocess.run(['node',str(ROOT.parent/'tools/signature.cjs'),a.formula,'batch',a.mode,a.guard],capture_output=True,text=True)
+if chk.returncode:stop(chk.stderr.strip() or 'formula check failed')
+ids=json.loads(chk.stdout);f=json.load(open(a.formula))
 assert pathlib.Path(a.archive).resolve()!=pathlib.Path(a.output).resolve(),'Output must differ from source'
 config=pathlib.Path(a.formula).read_bytes()+ (ROOT/'render.cjs').read_bytes()+(ROOT.parent/'engine.cjs').read_bytes()+pathlib.Path(__file__).read_bytes()+str((a.mode,a.guard,Image.__version__)).encode()
 checkpoint=pathlib.Path(a.output+'.cache');checkpoint.mkdir(exist_ok=True)
@@ -64,7 +61,7 @@ with zipfile.ZipFile(a.archive) as z:
 with zipfile.ZipFile(a.output) as z:
  assert z.namelist()==names and z.testzip() is None
  for row in rows:assert sha(z.read(row['path']))==row['output'];assert row['status']=='processed' or row['source']==row['output']
-json.dump(dict(tool='orbital-batch-cli',engine=f['engine'],formula=f['name'],mode=a.mode,guard=a.guard,proof=a.proof,files=rows),open(a.output+'.json','w'),indent=2)
+json.dump(dict(tool='orbital-batch-cli',look_id=ids['look_id'],signature_id=ids['signature_id'],engine=f['engine'],formula=f['name'],mode=a.mode,guard=a.guard,proof=a.proof,files=rows),open(a.output+'.json','w'),indent=2)
 if tiles:
  sheet=Image.new('RGB',(640,220*len(tiles)), '#222222');d=ImageDraw.Draw(sheet)
  for j,(name,b,q) in enumerate(tiles):

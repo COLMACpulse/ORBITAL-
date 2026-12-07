@@ -1,0 +1,9 @@
+PASS detects the letter row (1 box)
+PASS no text on a flat image
+PASS guard off returns the finish unchanged
+PASS no boxes returns the finish unchanged
+PASS original mode keeps source pixels inside the box
+PASS pixels outside the boxes keep the finish
+PASS crisp keeps source detail (src 11.1, crisp 12.3, finish 13.2)
+PASS guard is deterministic
+PASS validGuard accepts good and rejects bad

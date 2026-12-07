@@ -145,10 +145,6 @@ if(matchMedia('(max-width:900px)').matches){$('quality').value='field';$('quick'
 function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 $('save').onclick=()=>download(new Blob([JSON.stringify(recipes[selected],null,2)],{type:'application/json'}),'orbital-recipe.json');
 $('load').onclick=()=>$('recipefile').click();
-function valid(r){let c=r?.controls;return (r?.version===9||r?.version===10)&&Number.isInteger(r.direction)&&r.direction>=0&&r.direction<6&&Number.isInteger(r.seed)&&r.seed>=0&&r.seed<=4294967295&&c&&Object.hasOwn(profiles,c.mode)&&typeof c.protect==='boolean'
-  &&[2000,1000,600,320,120,40].includes(c.grit)&&[['rpm',1,12],['pressure',0,100],['orbit',0,100],['passes',1,3]].every(([k,a,b])=>Number.isInteger(c[k])&&c[k]>=a&&c[k]<=b)
-  &&Array.isArray(r.ops)&&r.ops.length>=1&&r.ops.length<=12&&new Set(r.ops.map(o=>o.id)).size===r.ops.length
-  &&r.ops.every(o=>Number.isInteger(o.id)&&o.id>=0&&o.id<48&&Number.isFinite(o.a)&&Math.abs(o.a)<=1&&Number.isFinite(o.phase)&&Math.abs(o.phase)<=7&&Number.isInteger(o.seed)&&o.seed>=0&&o.seed<=4294967295&&typeof o.lock==='boolean')}
 const OLD_MSG='Made with v0.17 or earlier. Open it in boneyard/orbital-v0.17.html.';
 $('recipefile').onchange=async()=>{try{if(!source)throw Error('Load a source image first.');let r=JSON.parse(await $('recipefile').files[0].text());
   if(r?.version>=1&&r.version<=8)throw Error(OLD_MSG);if(!valid(r))throw Error('Invalid recipe');await batch(null,r)}catch(e){status(e.message)}finally{$('recipefile').value=''}};
@@ -166,7 +162,6 @@ async function digest(bytes){if(!crypto.subtle)throw Error('SHA-256 requires HTT
 async function fingerprint(c){return {width:c.width,height:c.height,sha256:await digest(pixelsOf(c))}}
 function record(type,data){trail.push({type,at:new Date().toISOString(),...copy(data)})}
 function newNode(rec,parent,kind){let n={id:crypto.getRandomValues(new Uint32Array(4)).join('-'),parent:parent?.id||null,kind,recipe:copy(rec)};trail.push({type:'candidate',...copy(n)});return n}
-function validateFormula(f){return f?.schema==='orbital-formula/2'&&(f.engine===ENGINE_ID||(f.engine===V9_ENGINE_ID&&f.recipe?.version===9))&&valid(f.recipe)&&typeof f.name==='string'&&f.source&&/^[a-f0-9]{64}$/.test(f.source.sha256)&&Number.isInteger(f.source.width)&&Number.isInteger(f.source.height)&&Array.isArray(f.trail)&&(f.guard===undefined||validGuard(f.guard))&&(f.print===undefined||validPrint(f.print))}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify([...library,...rejected]));return true}catch(e){return false}}
 function loadLibrary(){try{let raw=JSON.parse(localStorage.getItem(KEY)||'[]');library=raw.filter(validateFormula);rejected=raw.filter(f=>!validateFormula(f))}catch(e){library=[];rejected=[]}
   let old=0;try{old=(JSON.parse(localStorage.getItem(OLD_KEY)||'[]')||[]).length}catch(e){}return old}
@@ -209,7 +204,9 @@ document.addEventListener('click',closeMenu);
 function renameFormula(i){if(busy)return;let f=library[i];if(!f)return;let n=prompt('Formula name',f.name);
   if(n&&n.trim()){f.name=n.trim().slice(0,100);let ok=persist();refreshLibrary();selectFormula(i);status(ok?'Renamed.':'Renamed in memory only. Export formulas as a backup.')}}
 function deleteFormula(i){if(busy||!library[i]||!confirm('Remove this formula from this browser? Exported copies are unaffected.'))return;library.splice(i,1);let ok=persist();refreshLibrary();status(ok?'Removed from this browser.':'Removed in memory only.')}
-function signatureDetail(){const f=library[$('formulaList').value];$('signatureDetail').textContent=f?f.name+' · '+f.trail.filter(e=>e.type==='select').length+' recorded selections · source '+f.source.width+' × '+f.source.height:'Select a kept finish.'}
+async function signatureDetail(){const f=library[$('formulaList').value],el=$('signatureDetail');el.textContent=f?f.name+' · '+f.trail.filter(e=>e.type==='select').length+' recorded selections · source '+f.source.width+' × '+f.source.height:'Select a kept finish.';
+  if(!f)return;try{const look=await digest(new TextEncoder().encode(lookPayload(f))),rec=await digest(new TextEncoder().encode(signaturePayload(f)));
+    if(library[$('formulaList').value]===f){el.textContent+=' · look ID '+look.slice(0,12);el.title='Look ID '+look+'\nRecord ID '+rec+'\nThe look ID stays the same when you rename it. The record ID covers the whole file.'}}catch(e){}}
 $('oldNote').textContent=oldCount?`${oldCount} formula(s) from v0.17 or earlier are untouched in this browser. Open boneyard/orbital-v0.17.html to use them.`:'';
 $('signatureKeep').onclick=()=>{if(selected<0||busy){status('Select a finish first.');return}captureFormula()};
 $('signatureSearch').oninput=refreshSignature;

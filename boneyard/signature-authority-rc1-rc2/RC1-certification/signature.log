@@ -1,0 +1,13 @@
+PASS portable identity after JSON roundtrip and reordered keys
+PASS all three instrument policies accept same signature
+PASS reject wrong engine
+PASS reject invalid operation
+PASS reject invalid dimensions
+PASS reject wrong schema
+PASS MATCHED rejects missing fingerprint
+PASS motion rejects guard
+PASS changed recipe changes identity
+PASS batch raw pixels equal still kernel
+PASS motion stream raw pixels equal still kernel on two frames
+PASS browser shared source matches Node identity
+12 checks passed; signature a694efd15746eb128da03ca7ac1678875b76d551de86c65a050ff06feee7272d

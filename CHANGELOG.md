@@ -1,5 +1,19 @@
 # Changelog
 
+v0.27 RC3 (one rulebook, look ID, field candidate)
++ Founder's Signature Authority v0.1 merged onto the v0.26.1 line. src/signature.js is the one rulebook for formulas: the app, the BATCH tab, the batch command line, its renderer, Motion Studio and its frame pipe all accept or refuse with it, in the same plain sentence.
++ Two IDs per formula. Look ID (engine + recipe) follows the look through renames, history and fingerprints. Record ID (the whole file) is the founder's v0.1 ID, unchanged (bmacBLUEbuzz a694efd1...). KEEP tab shows the look ID; batch and motion receipts carry both.
++ tools/signature.cjs checks any formula and prints both IDs. Folded into engine.cjs instead of a second 34 KB engine copy.
++ The app's own copy of the formula rules is gone; it uses the rulebook.
++ One seal: SHA256SUMS covers 18 files and passes. The founder's second seal file is not carried over.
++ One field checklist: docs/FIELD-TEST.md now covers PC browser, iPhone, Motion Studio and other people, with the founder's camera denial and signature transfer checks. docs/field-results.csv is the record sheet, 30 rows, all PENDING.
++ Founder's RC1 and RC2 reports kept in the boneyard. Their 251 automated checks all still pass here, plus the browser suite his machine could not run.
++ Engine untouched. No new features.
+
+CREW ERRORS ON RECORD
+- Founder's three builds were made on the pre-v0.26 code. I had shipped v0.26 and v0.26.1 without making sure his next round started from them; two lines of code ran in parallel for three builds. From here: one repo zip is the base for any outside work.
+- My first boneyard copy step collided on a file name and half ran. Caught on listing, redone.
+
 v0.26.1 (Motion Studio hardened)
 + Motion Studio folded in from the founder's v0.1: window and command line, exact AS KEPT, refuses what it can't do safely. Rules kept: recipe v10 only, no Text Guard, no MATCHED.
 + Settle on by default (1.5 / 4 / 0.12), RAW checkbox and --raw to skip. ClintTest still-area shimmer 4.9 to 1.9 levels.
