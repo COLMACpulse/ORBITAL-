@@ -25,7 +25,8 @@ Then tap Share, Add to Home Screen. Opening from the Home Screen icon makes Safa
 10. Formula tile menu, Live camera. Note the fps in the top bar for FAST and SHARP. Does it feel live? FLIP to the front camera. Shoot: does the LIVE card match what you saw?
 11. Live camera for a minute: does the phone get hot or the frame rate drop?
 12. Pick a finish and turn the Pressure dial. Can you see the image the whole time? Hold the image: does the original show? Swipe it: does the next finish come up?
-13. Do the four tabs (TUNE, LOOK, TEXT, KEEP) make sense without explanation?
+13. Do the five tabs (TUNE, LOOK, TEXT, KEEP, BATCH) make sense without explanation?
+14. BATCH: zip 10 or more photos, PROOF 6, APPROVE AND FINISH ALL, DOWNLOAD ZIP. Does it finish? Does the ZIP open in Files?
 
 ## 2. Other people (3 to 5)
 
@@ -41,3 +42,24 @@ Hand them the phone or laptop with an AI image loaded. Say only: "Try this." Do 
 | What did they say, in their words? | | | |
 
 The last two rows matter most. Coming back to reuse a look is the "own the recipe" moment. If nobody does it, ORBITAL is a fun toy. If people do, it is a product.
+
+## 3. Motion Studio (your computer, Windows or Mac)
+
+Certification is passed when every box is ticked on a real machine. Use clips you would actually put on a site or in an app.
+
+Before you start: Python 3.9 or newer, Node.js, FFmpeg 4.4 or newer. Windows: double-click tools/motion/MOTION_STUDIO_WINDOWS.bat. Mac: `python3 tools/motion/studio.py`.
+
+| Check | Clip 1 | 2 | 3 |
+|---|---|---|---|
+| Window opens. Choose video and formula, PREVIEW shows the middle frame. | | | |
+| APPROVE AND RENDER finishes. Time taken, clip length and size: | | | |
+| The time-left estimate was roughly right (within a third)? | | | |
+| Plays in QuickTime or the Windows player, and in Chrome. Colours match the original's colours? | | | |
+| Sound plays and stays in sync to the end? | | | |
+| Still areas (walls, sky, background) look calm, no crawling texture? | | | |
+| Moving things: no ghost trails or smears behind them? | | | |
+| CANCEL halfway: stops within a few seconds, nothing left behind in the folder? | | | |
+| A phone clip (rotated, variable rate or HDR) is refused with a plain message, not a crash? | | | |
+| The .receipt.json sits next to the video? | | | |
+
+Pick clips that cover: one short loop (under 10 s), one 30 to 60 s clip, one 1080p. Optional: one 4K, to see the time.

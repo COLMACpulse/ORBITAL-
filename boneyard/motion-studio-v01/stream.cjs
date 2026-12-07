@@ -1,0 +1,3 @@
+const fs=require('fs'),K=require('../../engine.cjs');
+const [w,h,file]=process.argv.slice(2), W=+w,H=+h,N=W*H*4,f=JSON.parse(fs.readFileSync(file));
+(async()=>{let buf=Buffer.alloc(N),offset=0,count=0;for await(const chunk of process.stdin){let p=0;while(p<chunk.length){let n=Math.min(N-offset,chunk.length-p);chunk.copy(buf,offset,p,p+n);offset+=n;p+=n;if(offset===N){let out=K.processPixels(new Uint8ClampedArray(buf),W,H,f.recipe);if(!process.stdout.write(Buffer.from(out)))await new Promise(r=>process.stdout.once('drain',r));offset=0;count++;console.error('FRAME '+count)}}}if(offset)throw Error('Partial frame');})().catch(e=>{console.error(e);process.exitCode=1});

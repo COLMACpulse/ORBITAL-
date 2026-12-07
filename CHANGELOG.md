@@ -1,5 +1,23 @@
 # Changelog
 
+v0.26.1 (Motion Studio hardened)
++ Motion Studio folded in from the founder's v0.1: window and command line, exact AS KEPT, refuses what it can't do safely. Rules kept: recipe v10 only, no Text Guard, no MATCHED.
++ Settle on by default (1.5 / 4 / 0.12), RAW checkbox and --raw to skip. ClintTest still-area shimmer 4.9 to 1.9 levels.
++ All CPU cores, memory still flat. ClintTest full clip: 183 s on one core before, 103 s with settle on two now. Time left shown while rendering.
++ Output colour written as BT.709 and tagged, so 1080p and up plays with the right colours. Untagged input read the way players read it.
++ Refuses HDR (iPhone HLG) and says why. Every refusal is one plain sentence and exit code 2, no traceback.
++ Preview is the middle frame, not the first (often black).
++ Receipt: frame hashes before encoding (engine and settled), settle setting, colour in and out, FFmpeg and Node versions. Same hashes with 1 or 2 cores, and replayable with the older render and settle tools.
++ CANCEL button. Cancel or close mid-render stops everything, leaves no file, no temp folder, no processes.
++ Works on Python 3.9 and up (founder's build needed 3.11), FFmpeg 4.4 and up (founder's build needed 5.1).
++ Windows launcher moved to tools/motion/, docs to docs/MOTION-STUDIO.md, certification checklist in docs/FIELD-TEST.md section 3.
++ test/motion.py (28 checks, builds its own clips) and test/motion_gui.py (drives the real window).
+
+CREW ERRORS ON RECORD
+- My v0.23 motion renderer (tools/motion/render.cjs) reused one pixel buffer for every frame. The engine caches its material field per buffer, so each worker kept its first frame's field: some frames were off by up to 41 levels in places. Overall shimmer numbers held (4.86 vs 4.87), but those renders were not the exact engine on every frame. Fixed; render.cjs now matches the new pipe byte for byte. The app and batch were never affected (fresh buffer every call). Earlier motion outputs made with run.sh should be re-rendered before anyone relies on them.
+- First motion test fixture for "odd size" came out even (the test pattern rounded it), so the refusal went untested on the first pass. Caught by the test failing, fixture fixed.
+- First window test hung on a bad close call in the test itself, not the app.
+
 v0.26 (batch)
 + BATCH tab: one kept formula over a whole ZIP, in the browser. Proof six, approve, finish all, pause and carry on, download the ZIP and a receipt. Your ZIP is never changed. Built from the founder's Batch Studio v0.1 to v0.3.
 + Command line batch (batch/batch.py) for WebP, big archives and resume across runs. Checkpoints, parallel workers, receipt, contact sheet.

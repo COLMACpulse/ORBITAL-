@@ -14,7 +14,7 @@ Single offline HTML file. No install, no network, nothing leaves the device.
 
 ## Status
 
-Private. v0.26: batch (BATCH tab and command line), instrument deck layout, tuner dials, live camera, look match on transfer, text guard, studio layout, v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
+Private. v0.26.1: Motion Studio hardened, batch (BATCH tab and command line), instrument deck layout, tuner dials, live camera, look match on transfer, text guard, studio layout, v0.19 engine. Not field tested on a real phone yet. Artistic certification is open.
 
 ## Run it
 
@@ -59,7 +59,7 @@ src/batch-ui.js       BATCH tab
 src/zip.min.js        JSZip 3.10.1 (MIT), bundled for offline ZIP in and out
 batch/                command line batch: batch.py, render.cjs, example formula, README
 tools/build.py        rebuilds index.html and engine.cjs from src/
-tools/motion/         experimental video pipeline (render, settle, encode)
+tools/motion/         Motion Studio (studio.py window and command line, stream.cjs frame pipe), older render/settle/run.sh
 test/equivalence.cjs  v8 vs v9 pixel identity, v9 and v10 replay, zero pressure
 test/guard.cjs        text guard on synthetic images
 test/print.cjs        fingerprint and fit on synthetic images
@@ -70,7 +70,9 @@ test/layout.py        deck layout: fits the screen, tabs, hold and swipe
 test/smoke.py         headless browser walk-through (Playwright + Chrome)
 test/batchfix.py      builds batch test fixtures (ZIP and formulas)
 test/batch.py         BATCH tab walk-through and parity with the command line
-boneyard/             unchanged v0.17 to v0.21.1 and v0.25 builds, v8 kernel, founder's Batch Studio v0.1 to v0.3 pieces
+test/motion.py        Motion Studio certification run (builds its own clips)
+test/motion_gui.py    drives the Motion Studio window under a virtual display
+boneyard/             unchanged v0.17 to v0.21.1 and v0.25 builds, v8 kernel, founder's Batch Studio v0.1 to v0.3 and Motion Studio v0.1
 docs/proof/           v0.18 vs v0.19 proof sheets on ten test images
 docs/screenshot-*.png desktop and phone screenshots
 CHANGELOG.md          versions and crew errors on record
@@ -87,6 +89,7 @@ sh test/engines.sh
 python3 test/smoke.py /abs/path/index.html /abs/path/photo.jpg [chrome] [/abs/path/text-image.jpg]
 python3 test/batchfix.py /tmp/bt photo1.jpg photo2.jpg photo3.jpg
 python3 test/batch.py /abs/path/index.html /tmp/bt [chrome]
+python3 test/motion.py
 ```
 
 Edit `src/`, never `index.html` directly. The build embeds the kernel twice (main thread and worker) from one source and stamps the engine ID (SHA-256 of `src/kernel.js`).
@@ -103,9 +106,9 @@ Edit `src/`, never `index.html` directly. The build embeds the kernel twice (mai
 
 One kept formula over a whole ZIP. In the app: the BATCH tab. For WebP, big archives or resume across runs: `python3 batch/batch.py INPUT.zip FORMULA.json OUTPUT.zip --proof`. Both give a receipt with the exact recipe per image. See `batch/README.md`.
 
-## Motion (experimental)
+## Motion Studio
 
-`sh tools/motion/run.sh clip.mp4 formula.json out.mp4` applies a kept formula to every frame with the unchanged engine, settles shimmer in still areas, and keeps the audio. Add `--raw` to skip settling. Short clips only for now: about 0.27 s per 910 x 512 frame per core.
+A kept formula on a video clip, on your computer: `python3 tools/motion/studio.py` opens the window (Windows: `tools/motion/MOTION_STUDIO_WINDOWS.bat`). Exact engine on every frame, shimmer settled, audio copied untouched, receipt with frame hashes. Refuses rotated, variable rate and HDR phone clips with a plain message. See `docs/MOTION-STUDIO.md`. The older `tools/motion/run.sh` still works.
 
 ## Cross-engine
 
